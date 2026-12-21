@@ -3,7 +3,7 @@ const handlers={},db=new Map(),scope='https://example.test/';
 let connected=true,network=0;
 class Cache{
  constructor(){this.m=new Map()}
- async addAll(paths){for(const p of paths){const key=new URL(p,scope).href;const f=key===scope?'index.html':new URL(key).pathname.slice(1);assert(fs.existsSync(path.join(__dirname,'..',f)),f);this.m.set(key,new Response('cached '+f))}}
+ async addAll(paths){for(const p of paths){const key=new URL(p,scope).href;let f=new URL(key).pathname.slice(1);if(f===''||f.endsWith('/'))f+='index.html';assert(fs.existsSync(path.join(__dirname,'..','public',f)),f);this.m.set(key,new Response('cached '+f))}}
  async put(r,response){this.m.set(typeof r==='string'?r:r.url,response)}
  async match(r){return this.m.get(typeof r==='string'?r:r.url)}
 }
@@ -11,11 +11,13 @@ const caches={open:async id=>{if(!db.has(id))db.set(id,new Cache());return db.ge
 const self={registration:{scope},location:{origin:'https://example.test'},addEventListener:(k,fn)=>handlers[k]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}};
 const fetch=async req=>{network++;if(!connected)throw Error('OFFLINE');return new Response('online '+req.url)};
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8'),{self,caches,fetch,URL,Response});
-(async()=>{let pending;handlers.install({waitUntil:p=>pending=p});await pending;assert.equal(db.get('tiko-island-v7-1').m.size,29);
+(async()=>{let pending;handlers.install({waitUntil:p=>pending=p});await pending;assert.equal(db.get('tiko-island-v8-1').m.size,38);
 handlers.activate({waitUntil:p=>pending=p});await pending;
 async function request(url,mode='cors',range=false){let res;handlers.fetch({request:{method:'GET',url:scope+url,mode,headers:{has:k=>range&&k==='range'}},respondWith:p=>res=p});return res?await res:undefined}
 let res=await request('','navigate');assert.equal(await res.text(),'online '+scope);
 connected=false;res=await request('','navigate');assert.equal(await res.text(),'online '+scope);
+res=await request('adventures/','navigate');assert.equal(await res.text(),'cached adventures/index.html');
+res=await request('play/','navigate');assert.equal(await res.text(),'cached play/index.html');
 res=await request('garden.jpg');assert.equal(await res.text(),'cached garden.jpg');
 res=await request('episodes.json');assert.equal(await res.text(),'cached episodes.json');
 assert.equal(await request('episode-9.mp4'),undefined);assert.equal(await request('garden.jpg','cors',true),undefined);

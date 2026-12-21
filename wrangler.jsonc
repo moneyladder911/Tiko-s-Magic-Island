@@ -3,5 +3,5 @@
   "compatibility_date": "2026-12-21",
   "assets": {"directory": "./public"},
   "workers_dev": true,
-  "build": {"command": "mkdir -p public && cp index.html *.jpg *.mp4 *.png manifest.webmanifest sw.js episodes.json public/"}
+  "build": {"command": "node build-site.mjs"}
 }

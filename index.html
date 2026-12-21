@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="island-version" content="7.0">
+<meta name="island-version" content="8.0">
+<base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore Tiko’s Magic Island, meet four magical friends, watch original animated adventures and play early learning games together.">
 <title>Tiko’s Magic Island | Little adventures. Big wonders.</title>
@@ -66,6 +67,82 @@
 @media(max-width:620px){.quest-section{padding:51px 5%}.quest-heading{display:block}.quest-heading .btn{margin-top:15px}.quest-grid{gap:11px}.quest-card{border-radius:17px}.quest-card-body{padding:12px;gap:7px}.quest-card-body h3{font-size:20px}.quest-card-body p{font-size:12px}.quest-card-body button{font-size:12px;padding:11px 7px}.quest-play-area{grid-template-columns:1fr}.quest-scene{min-height:205px;padding:15px}.quest-challenge{padding:17px 13px}.quest-answer{min-width:70px;font-size:20px;padding:9px}.quest-player-head{padding:14px}.quest-player-head h3{font-size:23px}.quest-player-head img{width:53px;height:53px}.quest-player-head p{font-size:12px}.quest-player-head .quiet-btn{font-size:12px;padding:9px 10px}.passport-cover{padding:20px;gap:9px}.passport-cover img{width:68px;height:68px}.passport-cover h3{font-size:26px}.passport-cover p{font-size:13px}.passport-pages{padding:16px 12px}.passport-stat{padding:12px 4px}.passport-stat strong{font-size:27px}.passport-stat small{font-size:11px}.sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.parent-tools{grid-template-columns:1fr}.episode-filters button{font-size:13px;padding:9px 12px}}
 @media print{#quests,#passport,.parent-tools{display:none!important}}
 
+/* Dedicated route views. The original content, characters and artwork remain intact. */
+html{scroll-padding-top:86px;scroll-behavior:auto}
+body{display:flex;flex-direction:column;min-height:100vh}
+#app-main{flex:1;min-width:0;outline:none}
+.route-panel[hidden]{display:none!important}
+.route-panel{width:100%;min-height:calc(100vh - 180px);scroll-margin-top:0}
+nav.app-nav{padding:13px 4%;gap:16px;min-height:76px;align-items:center;position:sticky;top:0;z-index:50}
+.app-nav .brand{flex:none;white-space:nowrap}
+.app-nav .brand strong{font-size:22px}
+.app-nav .links{gap:8px;flex:1;justify-content:center;align-items:center}
+.app-nav .links a{border-radius:12px;padding:9px 10px;color:#425f57;font-weight:700;white-space:nowrap;font-size:14px;text-decoration:none}
+.app-nav .links a:hover{background:#e9f2e3;color:#123e3b;text-decoration:none}
+.app-nav a[aria-current="page"]:not(.brand){background:#dbefe0;color:#135d50}
+.app-nav .nav-passport{white-space:nowrap;flex:none;padding:12px 18px;background:#ffcf55;border-radius:30px}
+.app-nav .nav-passport[aria-current="page"]{background:#d6f1df}
+.app-nav .menu-toggle{display:none}
+.app-nav .links .mobile-only{display:none}
+.skip-link{position:fixed;left:16px;top:-100px;padding:10px 15px;background:#fff;border:2px solid #16826d;border-radius:12px;z-index:200}
+.skip-link:focus{top:10px}
+.route-panel .section{padding-top:clamp(36px,5vw,70px);padding-bottom:clamp(40px,6vw,86px)}
+.route-panel.section{padding-top:clamp(36px,5vw,70px);padding-bottom:clamp(40px,6vw,86px)}
+.route-panel .intro{margin-bottom:28px}
+.route-panel .intro h2,.route-panel .intro .page-heading{margin-bottom:10px}
+.route-panel .intro p{margin-bottom:0}.page-heading{font-size:clamp(36px,5vw,62px);letter-spacing:-.045em;line-height:1.05}.quest-heading .page-heading{margin:0 0 10px}.parent-panel .page-heading{font-size:clamp(36px,4.5vw,48px)}.quest-player-head .activity-heading{font-size:28px;letter-spacing:0;line-height:1.12;margin:0}.storybook-page .activity-heading{font-size:clamp(28px,3.4vw,42px);margin:12px 0 15px;letter-spacing:-.02em}@media(max-width:620px){.quest-player-head .activity-heading{font-size:23px}}
+#home-view .hero{min-height:clamp(480px,66vh,660px)}
+.home-hub{max-width:1280px;margin:auto;padding:45px 5% 62px}
+.home-hub h2{font-size:clamp(30px,4vw,48px);margin:0 0 22px}
+.home-destinations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.home-destination{border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0;background:white;box-shadow:var(--shadow);border:1px solid #173e3910;transition:transform .18s,box-shadow .18s}
+.home-destination:hover{transform:translateY(-3px);box-shadow:0 14px 30px #173e3925}
+.home-destination img{width:100%;aspect-ratio:1.75;object-fit:cover}
+.home-destination .destination-text{padding:17px;flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800}
+.home-destination .destination-text strong{font-family:Georgia,serif;font-size:23px;line-height:1.1}
+.home-destination .destination-text span{font-size:21px;color:#16826d}
+#quests .quest-section,#passport .quest-section{padding-top:clamp(34px,5vw,65px);padding-bottom:clamp(40px,5vw,70px)}
+#quests.quest-active .quest-heading,#quests.quest-active #quest-cards{display:none}
+#quests.quest-active .quest-player{margin-top:0}
+#quests.quest-active .quest-section{padding-top:26px}
+#quests.quest-active .quest-play-area{min-height:420px}
+#quests.quest-active .quest-scene{min-height:420px}
+#storybook.story-active .intro,#storybook.story-active #story-library{display:none}
+#storybook.story-active #story-reader{margin-top:0}
+#watch .episodes{grid-template-columns:repeat(4,minmax(0,1fr))}
+#watch .watch-more{margin-top:30px}
+#learn .play-layout{align-items:start}
+#learn .game-list{max-height:calc(100vh - 220px);min-height:350px}
+#learn .game-stage{min-height:490px}
+#island .island-map{max-height:500px}
+#island .island-map>img{max-height:500px;object-fit:cover}
+#island .worldgrid{margin-top:24px}
+#passport .passport-book{min-height:380px}
+#parents .parent-panel{max-width:1050px}
+footer.app-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 5%;text-align:left}
+.app-footer .footer-title{font-family:Georgia,serif;color:white;font-size:20px;font-weight:700}
+.app-footer .footer-links{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:14px;margin:0}
+.app-footer .footer-links a{white-space:nowrap;font-size:13px}
+.app-footer small{font-size:11px;line-height:1.5}
+@media(max-width:1200px){.app-nav .links{gap:3px}.app-nav .links a{padding:9px 7px;font-size:13px}.app-nav .brand strong{font-size:20px}.app-nav .nav-passport{padding:11px 14px;font-size:13px}}
+@media(max-width:1000px){nav.app-nav{gap:10px;padding:12px 4%;min-height:65px;flex-wrap:wrap}
+.app-nav .brand strong{font-size:21px}
+.app-nav .menu-toggle{display:inline-flex;margin-left:auto;background:#e2f4df;padding:10px 16px;font-size:14px;border-radius:14px}
+.app-nav .nav-passport{display:none}
+.app-nav .links{display:none;order:3;width:100%;flex:0 0 100%;padding-top:6px;justify-content:flex-start;gap:5px}
+.app-nav .links.menu-open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-nav .links .mobile-only{display:block}
+.app-nav .links a{padding:12px 10px;background:#fff;white-space:normal;text-align:center;border:1px solid #1b3b3010}
+.home-destinations{grid-template-columns:repeat(2,minmax(0,1fr))}
+#watch .episodes{grid-template-columns:repeat(3,minmax(0,1fr))}
+#learn .game-list{min-height:unset;max-height:300px}
+#learn .game-stage{min-height:420px}
+#quests.quest-active .quest-play-area,#quests.quest-active .quest-scene{min-height:300px}
+}
+@media(max-width:620px){nav.app-nav{position:sticky;top:0;padding:10px 4%}.app-nav .brand strong{font-size:18px}.app-nav .menu-toggle{font-size:12px;padding:10px 13px}.app-nav .links.menu-open{grid-template-columns:repeat(2,minmax(0,1fr))}.app-nav .links a{font-size:13px;padding:10px 5px}.home-hub{padding:34px 5% 45px}.home-destinations{gap:12px}.home-destination .destination-text{padding:13px;gap:6px}.home-destination .destination-text strong{font-size:19px}.home-destination img{aspect-ratio:1.45}#watch .episodes{grid-template-columns:repeat(2,minmax(0,1fr))}#quests.quest-active .quest-section{padding-top:15px}#quests.quest-active .quest-scene{min-height:200px}#quests.quest-active .quest-play-area{min-height:0}#learn .game-stage{min-height:0}#learn .game-list{max-height:260px}#island .island-map>img{max-height:none}footer.app-footer{padding:23px 5%;gap:11px}.app-footer .footer-links{gap:9px}.app-footer small{width:100%}}
+@media(prefers-reduced-motion:reduce){.home-destination{transition:none}}
+@media print{nav.app-nav,#app-main,footer.app-footer,.skip-link{display:none!important}.print-sheet{display:block!important}}
+
 </style>
 <meta name="theme-color" content="#123e3b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -73,19 +150,19 @@
 <link rel="icon" href="icon-192.png">
 </head>
 <body>
-<nav aria-label="Main navigation"><a href="#home"><strong>Tiko’s Magic Island ✦</strong></a><div class="links"><a href="#friends">Friends</a><a href="#island">Island</a><a href="#watch">Watch</a><a href="#quests">Adventures</a><a href="#learn">Play & learn</a><a href="#storybook">Stories</a><a href="#creative">Create</a><a href="#passport">Passport</a><a href="#about">Our story</a></div><a class="btn" href="#learn">Play on the island →</a></nav>
-<header id="home" class="hero"><article><div class="eyebrow">A world of wonder awaits</div><h1>Where little minds<br><span>discover big magic.</span></h1><p>Join Tiko, Momo, Lulu and Bubble on a magical island filled with laughter, music and adventure. Discover new words, numbers and colors through the joy of play.</p><div class="hero-actions"><a class="btn" href="#watch">Watch adventures ▶</a><a class="btn secondary" href="#quests">Start an adventure →</a></div><small>Little adventures. Big wonders.</small></article><figure class="hero-art"><img src="hero-friends.jpg" alt="Tiko, Momo, Lulu and Bubble together on Magic Island"></figure></header>
-<section class="section" id="friends"><div class="intro"><div class="eyebrow">Meet the friends</div><h2>Four friends. Endless possibilities.</h2><p>Tap a friend to say hello, then join their adventure.</p></div><div class="grid" id="friend-cards"></div></section>
-<div class="world" id="island"><section class="section"><div class="intro"><div class="eyebrow">A world of imagination</div><h2>Explore Magic Island.</h2><p>Six enchanted places, each with a little adventure waiting to happen.</p></div><div class="island-map" aria-label="Illustrated island explorer"><img src="magic-island.jpg" alt="The fantastical landscape of Magic Island"><div class="map-overlay" id="map-pins"></div><p class="map-caption">Choose a place to begin an adventure.</p></div><div class="worldgrid" id="world-cards"></div><div class="treasure-strip"><div><h3>Find the four island treasures.</h3><p>Play with each friend to discover their magical treasure.</p></div><div class="treasure-mini" id="treasure-mini" aria-label="Collected treasures"></div><a href="#learn" class="btn">Start exploring →</a></div></section></div>
-<section class="section" id="watch"><div class="intro"><div class="eyebrow">Original animated adventures</div><h2>Magic in motion.</h2><p>Big discoveries, little moments. Choose an adventure to watch together.</p></div><div class="episode-filters" id="episode-filters" aria-label="Filter animated adventures"></div><p class="episode-offline" id="episode-offline" hidden>Videos need an internet connection. Play and learn offline instead.</p><div class="episodes" id="episode-cards"></div><div class="watch-more"><a class="btn" href="https://www.youtube.com/@TikosMagicIsland" target="_blank" rel="noopener">More adventures on YouTube ↗</a><p>External videos and social channels are for parents to explore together with children.</p></div></section>
-<section id="quests"><div class="quest-section"><div class="quest-heading"><div><h2>Little explorers, big adventures.</h2><p>Help a friend solve three challenges, finish their story and discover a new passport sticker.</p></div><a href="#passport" class="btn secondary">My island passport →</a></div><div class="quest-grid" id="quest-cards"></div><div class="quest-player" id="quest-player" hidden aria-label="Interactive adventure"></div></div></section>
-<div class="play-section" id="learn"><section class="section"><div class="intro"><div class="eyebrow">The Magic Island learning club</div><h2>Small discoveries. Big smiles.</h2><p>Learn numbers, shapes, English, science and more with your four island friends. Choose a character or explore all the games.</p></div><div class="learning-tools"><div class="filter-group" id="game-filters" aria-label="Filter learning games"></div><button class="quiet-btn" id="voice-toggle" onclick="toggleVoice()" aria-pressed="false">🔊 Read aloud: off</button></div><p class="game-summary" id="game-summary" aria-live="polite"></p><div class="play-layout"><div class="game-list" id="game-list" aria-label="Choose an activity"></div><div class="game-stage" id="game-stage" aria-label="Learning game"></div></div><section class="treasures" aria-label="Island treasures"><div class="treasures-head"><div><h3>Your island treasures</h3><p id="treasure-message">Complete a friend’s game to unlock their treasure.</p></div><span class="treasure-count" id="treasure-count">0 / 4 found</span></div><div class="treasure-grid" id="treasure-grid"></div></section></section></div>
-<section id="passport"><div class="quest-section"><div class="quest-heading"><div><h2>My island passport.</h2><p>Remember the adventures you have finished and the magical treasures you have discovered.</p></div><a class="btn" href="#quests">Choose an adventure →</a></div><div class="passport-book"><div class="passport-cover"><img src="icon-192.png" alt="Tico"><h3>Magic Island<br>Passport</h3><p>A little book of your discoveries.</p><small>Explore at your own pace.</small></div><div class="passport-pages"><div class="passport-stats" id="passport-stats" aria-label="Your progress"></div><h3>Adventure stickers</h3><div class="sticker-grid" id="passport-stickers"></div><p class="passport-note" id="passport-note"></p><a href="#parents" class="passport-note" style="text-decoration:underline">Grown-ups: manage progress</a></div></div></div></section>
-<section class="section" id="storybook"><div class="intro"><div class="eyebrow">Illustrated island adventures</div><h2>Stories to share.</h2><p>Choose a little story, turn the pages and listen together. Read-aloud uses your browser’s available voice.</p></div><div class="story-library" id="story-library"></div><div class="storybook-reader" id="story-reader" hidden></div></section>
-<div class="creative-section" id="creative"><section class="section"><div class="intro"><div class="eyebrow">Make, play and imagine</div><h2>Creative adventures.</h2><p>Color a magical treasure, piece together a favorite friend, dress up and make music.</p></div><div class="creative-tabs" id="creative-tabs"></div><div class="creative-panel" id="creative-panel"></div></section></div>
-<div class="story" id="about"><section class="section"><div class="split"><article><div class="eyebrow">Our story & purpose</div><h2>Every little discovery changes the world.</h2><p>Somewhere beyond a rainbow lies Magic Island, a place where curiosity makes extraordinary things happen. When Tiko discovers a glowing compass, it doesn't point north. It points toward wonder.</p><p>With Momo’s playful courage, Lulu’s kind heart and Bubble’s endless curiosity, every journey becomes a chance to learn, laugh and help a friend.</p><p><strong>Our purpose:</strong> to turn little moments of discovery into a lifetime of curiosity. Tiko’s Magic Island is an original AI-assisted animated universe created for young children and their families.</p></article><img src="magic-island.jpg" alt="The enchanted island with waterfalls, tropical greenery and a rainbow" loading="lazy"></div><div class="pillars"><article><h3>Imagine.</h3><p>Enchanting original characters spark creative play.</p></article><article><h3>Discover.</h3><p>Short adventures introduce early concepts and English vocabulary.</p></article><article><h3>Belong.</h3><p>Friendship, kindness and laughter are at the heart of every adventure.</p></article></div></section></div>
-<section class="section" id="parents"><div class="parent-panel"><div class="eyebrow">For parents & families</div><h2>Make a little magic together.</h2><p>Enjoy our short stories with your child, then take the discovery beyond the screen. Activities are designed for shared preschool-age play, without sign-ups, purchases or advertising trackers on this page. Progress stays in this visit unless a grown-up enables device-only saving. Read-aloud uses your device or browser’s available voice.</p><div class="parent-options"><article><h3>Screen-free activities</h3><p>Print a simple activity sheet for counting, shapes and coloring together.</p><div class="worksheet-controls" id="worksheet-controls"></div></article><article><h3>Continue the adventure</h3><p>Find a shape in the room, count fruit at snack time, or ask your child what their favorite character discovered today.</p><a href="#watch">Watch a story together →</a></article></div><div class="parent-tools"><article><h3>Learning progress</h3><p id="parent-progress"></p><label><input type="checkbox" id="save-progress" onchange="setProgressPreference(this.checked)"> Save progress on this device</label><p class="v7-status" id="storage-status" aria-live="polite"></p><button class="quiet-btn" onclick="resetIslandProgress()">Reset progress</button><p>Only completed activities and adventure steps are saved. No name, account or contact information is needed.</p></article><article><h3>Take the island with you</h3><p id="app-note">On iPhone or iPad, open the Share menu and select Add to Home Screen. On supported Android and desktop browsers, use Install App in the menu.</p><button id="install-button" onclick="installIsland()" hidden>Install Magic Island</button><p class="v7-status" id="connection-note"></p><p id="offline-note">Videos require internet. Selected learning activities can work offline after loading.</p></article></div></div></section>
-<footer><h2>See you on Magic Island.</h2><p>Little adventures. Big wonders.</p><div class="footer-links"><a href="https://www.youtube.com/@TikosMagicIsland" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.instagram.com/tikosmagicisland/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@tikosmagicisland" target="_blank" rel="noopener">TikTok ↗</a><a href="#parents">For parents</a></div><small>© 2026 Tiko’s Magic Island · Original AI-assisted animation</small></footer>
+<a class="skip-link" href="#app-main">Skip to content</a><nav class="app-nav" aria-label="Main navigation"><a class="brand" href="/" data-route="home"><strong>Tiko’s Magic Island ✦</strong></a><button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav-links" onclick="toggleMenu()">Menu ☰</button><div class="links" id="site-nav-links"><a href="/friends/" data-route="friends">Friends</a><a href="/island/" data-route="island">Island</a><a href="/watch/" data-route="watch">Watch</a><a href="/adventures/" data-route="adventures" data-overview="true">Adventures</a><a href="/play/" data-route="play">Play & learn</a><a href="/stories/" data-route="stories" data-overview="true">Stories</a><a href="/create/" data-route="create">Create</a><a class="mobile-only" href="/passport/" data-route="passport">Passport</a><a class="mobile-only" href="/parents/" data-route="parents">For parents</a><a class="mobile-only" href="/about/" data-route="about">Our story</a></div><a class="btn nav-passport" href="/passport/" data-route="passport">My passport →</a></nav><main id="app-main" tabindex="-1">
+<div id="home-view" class="route-panel" data-route-panel="home"><header id="home" class="hero"><article><div class="eyebrow">A world of wonder awaits</div><h1>Where little minds<br><span>discover big magic.</span></h1><p>Join Tiko, Momo, Lulu and Bubble on a magical island filled with laughter, music and adventure. Discover new words, numbers and colors through the joy of play.</p><div class="hero-actions"><a class="btn" href="/watch/" data-route="watch">Watch adventures ▶</a><a class="btn secondary" href="/adventures/" data-route="adventures">Start an adventure →</a></div><small>Little adventures. Big wonders.</small></article><figure class="hero-art"><img src="hero-friends.jpg" alt="Tiko, Momo, Lulu and Bubble together on Magic Island"></figure></header><section class="home-hub" aria-label="Explore the Magic Island"><h2>Where shall we go today?</h2><div class="home-destinations"><a class="home-destination" href="/island/" data-route="island"><img src="magic-island.jpg" alt="Rainbow waterfalls on Magic Island" loading="lazy"><div class="destination-text"><strong>Explore the island</strong><span aria-hidden="true">→</span></div></a><a class="home-destination" href="/play/" data-route="play"><img src="garden.jpg" alt="Lulu’s magical garden" loading="lazy"><div class="destination-text"><strong>Play & learn</strong><span aria-hidden="true">→</span></div></a><a class="home-destination" href="/stories/" data-route="stories" data-overview="true"><img src="treehouse.jpg" alt="Magical wooden treehouse" loading="lazy"><div class="destination-text"><strong>Read a story</strong><span aria-hidden="true">→</span></div></a><a class="home-destination" href="/create/" data-route="create"><img src="jungle.jpg" alt="Colorful jungle pathways" loading="lazy"><div class="destination-text"><strong>Create & imagine</strong><span aria-hidden="true">→</span></div></a></div></section></div>
+<section class="route-panel section" id="friends" data-route-panel="friends" hidden><div class="intro"><div class="eyebrow">Meet the friends</div><h1 class="page-heading">Four friends. Endless possibilities.</h1><p>Tap a friend to say hello, then join their adventure.</p></div><div class="grid" id="friend-cards"></div></section>
+<div class="route-panel world" id="island" data-route-panel="island" hidden><section class="section"><div class="intro"><div class="eyebrow">A world of imagination</div><h1 class="page-heading">Explore Magic Island.</h1><p>Six enchanted places, each with a little adventure waiting to happen.</p></div><div class="island-map" aria-label="Illustrated island explorer"><img src="magic-island.jpg" alt="The fantastical landscape of Magic Island"><div class="map-overlay" id="map-pins"></div><p class="map-caption">Choose a place to begin an adventure.</p></div><div class="worldgrid" id="world-cards"></div><div class="treasure-strip"><div><h3>Find the four island treasures.</h3><p>Play with each friend to discover their magical treasure.</p></div><div class="treasure-mini" id="treasure-mini" aria-label="Collected treasures"></div><a href="/play/" data-route="play" class="btn">Start exploring →</a></div></section></div>
+<section class="route-panel section" id="watch" data-route-panel="watch" hidden><div class="intro"><div class="eyebrow">Original animated adventures</div><h1 class="page-heading">Magic in motion.</h1><p>Big discoveries, little moments. Choose an adventure to watch together.</p></div><div class="episode-filters" id="episode-filters" aria-label="Filter animated adventures"></div><p class="episode-offline" id="episode-offline" hidden>Videos need an internet connection. Play and learn offline instead.</p><div class="episodes" id="episode-cards"></div><div class="watch-more"><a class="btn" href="https://www.youtube.com/@TikosMagicIsland" target="_blank" rel="noopener">More adventures on YouTube ↗</a><p>External videos and social channels are for parents to explore together with children.</p></div></section>
+<section id="quests" class="route-panel" data-route-panel="adventures" hidden><div class="quest-section"><div class="quest-heading"><div><h1 class="page-heading">Little explorers, big adventures.</h1><p>Help a friend solve three challenges, finish their story and discover a new passport sticker.</p></div><a href="/passport/" data-route="passport" class="btn secondary">My island passport →</a></div><div class="quest-grid" id="quest-cards"></div><div class="quest-player" id="quest-player" hidden aria-label="Interactive adventure"></div></div></section>
+<div class="route-panel play-section" id="learn" data-route-panel="play" hidden><section class="section"><div class="intro"><div class="eyebrow">The Magic Island learning club</div><h1 class="page-heading">Small discoveries. Big smiles.</h1><p>Learn numbers, shapes, English, science and more with your four island friends. Choose a character or explore all the games.</p></div><div class="learning-tools"><div class="filter-group" id="game-filters" aria-label="Filter learning games"></div><button class="quiet-btn" id="voice-toggle" onclick="toggleVoice()" aria-pressed="false">🔊 Read aloud: off</button></div><p class="game-summary" id="game-summary" aria-live="polite"></p><div class="play-layout"><div class="game-list" id="game-list" aria-label="Choose an activity"></div><div class="game-stage" id="game-stage" aria-label="Learning game"></div></div><section class="treasures" aria-label="Island treasures"><div class="treasures-head"><div><h3>Your island treasures</h3><p id="treasure-message">Complete a friend’s game to unlock their treasure.</p></div><span class="treasure-count" id="treasure-count">0 / 4 found</span></div><div class="treasure-grid" id="treasure-grid"></div></section></section></div>
+<section id="passport" class="route-panel" data-route-panel="passport" hidden><div class="quest-section"><div class="quest-heading"><div><h1 class="page-heading">My island passport.</h1><p>Remember the adventures you have finished and the magical treasures you have discovered.</p></div><a class="btn" href="/adventures/" data-route="adventures">Choose an adventure →</a></div><div class="passport-book"><div class="passport-cover"><img src="icon-192.png" alt="Tico"><h3>Magic Island<br>Passport</h3><p>A little book of your discoveries.</p><small>Explore at your own pace.</small></div><div class="passport-pages"><div class="passport-stats" id="passport-stats" aria-label="Your progress"></div><h3>Adventure stickers</h3><div class="sticker-grid" id="passport-stickers"></div><p class="passport-note" id="passport-note"></p><a href="/parents/" data-route="parents" class="passport-note" style="text-decoration:underline">Grown-ups: manage progress</a></div></div></div></section>
+<section class="route-panel section" id="storybook" data-route-panel="stories" hidden><div class="intro"><div class="eyebrow">Illustrated island adventures</div><h1 class="page-heading">Stories to share.</h1><p>Choose a little story, turn the pages and listen together. Read-aloud uses your browser’s available voice.</p></div><div class="story-library" id="story-library"></div><div class="storybook-reader" id="story-reader" hidden></div></section>
+<div class="route-panel creative-section" id="creative" data-route-panel="create" hidden><section class="section"><div class="intro"><div class="eyebrow">Make, play and imagine</div><h1 class="page-heading">Creative adventures.</h1><p>Color a magical treasure, piece together a favorite friend, dress up and make music.</p></div><div class="creative-tabs" id="creative-tabs"></div><div class="creative-panel" id="creative-panel"></div></section></div>
+<div class="route-panel story" id="about" data-route-panel="about" hidden><section class="section"><div class="split"><article><div class="eyebrow">Our story & purpose</div><h1 class="page-heading">Every little discovery changes the world.</h1><p>Somewhere beyond a rainbow lies Magic Island, a place where curiosity makes extraordinary things happen. When Tiko discovers a glowing compass, it doesn't point north. It points toward wonder.</p><p>With Momo’s playful courage, Lulu’s kind heart and Bubble’s endless curiosity, every journey becomes a chance to learn, laugh and help a friend.</p><p><strong>Our purpose:</strong> to turn little moments of discovery into a lifetime of curiosity. Tiko’s Magic Island is an original AI-assisted animated universe created for young children and their families.</p></article><img src="magic-island.jpg" alt="The enchanted island with waterfalls, tropical greenery and a rainbow" loading="lazy"></div><div class="pillars"><article><h3>Imagine.</h3><p>Enchanting original characters spark creative play.</p></article><article><h3>Discover.</h3><p>Short adventures introduce early concepts and English vocabulary.</p></article><article><h3>Belong.</h3><p>Friendship, kindness and laughter are at the heart of every adventure.</p></article></div></section></div>
+<section class="route-panel section" id="parents" data-route-panel="parents" hidden><div class="parent-panel"><div class="eyebrow">For parents & families</div><h1 class="page-heading">Make a little magic together.</h1><p>Enjoy our short stories with your child, then take the discovery beyond the screen. Activities are designed for shared preschool-age play, without sign-ups, purchases or advertising trackers on this page. Progress stays in this visit unless a grown-up enables device-only saving. Read-aloud uses your device or browser’s available voice.</p><div class="parent-options"><article><h3>Screen-free activities</h3><p>Print a simple activity sheet for counting, shapes and coloring together.</p><div class="worksheet-controls" id="worksheet-controls"></div></article><article><h3>Continue the adventure</h3><p>Find a shape in the room, count fruit at snack time, or ask your child what their favorite character discovered today.</p><a href="/watch/" data-route="watch">Watch a story together →</a></article></div><div class="parent-tools"><article><h3>Learning progress</h3><p id="parent-progress"></p><label><input type="checkbox" id="save-progress" onchange="setProgressPreference(this.checked)"> Save progress on this device</label><p class="v7-status" id="storage-status" aria-live="polite"></p><button class="quiet-btn" onclick="resetIslandProgress()">Reset progress</button><p>Only completed activities and adventure steps are saved. No name, account or contact information is needed.</p></article><article><h3>Take the island with you</h3><p id="app-note">On iPhone or iPad, open the Share menu and select Add to Home Screen. On supported Android and desktop browsers, use Install App in the menu.</p><button id="install-button" onclick="installIsland()" hidden>Install Magic Island</button><p class="v7-status" id="connection-note"></p><p id="offline-note">Videos require internet. Selected learning activities can work offline after loading.</p></article></div></div></section>
+</main><footer class="app-footer"><a class="footer-title" href="/" data-route="home">Tiko’s Magic Island ✦</a><div class="footer-links"><a href="/about/" data-route="about">Our story</a><a href="/parents/" data-route="parents">For parents</a><a href="https://www.youtube.com/@TikosMagicIsland" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.instagram.com/tikosmagicisland/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@tikosmagicisland" target="_blank" rel="noopener">TikTok ↗</a></div><small>© 2026 Tiko’s Magic Island · Original AI-assisted animation</small></footer>
 <dialog class="modal" id="modal" aria-label="Island adventure"><button class="modal-close" id="modal-close" aria-label="Close">✕</button><div id="detail"></div></dialog>
 <section class="print-sheet" id="print-sheet" aria-label="Printable activity sheet"><h1>Tiko’s Magic Island</h1><p>Little adventurer’s activity sheet</p><h2>1. Count the stars.</h2><div class="worksheet-row">☆ ☆ ☆ <span class="blank"></span></div><div class="worksheet-row">☆ ☆ ☆ ☆ ☆ <span class="blank"></span></div><div class="worksheet-row">☆ ☆ <span class="blank"></span></div><h2>2. Color the shapes.</h2><p>Color the circle blue, the square yellow and the triangle green.</p><div class="worksheet-row"><span class="worksheet-shape worksheet-circle"></span><span class="worksheet-shape"></span><span class="worksheet-triangle">△</span></div><h2>3. Draw your own magical treasure.</h2><div style="height:180px;border:2px dashed #555;border-radius:16px"></div><p>Little adventures. Big wonders.</p></section>
 <script>
@@ -192,10 +269,10 @@ function greet(btn,i){const img=btn.querySelector('img'),hello=btn.querySelector
 function openDialog(html){if(modal.open)modal.close();detail.innerHTML=html;modal.showModal();$('modal-close').focus()}
 function showFriend(i){const f=friends[i];openDialog(`<img class="friend-image" src="${f.image}" alt="${f.name}" style="background:${f.color}"><article><h2>${f.name}</h2><div class="tag">${f.role}</div><p>${f.line}</p><p><strong>Magical treasure:</strong> ${f.object}</p><div class="modal-actions"><button onclick="goGame(${i})">Play with ${f.name} →</button><button class="quiet-btn" onclick="modal.close()">Keep exploring</button></div></article>`)}
 function showPlace(i){const p=places[i];openDialog(`<img src="${p.image}" alt="${p.name}"><article><h2>${p.name}</h2><p>${p.description}</p><div class="modal-actions"><button onclick="${p.game===null?'goFriends()':'goGame('+p.game+')'}">${p.game===null?'Meet the friends':p.hint} →</button>${[1,2,3,4].includes(i)?`<button class="quiet-btn" onclick="openQuest(${i-1})">Story adventure →</button>`:''}<button class="quiet-btn" onclick="modal.close()">Back to the island</button></div></article>`)}
-function goFriends(){modal.close();$('friends').scrollIntoView({behavior:'smooth'})}
-function goGame(i){if(modal.open)modal.close();selectGame(i);$('learn').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>$('game-stage').querySelector('h3').focus({preventScroll:true}),250)}
+function goFriends(){if(modal.open)modal.close();showRoute('friends',{history:'push',scroll:true,focus:true})}
+function goGame(i){if(modal.open)modal.close();showRoute('play',{history:'push',scroll:true});selectGame(i);$('game-stage').querySelector('h3').focus({preventScroll:true})}
 function watchEpisode(id){watchCatalogEpisode(id)}
-$('modal-close').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});modal.addEventListener('close',()=>{const v=detail.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}detail.innerHTML=''});
+$('modal-close').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});modal.addEventListener('close',()=>{if(modal.open)return;const v=detail.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}detail.innerHTML=''});
 $('friend-cards').innerHTML=friends.map((f,i)=>`<div class="card" style="background:${f.color}"><button class="portrait" onclick="greet(this,${i})" aria-label="Say hello to ${f.name}"><img src="${f.image}" alt="${f.name}" loading="lazy"><span class="hello" aria-hidden="true">Hi, friend! ✦</span></button><article><span class="tag">${f.role}</span><h3>${f.name}</h3><p>${f.description}</p><button onclick="showFriend(${i})">Discover ${f.name} →</button></article></div>`).join('');
 $('world-cards').innerHTML=places.map((p,i)=>`<button class="place" style="background-image:linear-gradient(0deg,#082f32df,transparent 83%),url('${p.image}')" onclick="showPlace(${i})"><strong>${p.name}</strong><span>${p.hint}</span></button>`).join('');
 $('episode-cards').innerHTML=episodes.map(e=>`<article class="episode"><button class="episode-cover" onclick="watchEpisode(${e.id})" aria-label="Watch ${e.title}"><img src="${asset("episode-"+e.id+".jpg")}" alt="" loading="lazy"><span class="duration">${e.length}</span><span class="play-icon" aria-hidden="true">▶</span></button><div class="episode-info"><span class="tag">${e.tag}</span><h3>${e.title}</h3><p>${e.desc}</p></div></article>`).join('');
@@ -399,11 +476,11 @@ const books=[
 ];
 let bookIndex=0,pageIndex=0;
 $('story-library').innerHTML=books.map((b,i)=>`<article class="book-card"><img src="${b.cover}" alt="" loading="lazy"><article><small class="eyebrow" style="margin-bottom:8px">${b.lesson}</small><h3>${b.title}</h3><p>3 illustrated pages · Read or listen together.</p><button onclick="openBook(${i})">Read story →</button></article></article>`).join('');
-function openBook(i){bookIndex=i;pageIndex=0;stopSpeech();$('story-reader').hidden=false;renderBook();$('story-reader').scrollIntoView({behavior:'smooth',block:'start'});if(voiceOn)readStory()}
-function renderBook(){const b=books[bookIndex],p=b.pages[pageIndex],f=friends[b.friend];$('story-reader').innerHTML=`<div class="storybook-scene" style="background-image:linear-gradient(0deg,#123e3b40,transparent),url('${p[0]}')"><img src="${f.image}" alt="${f.name}"></div><div class="storybook-page"><small class="eyebrow">${b.title} · Page ${pageIndex+1} of ${b.pages.length}</small><h3>${p[1]}</h3><p>${p[2]}</p></div><div class="storybook-controls"><button class="quiet-btn" onclick="turnPage(-1)" ${pageIndex===0?'disabled':''}>← Back</button><button onclick="readStory()">🔊 Read aloud</button><button onclick="${pageIndex===b.pages.length-1?'closeBook()':'turnPage(1)'}">${pageIndex===b.pages.length-1?'Finish story ✓':'Next page →'}</button><button class="quiet-btn" onclick="closeBook()">Close</button></div>`}
+function openBook(i){showRoute('stories',{history:'push',scroll:true});bookIndex=i;pageIndex=0;stopSpeech();$('story-reader').hidden=false;$('storybook').classList.add('story-active');renderBook();window.scrollTo({top:0,behavior:'instant'});if(voiceOn)readStory()}
+function renderBook(){const b=books[bookIndex],p=b.pages[pageIndex],f=friends[b.friend];$('story-reader').innerHTML=`<div class="storybook-scene" style="background-image:linear-gradient(0deg,#123e3b40,transparent),url('${p[0]}')"><img src="${f.image}" alt="${f.name}"></div><div class="storybook-page"><small class="eyebrow">${b.title} · Page ${pageIndex+1} of ${b.pages.length}</small><h1 class="activity-heading">${p[1]}</h1><p>${p[2]}</p></div><div class="storybook-controls"><button class="quiet-btn" onclick="turnPage(-1)" ${pageIndex===0?'disabled':''}>← Back</button><button onclick="readStory()">🔊 Read aloud</button><button onclick="${pageIndex===b.pages.length-1?'closeBook()':'turnPage(1)'}">${pageIndex===b.pages.length-1?'Finish story ✓':'Next page →'}</button><button class="quiet-btn" onclick="closeBook()">Close</button></div>`}
 function turnPage(n){const page=pageIndex+n;if(page<0||page>=books[bookIndex].pages.length)return;stopSpeech();pageIndex=page;renderBook();if(voiceOn)readStory()}
 function readStory(){const p=books[bookIndex].pages[pageIndex];speak(p[1]+'. '+p[2],true)}
-function closeBook(){stopSpeech();$('story-reader').hidden=true;$('storybook').scrollIntoView({behavior:'smooth'})}
+function closeBook(){stopSpeech();$('story-reader').hidden=true;$('storybook').classList.remove('story-active');window.scrollTo({top:0,behavior:'instant'})}
 // Creative activities
 const creativeNames=['Coloring studio','Picture puzzle','Dress-up','Music room','Wallpapers'];
 let creativeTab=0,artTemplate=0,paintColor='#f9bf35',artFills={},artRegions=[],artCanvas=null,artCtx=null,puzzleFriend=0,puzzleTiles=[],puzzleSelected=-1,dressFriend=0,dressAccessory='👑',dressColor='#e5f4df';
@@ -541,7 +618,7 @@ function resetIslandProgress(){
  allDone.clear();earned.clear();completedQuests.clear();forestDone=false;
  for(const key of Object.keys(questPositions))delete questPositions[key];
  questIndex=-1;questStep=0;questSolved=false;questFinished=false;questRestart=false;
- $('quest-player').hidden=true;stopSpeech();selectGame(0);renderTreasures();renderQuestCards();renderPassport();saveProgress();renderParentProgress();
+ $('quest-player').hidden=true;$('quests').classList.remove('quest-active');stopSpeech();selectGame(0);renderTreasures();renderQuestCards();renderPassport();saveProgress();renderParentProgress();
 }
 function renderPassport(){
  const count=allDone.size,quests=completedQuests.size;
@@ -555,11 +632,11 @@ function renderQuestCards(){
  return '<article class="quest-card"><div class="quest-art" style="background-image:url(\''+q.setting+'\')"><img src="'+f.image+'" alt="'+f.name+'"></div><div class="quest-card-body"><small>'+q.skill+' · 3 challenges'+(done?' · ✓ Complete':'')+'</small><h3>'+q.title+'</h3><p>'+q.summary+'</p><button type="button" onclick="openQuest('+i+')">'+(done?'Play again':p?'Continue adventure':'Start adventure')+' →</button></div></article>'}).join('');
 }
 function openQuest(i){
- if(!Number.isInteger(i)||i<0||i>=questData.length)return;if(modal.open)modal.close();stopSpeech();questIndex=i;questRestart=completedQuests.has(questData[i].id);questStep=questRestart?0:(questPositions[questData[i].id]||0);questSolved=false;questFinished=false;
- $('quest-player').hidden=false;renderQuest();$('quest-player').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
- $('quest-player').querySelector('h3').focus({preventScroll:true});if(voiceOn)speak(questData[i].steps[questStep].story+' '+questData[i].steps[questStep].question);
+ if(!Number.isInteger(i)||i<0||i>=questData.length)return;if(modal.open)modal.close();showRoute('adventures',{history:'push',scroll:true});stopSpeech();questIndex=i;questRestart=completedQuests.has(questData[i].id);questStep=questRestart?0:(questPositions[questData[i].id]||0);questSolved=false;questFinished=false;
+ $('quest-player').hidden=false;$('quests').classList.add('quest-active');renderQuest();window.scrollTo({top:0,behavior:'instant'});
+ $('quest-player').querySelector('h1').focus({preventScroll:true});if(voiceOn)speak(questData[i].steps[questStep].story+' '+questData[i].steps[questStep].question);
 }
-function closeQuest(){stopSpeech();$('quest-player').hidden=true;questIndex=-1;renderQuestCards();$('quest-cards').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeQuest(){stopSpeech();$('quest-player').hidden=true;questIndex=-1;$('quests').classList.remove('quest-active');renderQuestCards();window.scrollTo({top:0,behavior:'instant'})}
 function questOptionMarkup(opt){
  if(typeof opt==='string')return letterSafe(opt);
  if(opt.shape)return '<span aria-hidden="true" class="quest-shape '+opt.shape+'"></span>';
@@ -568,10 +645,10 @@ function questOptionMarkup(opt){
 }
 function renderQuest(){
  if(questIndex<0)return;const q=questData[questIndex],f=friends[q.friend],step=q.steps[questStep];
- const top='<div class="quest-player-head" style="background:'+f.color+'"><img src="'+f.image+'" alt=""><div><h3 tabindex="-1">'+q.title+'</h3><p>'+q.skill+'</p></div><button class="quiet-btn" onclick="closeQuest()">Choose another ✕</button></div>';
+ const top='<div class="quest-player-head" style="background:'+f.color+'"><img src="'+f.image+'" alt=""><div><h1 class="activity-heading" tabindex="-1">'+q.title+'</h1><p>'+q.skill+'</p></div><button class="quiet-btn" onclick="closeQuest()">Choose another ✕</button></div>';
  const scene='<div class="quest-scene" style="background-image:url(\''+q.setting+'\')">'+(questFinished?'<div class="quest-object-row">✦ '+f.emoji+' ✦</div><p>'+q.ending+'</p>':'<div class="quest-object-row" role="img" aria-label="'+letterSafe(step.visual)+'">'+step.visual+'</div><p>'+step.story+'</p>')+'</div>';
  let body;
- if(questFinished){body='<div class="quest-challenge"><img class="quest-reward" src="'+f.treasure+'" alt=""><h4>'+q.badge+'!</h4><p>Adventure complete. Your sticker is in your passport.</p><div class="quest-controls"><a class="btn" href="#passport">See passport →</a><button class="quiet-btn" onclick="openQuest('+questIndex+')">Play again</button></div></div>'}
+ if(questFinished){body='<div class="quest-challenge"><img class="quest-reward" src="'+f.treasure+'" alt=""><h4>'+q.badge+'!</h4><p>Adventure complete. Your sticker is in your passport.</p><div class="quest-controls"><a class="btn" href="/passport/" data-route="passport">See passport →</a><button class="quiet-btn" onclick="openQuest('+questIndex+')">Play again</button></div></div>'}
  else{body='<div class="quest-challenge"><div class="quest-progress"><span>Challenge '+(questStep+1)+' of '+q.steps.length+'</span><div class="progress-track" role="progressbar" aria-label="Adventure progress" aria-valuemin="0" aria-valuemax="'+q.steps.length+'" aria-valuenow="'+questStep+'"><div class="progress-fill" style="width:'+(questStep/q.steps.length*100)+'%"></div></div></div><h4>'+step.question+'</h4><div class="quest-choices">'+step.options.map((o,i)=>'<button class="quest-answer" aria-label="'+letterSafe(typeof o==='string'?o:o.label)+'" onclick="answerQuest(this,'+i+')">'+questOptionMarkup(o)+'</button>').join('')+'</div><p id="quest-feedback" class="quest-feedback" aria-live="polite"></p><div class="quest-controls"><button class="quiet-btn" onclick="readQuest()">🔊 Read aloud</button><button id="quest-next" hidden onclick="nextQuest()">'+(questStep===q.steps.length-1?'Finish adventure':'Continue')+' →</button></div></div>'}
  $('quest-player').innerHTML=top+'<div class="quest-play-area">'+scene+body+'</div>';
 }
@@ -588,7 +665,7 @@ function nextQuest(){
  if(questIndex<0||!questSolved||questFinished)return;const q=questData[questIndex];questSolved=false;questStep++;
  if(questStep>=q.steps.length){questFinished=true;questStep=q.steps.length-1;completedQuests.add(q.id);delete questPositions[q.id];renderQuestCards();renderPassport();saveProgress();speak(q.ending)}
  else{if(!questRestart)questPositions[q.id]=questStep;renderQuestCards();saveProgress();if(voiceOn)speak(q.steps[questStep].story+' '+q.steps[questStep].question)}
- renderQuest();$('quest-player').querySelector('h3').focus({preventScroll:true});
+ renderQuest();$('quest-player').querySelector('h1').focus({preventScroll:true});
 }
 // Update Watch from a small, verified local catalogue. No social platform tracking.
 let episodeFilter='All',episodeList=episodes.slice();
@@ -601,7 +678,7 @@ function renderEpisodeLibrary(){
 }
 function filterEpisodes(filter){episodeFilter=filter;renderEpisodeLibrary()}
 function watchCatalogEpisode(id){
- const e=episodeList.find(x=>x.id===id);if(!e)return;
+ const e=episodeList.find(x=>x.id===id);if(!e)return;showRoute('watch',{history:'push'});
  if(!navigator.onLine){openDialog('<article><h2>Watch when connected</h2><p>Videos need an internet connection. You can still explore the learning adventures offline.</p><button onclick="modal.close()">Close</button></article>');return}
  openDialog('<video controls autoplay playsinline preload="metadata" poster="episode-'+id+'.jpg" src="episode-'+id+'.mp4" aria-label="'+letterSafe(e.title)+'"></video><div class="video-title"><h3>'+letterSafe(e.title)+'</h3><p>'+letterSafe(e.desc)+'</p><p id="video-error" class="v7-status" hidden>Video could not load. Check your connection and try again.</p>'+(episodeQuest[id]!==undefined?'<button onclick="openQuest('+episodeQuest[id]+')">Play the adventure →</button>':'')+'</div>');
  detail.querySelector('video').addEventListener('error',()=>{if($('video-error'))$('video-error').hidden=false},{once:true});
@@ -623,11 +700,84 @@ async function installIsland(){if(!installPrompt)return;const prompt=installProm
 function initializeApp(){
  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){$('app-note').textContent='You are using the installed Magic Island app.'}
  if('serviceWorker' in navigator&&location.protocol!=='file:'){
- navigator.serviceWorker.register('./sw.js').then(()=>{navigator.serviceWorker.ready.then(()=>$('offline-note').textContent='Learning games are available offline after the island finishes loading.')}).catch(()=>$('offline-note').textContent='Offline learning is unavailable in this browser.');
+ navigator.serviceWorker.register('/sw.js',{scope:'/'}).then(()=>{navigator.serviceWorker.ready.then(()=>$('offline-note').textContent='Learning games are available offline after the island finishes loading.')}).catch(()=>$('offline-note').textContent='Offline learning is unavailable in this browser.');
  }
  refreshConnection();
 }
 restoreProgress();renderQuestCards();renderPassport();renderTabs();renderTreasures();renderEpisodeLibrary();loadEpisodeCatalogue();initializeApp();
+
+// Path-based navigation. A single app instance retains progress while the user moves
+// between real subpage URLs; each route has its own statically generated HTML entry.
+const routeDefs=[
+ {id:'home',path:'/',panel:'home-view',title:'Tiko’s Magic Island | Little adventures. Big wonders.'},
+ {id:'friends',path:'/friends/',panel:'friends',title:'Meet the Friends'},
+ {id:'island',path:'/island/',panel:'island',title:'Explore the Island'},
+ {id:'watch',path:'/watch/',panel:'watch',title:'Watch Adventures'},
+ {id:'adventures',path:'/adventures/',panel:'quests',title:'Interactive Adventures'},
+ {id:'play',path:'/play/',panel:'learn',title:'Play & Learn'},
+ {id:'passport',path:'/passport/',panel:'passport',title:'My Island Passport'},
+ {id:'stories',path:'/stories/',panel:'storybook',title:'Storybooks'},
+ {id:'create',path:'/create/',panel:'creative',title:'Creative Studio'},
+ {id:'about',path:'/about/',panel:'about',title:'Our Story'},
+ {id:'parents',path:'/parents/',panel:'parents',title:'For Parents & Families'}
+];
+const legacyRoutes={home:'home',friends:'friends',island:'island',watch:'watch',quests:'adventures',learn:'play',passport:'passport',storybook:'stories',creative:'create',about:'about',parents:'parents'};
+let activeRoute=null;
+function routeFromURL(path,hash){
+ const cleaned=path.replace(/index\.html$/,'').replace(/\/+$/,'')||'/';
+ const found=routeDefs.find(r=>(r.path.replace(/\/+$/,'')||'/')===cleaned);
+ if(cleaned==='/'&&hash&&Object.prototype.hasOwnProperty.call(legacyRoutes,hash.slice(1)))return legacyRoutes[hash.slice(1)];
+ return found?found.id:'home';
+}
+function setMenu(open){
+ $('site-nav-links').classList.toggle('menu-open',open);
+ $('menu-toggle').setAttribute('aria-expanded',String(open));
+ $('menu-toggle').textContent=open?'Close menu ✕':'Menu ☰';
+}
+function toggleMenu(){setMenu($('menu-toggle').getAttribute('aria-expanded')!=='true')}
+function showRoute(id,options={}){
+ const route=routeDefs.find(r=>r.id===id)||routeDefs[0];
+ const changed=activeRoute!==route.id;
+ if(changed&&activeRoute!==null){
+  stopSpeech();
+  if(activeRoute==='create')stopMusic();
+  if(modal.open)modal.close();
+ }
+ routeDefs.forEach(r=>{$(r.panel).hidden=r.id!==route.id});
+ activeRoute=route.id;
+ document.body.dataset.page=route.id;
+ document.title=route.id==='home'?route.title:route.title+' | Tiko’s Magic Island';
+ document.querySelectorAll('a[data-route]').forEach(a=>{if(a.dataset.route===route.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(options.history&&location.protocol!=='file:'){
+  const target=route.path;if(location.pathname!==target||location.hash){
+   if(options.history==='replace')history.replaceState({route:route.id},'',target);
+   else history.pushState({route:route.id},'',target);
+  }
+ }
+ setMenu(false);
+ if(changed||options.scroll===true){
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+  if(options.focus){const heading=$(route.panel).querySelector('h1,h2');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}}
+ }
+}
+function initRoutes(){
+ const current=routeFromURL(location.pathname,location.hash);
+ showRoute(current,{history:'replace',scroll:true});
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ document.addEventListener('click',e=>{
+  const skip=e.target.closest?.('.skip-link');if(skip){e.preventDefault();$('app-main').focus();return}
+  const a=e.target.closest?.('a[data-route]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank')return;
+  const id=a.dataset.route;if(!routeDefs.some(r=>r.id===id))return;
+  e.preventDefault();
+  if(id==='adventures'&&questIndex>=0&&a.dataset.overview==='true')closeQuest();
+  if(id==='stories'&&a.dataset.overview==='true')closeBook();
+  showRoute(id,{history:'push',focus:true,scroll:true});
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('menu-toggle').getAttribute('aria-expanded')==='true'){setMenu(false);$('menu-toggle').focus()}});
+ window.addEventListener('popstate',()=>showRoute(routeFromURL(location.pathname,location.hash),{scroll:true,focus:true}));
+ window.addEventListener('hashchange',()=>{if(location.pathname==='/'&&Object.prototype.hasOwnProperty.call(legacyRoutes,location.hash.slice(1)))showRoute(routeFromURL(location.pathname,location.hash),{history:'replace',scroll:true,focus:true})});
+}
+initRoutes();
 
 </script>
 </body></html>

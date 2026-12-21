@@ -6,13 +6,13 @@ const nothing=()=>{};
 const canvasCtx=new Proxy({isPointInPath:()=>true,drawImage:nothing},{get:(obj,k)=>obj[k]||nothing,set:(obj,k,v)=>(obj[k]=v,true)});
 class FakePath {ellipse(){} moveTo(){} lineTo(){} closePath(){} bezierCurveTo(){} quadraticCurveTo(){}}
 class E{
- constructor(){this._html='';this.textContent='';this.hidden=true;this.style={setProperty:nothing};this.disabled=false;this.classList={add:nothing,remove:nothing};this.attributes={};this.complete=true;this.naturalWidth=512;this.naturalHeight=512;this.dataset={};this.width=600;this.height=500}
+ constructor(){this._html='';this.textContent='';this.hidden=true;this.style={setProperty:nothing};this.disabled=false;this.classList={add:nothing,remove:nothing,toggle:nothing};this.attributes={};this.complete=true;this.naturalWidth=512;this.naturalHeight=512;this.dataset={};this.width=600;this.height=500}
  set innerHTML(h){this._html=h;if(h.includes('id="next-btn"')){get('next-btn').hidden=true;get('feedback').textContent=''}if(h.includes('id="quest-next"')){get('quest-next').hidden=true;get('quest-feedback').textContent=''}}
  get innerHTML(){return this._html}
- addEventListener(){}setAttribute(k,v){this.attributes[k]=v}querySelector(name){return get(name)}querySelectorAll(){return []}focus(){}showModal(){this.open=true}close(){this.open=false}scrollIntoView(){}append(){}appendChild(){}remove(){}click(){}getContext(){return canvasCtx}toDataURL(){return 'data:image/png;base64,abcd'}getBoundingClientRect(){return {left:0,top:0,width:600,height:500}}
+ addEventListener(){}setAttribute(k,v){this.attributes[k]=v}getAttribute(k){return this.attributes[k]||null}removeAttribute(k){delete this.attributes[k]}querySelector(name){return get(name)}querySelectorAll(){return []}focus(){}showModal(){this.open=true}close(){this.open=false}scrollIntoView(){}append(){}appendChild(){}remove(){}click(){}getContext(){return canvasCtx}toDataURL(){return 'data:image/png;base64,abcd'}getBoundingClientRect(){return {left:0,top:0,width:600,height:500}}
 }
 const elements=new Map(),get=k=>{if(!elements.has(k))elements.set(k,new E());return elements.get(k)};
-const storage=new Map();const ctx=vm.createContext({console,document:{getElementById:get,createElement:()=>new E(),body:new E()},window:{print:nothing,addEventListener:nothing,confirm:()=>true},navigator:{onLine:true},location:{protocol:'file:'},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async()=>({ok:false}),Path2D:FakePath,SpeechSynthesisUtterance:function(){},setTimeout:(fn)=>fn(),matchMedia:()=>({matches:false})});
+const storage=new Map();const ctx=vm.createContext({console,document:{getElementById:get,createElement:()=>new E(),body:new E(),querySelectorAll:()=>[],addEventListener:nothing},window:{print:nothing,addEventListener:nothing,confirm:()=>true,scrollTo:nothing},navigator:{onLine:true},location:{protocol:'file:',pathname:'/',hash:''},history:{scrollRestoration:'auto',pushState:nothing,replaceState:nothing},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async()=>({ok:false}),Path2D:FakePath,SpeechSynthesisUtterance:function(){},setTimeout:(fn)=>fn(),matchMedia:()=>({matches:false})});
 vm.runInContext(code,ctx);const test=code=>vm.runInContext(code,ctx);ctx.btn=new E();
 const games=JSON.parse(test('JSON.stringify(games.map((g,i)=>({name:g.name,questions:questions[i],group:gameGroup[i]})))'));
 assert.equal(games.length,23);
@@ -74,3 +74,19 @@ assert.equal(test('questStep'),1);
 test('setProgressPreference(false)');assert(!storage.has('tiko-magic-island-progress-v7'));
 test('filterEpisodes("Comedy")');assert(get('episode-cards').innerHTML.includes('watchEpisode(5)'));assert(get('episode-cards').innerHTML.includes('watchEpisode(9)'));assert(!get('episode-cards').innerHTML.includes('watchEpisode(8)'));
 console.log('PASS: all 4 quests/12 correct and incorrect answers, passport badges, opt-in, persistence, partial quest resume, reset, and episode filter.');
+
+assert.equal(test('routeDefs.length'),11);
+assert.equal(test('routeFromURL("/watch/","")'),'watch');
+assert.equal(test('routeFromURL("/play/index.html","")'),'play');
+assert.equal(test('routeFromURL("/","#learn")'),'play');
+assert.equal(test('routeFromURL("/","#quests")'),'adventures');
+for(const id of ['home','friends','island','watch','adventures','play','passport','stories','create','about','parents']){
+ test('showRoute('+JSON.stringify(id)+')');
+ const panels=JSON.parse(test('JSON.stringify(routeDefs)'));
+ for(const panel of panels)assert.equal(get(panel.panel).hidden,panel.id!==id, panel.id);
+}
+test('showRoute("watch");openQuest(2)');assert.equal(test('activeRoute'),'adventures');
+test('goGame(0)');assert.equal(test('activeRoute'),'play');
+test('openBook(2)');assert.equal(test('activeRoute'),'stories');
+test('watchEpisode(9)');assert.equal(test('activeRoute'),'watch');
+console.log('PASS: 11 exclusive page views, direct and legacy route resolution, video-to-quest, island-to-game and story navigation.');
