@@ -1,0 +1,76 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const file=process.argv[2]||'index.html';
+const s=fs.readFileSync(file,'utf8');
+const code=s.match(/<script>([\s\S]*?)<\/script>/)[1];
+const nothing=()=>{};
+const canvasCtx=new Proxy({isPointInPath:()=>true,drawImage:nothing},{get:(obj,k)=>obj[k]||nothing,set:(obj,k,v)=>(obj[k]=v,true)});
+class FakePath {ellipse(){} moveTo(){} lineTo(){} closePath(){} bezierCurveTo(){} quadraticCurveTo(){}}
+class E{
+ constructor(){this._html='';this.textContent='';this.hidden=true;this.style={setProperty:nothing};this.disabled=false;this.classList={add:nothing,remove:nothing};this.attributes={};this.complete=true;this.naturalWidth=512;this.naturalHeight=512;this.dataset={};this.width=600;this.height=500}
+ set innerHTML(h){this._html=h;if(h.includes('id="next-btn"')){get('next-btn').hidden=true;get('feedback').textContent=''}if(h.includes('id="quest-next"')){get('quest-next').hidden=true;get('quest-feedback').textContent=''}}
+ get innerHTML(){return this._html}
+ addEventListener(){}setAttribute(k,v){this.attributes[k]=v}querySelector(name){return get(name)}querySelectorAll(){return []}focus(){}showModal(){this.open=true}close(){this.open=false}scrollIntoView(){}append(){}appendChild(){}remove(){}click(){}getContext(){return canvasCtx}toDataURL(){return 'data:image/png;base64,abcd'}getBoundingClientRect(){return {left:0,top:0,width:600,height:500}}
+}
+const elements=new Map(),get=k=>{if(!elements.has(k))elements.set(k,new E());return elements.get(k)};
+const storage=new Map();const ctx=vm.createContext({console,document:{getElementById:get,createElement:()=>new E(),body:new E()},window:{print:nothing,addEventListener:nothing,confirm:()=>true},navigator:{onLine:true},location:{protocol:'file:'},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async()=>({ok:false}),Path2D:FakePath,SpeechSynthesisUtterance:function(){},setTimeout:(fn)=>fn(),matchMedia:()=>({matches:false})});
+vm.runInContext(code,ctx);const test=code=>vm.runInContext(code,ctx);ctx.btn=new E();
+const games=JSON.parse(test('JSON.stringify(games.map((g,i)=>({name:g.name,questions:questions[i],group:gameGroup[i]})))'));
+assert.equal(games.length,23);
+let rounds=0;
+for(let g=0;g<games.length;g++){
+ test('selectGame('+g+')');
+ for(let r=0;r<games[g].questions.length;r++){
+  rounds++;const q=games[g].questions[r];
+  assert(get('game-stage').innerHTML.includes(q.question),'question missing '+g);
+  assert(get('next-btn').hidden);
+  if(['count','train','add','word','shape','color','quiz','listen','size'].includes(q.type)){
+   const val=q.type==='count'||q.type==='train'?q.n:q.type==='add'?q.a+q.b:q.correct??q.answer;
+   test('checkAnswer(btn,"WRONG")');assert(get('feedback').textContent.includes('Try another'),'wrong answer '+g);
+   test('checkAnswer(btn,'+JSON.stringify(String(val))+')')
+  }else if(q.type==='bubble'){for(let i=0;i<q.n;i++){ctx.b=new E();test('popBubble(b)')}}
+  else if(q.type==='forest'){for(let i=0;i<3;i++){ctx.b=new E();test('findGem(b)')}}
+  else if(q.type==='memory'){const deck=JSON.parse(test('JSON.stringify(memoryDeck)'));for(let n=0;n<4;n++){for(const i of deck.map((v,i)=>v===n?i:-1).filter(i=>i>=0))test('flipMemory('+i+')')}}
+  else if(q.type==='rhythm'){test('playRhythm()');for(const n of q.seq)test('tapRhythm('+n+')')}
+  else if(q.type==='clean'){const wrong=q.items.findIndex((_,i)=>!q.trash.includes(i));ctx.b=new E();test('cleanOcean(b,'+wrong+')');assert(get('feedback').textContent.includes('belongs'));for(const i of q.trash){ctx.b=new E();test('cleanOcean(b,'+i+')')}}
+  else throw new Error('unknown type '+q.type);
+  assert(!get('next-btn').hidden,'not solved '+g+' round '+r+' '+q.type);test('advance()')
+ }
+ assert(test('allDone.has('+g+')'),'game not completed '+g);
+}
+assert.equal(get('treasure-count').textContent,'4 / 4 found');assert.equal(test('allDone.size'),23);
+for(let i=0;i<6;i++){test('showPlace('+i+')');assert(get('detail').innerHTML.includes('modal-actions'))}
+for(const id of [1,2,5,6,7,8,9]){test('watchEpisode('+id+')');assert(get('detail').innerHTML.includes('<video'))}
+for(let i=0;i<4;i++){test('openBook('+i+')');assert(get('story-reader').innerHTML.includes('Page 1'));test('turnPage(1)');assert(get('story-reader').innerHTML.includes('Page 2'));test('turnPage(1)');assert(get('story-reader').innerHTML.includes('Page 3'));test('closeBook()');assert(get('story-reader').hidden)}
+test('selectCreative(0)');for(let i=0;i<4;i++){test('chooseDrawing('+i+')');assert(test('artRegions.length')>=4);test('choosePaint("#ed6262");fillArt(0)');assert.equal(test('artFills[0]'),'#ed6262');test('clearArt()');assert.equal(test('Object.keys(artFills).length'),0)}
+test('selectCreative(1);choosePuzzle(2)');test('puzzleTiles=[1,0,2,3,4,5,6,7,8];swapTile(0);swapTile(1)');assert(get('puzzle-message').textContent.includes('completed'));
+test('selectCreative(2);chooseDress(3);chooseAccessory(2);chooseDressColor(1)');assert(get('creative-panel').innerHTML.includes('🎀'));test('saveDress()');
+test('selectCreative(3);playNote(3);playMelody(0);stopMusic()');test('selectCreative(4)');assert(get('creative-panel').innerHTML.includes('All four friends'));
+for(let i=0;i<4;i++){test('printWorksheet('+i+')');assert(get('print-sheet').innerHTML.includes('Little adventurer'))}
+console.log('PASS: '+games.length+' games, '+rounds+' rounds, 4 rewards, map dialogs, seven video dialogs, 4 stories, coloring, puzzle, dress-up, music, wallpapers, 4 printable sheets. Mocked DOM logic only.');
+console.log(games.map((g,i)=>i+': '+g.name).join('\n'));
+
+assert.equal(test('questData.length'),4);
+for(let i=0;i<4;i++){
+ test('openQuest('+i+')');assert(test('questStep')===0);
+ const steps=JSON.parse(test('JSON.stringify(questData['+i+'].steps)'));
+ for(let j=0;j<steps.length;j++){
+  ctx.qbtn=new E();test('answerQuest(qbtn,'+((steps[j].answer+1)%steps[j].options.length)+')');
+  assert(get('quest-feedback').textContent.includes('Try another'));
+  test('answerQuest(qbtn,'+steps[j].answer+')');assert(!get('quest-next').hidden);
+  test('nextQuest()');
+ }
+ assert(test('questFinished'));assert(test('completedQuests.has(questData['+i+'].id)'));
+}
+assert.equal(test('completedQuests.size'),4);
+assert(get('passport-stats').innerHTML.includes('4/4'));
+test('setProgressPreference(true)');assert(storage.has('tiko-magic-island-progress-v7'));
+test('allDone.clear();earned.clear();completedQuests.clear();restoreProgress()');
+assert.equal(test('allDone.size'),23);assert.equal(test('completedQuests.size'),4);assert.equal(test('earned.size'),4);
+test('resetIslandProgress()');assert.equal(test('allDone.size'),0);assert.equal(test('completedQuests.size'),0);
+test('openQuest(2);answerQuest(qbtn,1);nextQuest()');
+assert.equal(test('questPositions.garden'),1);
+test('delete questPositions.garden;restoreProgress();openQuest(2)');
+assert.equal(test('questStep'),1);
+test('setProgressPreference(false)');assert(!storage.has('tiko-magic-island-progress-v7'));
+test('filterEpisodes("Comedy")');assert(get('episode-cards').innerHTML.includes('watchEpisode(5)'));assert(get('episode-cards').innerHTML.includes('watchEpisode(9)'));assert(!get('episode-cards').innerHTML.includes('watchEpisode(8)'));
+console.log('PASS: all 4 quests/12 correct and incorrect answers, passport badges, opt-in, persistence, partial quest resume, reset, and episode filter.');
