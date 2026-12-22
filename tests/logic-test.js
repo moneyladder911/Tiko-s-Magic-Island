@@ -100,7 +100,7 @@ test('showRoute("studios");openStudioReel(8)');assert.equal(test('activeRoute'),
 test('showRoute("partners")');get('project-company').value='Example preschool';get('project-goal').value='Early learning materials';get('project-type').value='Education collaboration';get('project-timeline').value='February';get('project-adult').checked=true;
 test('preparePartnerBrief({preventDefault(){}})');assert(get('brief-message').value.includes('Example preschool'));assert(get('brief-message').value.includes('Early learning materials'));assert(!get('brief-result').hidden);
 test('showRoute("home")');assert(get('brief-result').hidden);assert.equal(get('brief-message').value,'');
-test('showRoute("race")');for(let racer=0;racer<4;racer++){test('chooseRacer('+racer+')');assert(get('racer-options').innerHTML.includes('race-'+['tico','momo','lulu','bubble'][racer]+'.jpg'))}
+test('showRoute("race")');for(let racer=0;racer<4;racer++){test('chooseRacer('+racer+')');assert(get('racer-options').innerHTML.includes('race-'+['tico','momo','lulu','bubble'][racer]+'.webp'))}
 for(let course=0;course<3;course++){
  test('resetRace();chooseRaceCourse('+course+');startRace()');
  const gates=JSON.parse(test('JSON.stringify(raceCourses['+course+'].questions)'));

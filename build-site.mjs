@@ -22,7 +22,9 @@ const pages=[
  ['race','race','Magic Island Grand Prix','Choose an island racer and solve five interactive learning gates in a gentle racing game.']
 ];
 await mkdir(output,{recursive:true});
-const shell=await readFile(path.join(root,'index.html'),'utf8');
+const rootFiles=await readdir(root);
+const episodeWebpIds=rootFiles.map(f=>/^episode-(\d+)\.webp$/.exec(f)).filter(Boolean).map(m=>Number(m[1]));
+const shell=(await readFile(path.join(root,'index.html'),'utf8')).replace(/const optimizedEpisodeIds=\[[^\]]*\];/,'const optimizedEpisodeIds='+JSON.stringify(episodeWebpIds)+';');
 const escapeHTML=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 for(const [id,slug,title,description] of pages){
  const dir=path.join(output,slug);await mkdir(dir,{recursive:true});
@@ -33,7 +35,10 @@ for(const [id,slug,title,description] of pages){
   .replace(/data-route-panel="([a-z]+)"(?: hidden)?/g,(_,view)=>'data-route-panel="'+view+'"'+(view===id?'':' hidden'));
  await writeFile(path.join(dir,'index.html'),html);
 }
-const assets=(await readdir(root)).filter(f=>/\.(jpg|mp4|png)$/i.test(f)||['manifest.webmanifest','sw.js','episodes.json','polish.js'].includes(f));
+const assets=(await readdir(root)).filter(f=>/\.(jpg|webp|mp4|png)$/i.test(f)||['manifest.webmanifest','sw.js','episodes.json','polish.js','offline.js','offline.html'].includes(f));
 for(const file of assets)await copyFile(path.join(root,file),path.join(output,file));
+const episodeArt=rootFiles.filter(f=>/^episode-\d+\.(jpg|webp)$/.test(f)&&(!f.endsWith('.jpg')||!rootFiles.includes(f.replace('.jpg','.webp'))));
+const worker=await readFile(path.join(root,'sw.js'),'utf8');
+await writeFile(path.join(output,'sw.js'),worker.replace('const EPISODE_ART=[];','const EPISODE_ART='+JSON.stringify(episodeArt.map(f=>'/'+f))+';'));
 await buildPolish(root,output);
 console.log('Built '+(pages.length+polishPages.length)+' dedicated pages and '+assets.length+' shared assets in public/.');

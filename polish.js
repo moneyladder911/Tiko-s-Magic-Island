@@ -15,7 +15,7 @@
  function selectGame(i,focus=false){g=i;step=0;solved=false;renderGame();if(focus){stage.querySelector('h2').focus();if(innerWidth<701)stage.scrollIntoView({block:'start',behavior:'smooth'})}}
  function renderGame(){
   const game=data[g];list.querySelectorAll('[data-game]').forEach((b,i)=>{b.classList.toggle('active',i===g);b.setAttribute('aria-pressed',String(i===g));b.querySelector('b').textContent=done.has(i)?'✓':'→'});
-  const header='<header class="pl-game-top" style="--tint:'+game.color+'"><img src="/'+game.friend+'.jpg" alt=""><div><h2 tabindex="-1">'+game.name+'</h2><small>'+game.desc+'</small></div></header>';
+  const header='<header class="pl-game-top" style="--tint:'+game.color+'"><img src="/'+game.friend+'.webp" alt=""><div><h2 tabindex="-1">'+game.name+'</h2><small>'+game.desc+'</small></div></header>';
   if(step===game.rounds.length){done.add(g);list.querySelector('[data-game="'+g+'"] b').textContent='✓';stage.innerHTML=header+'<div class="pl-game-body"><h3>Brawo!</h3><p class="pl-visual" aria-label="Pięć gwiazdek">⭐ ⭐ ⭐ ⭐ ⭐</p><p>Udało Ci się rozwiązać wszystkie pięć zagadek!</p><button class="pl-button" id="pl-replay">Zagraj jeszcze raz</button> <button class="pl-button secondary" id="pl-next-game">Następna gra →</button></div>';$('pl-replay').onclick=()=>selectGame(g);$('pl-next-game').onclick=()=>selectGame((g+1)%data.length,true);return}
   const q=game.rounds[step];stage.innerHTML=header+'<div class="pl-game-body"><div class="pl-progress"><span>Zadanie '+(step+1)+' z '+game.rounds.length+'</span><progress max="'+game.rounds.length+'" value="'+step+'" aria-label="Postępy"></progress></div><h3 id="pl-question" tabindex="-1">'+esc(q.prompt)+'</h3><div class="pl-visual">'+esc(q.visual)+'</div><div class="pl-options">'+q.options.map((o,i)=>'<button class="pl-option" data-answer="'+i+'" aria-label="'+esc(label(o))+'">'+artwork(o)+'</button>').join('')+'</div><div id="pl-feedback" class="pl-feedback" role="status" aria-live="polite"></div><button id="pl-next" class="pl-button" hidden>'+(step===game.rounds.length-1?'Zakończ →':'Następne zadanie →')+'</button></div>';
   stage.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(solved)return;const correct=Number(b.dataset.answer)===q.answer;stage.querySelectorAll('[data-answer]').forEach(x=>x.classList.remove('incorrect'));if(!correct){b.classList.add('incorrect');$('pl-feedback').textContent='Spróbuj jeszcze raz. Dasz radę!';return}solved=true;b.classList.add('correct');stage.querySelector('progress').value=step+1;stage.querySelectorAll('[data-answer]').forEach(x=>x.disabled=true);$('pl-feedback').textContent='Świetnie! '+label(q.options[q.answer])+'! ⭐';$('pl-next').hidden=false;$('pl-next').focus()});
@@ -54,5 +54,5 @@
   $('pl-download').onclick=()=>{const a=document.createElement('a');a.download='moja-magiczna-wyspa.png';a.href=canvas.toDataURL('image/png');a.click()};
  }
  window.addEventListener('pagehide',stopVoice);
- if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
 })();

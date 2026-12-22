@@ -1,10 +1,10 @@
-# Tiko's Magic Island — V10
+# Tiko's Magic Island — V11
 
 A static, child-friendly learning platform with 17 dedicated pages: Home, Friends, Island, Watch, Adventures, Play & Learn, Passport, Stories, Create, About, Parents, Entertainment, Learning, Educators, Studios, Partnerships and Grand Prix. The studio portfolio showcases existing original episodes; commercial inquiries are prepared on-device and sent by the adult visitor via the existing Instagram profile. The free learning paths, mini lessons and race mode require no account. Each page has a real URL, distinct HTML entry and page title. Client-side navigation preserves the current session's progress; direct URLs, refresh, and the browser's back/forward buttons work. No database, account system or advertising trackers are used. Device-only saving remains optional.
 
 ## Add an episode
-1. Export a numbered video and JPEG thumbnail: `episode-10.mp4` and `episode-10.jpg` (keep files within the hosting limits).
-2. Upload both files at repository root.
+1. Export a numbered video and JPEG thumbnail (or optimized WebP): `episode-10.mp4` and `episode-10.jpg` (keep files within the hosting limits).
+2. Upload both files at repository root. If you upload a WebP thumbnail with the same episode number, the build prefers it; otherwise the JPEG works.
 3. Add an entry to `episodes.json` with a positive unique numeric id, title, tag, length, and desc. Existing records are the template. Update the files in one commit.
 4. Cloudflare deploys the commit when Git integration is active. Verify the video and thumbnail on the public website.
 
@@ -13,7 +13,7 @@ YouTube publication alone does not add an episode. The locally hosted videos are
 ## Build and preview
 From the repository root run `node build-site.mjs` and `python3 -m http.server 8080 --directory public`. Open http://localhost:8080. The build writes separate route directories to `public/` with a shared set of assets. Edit the root index.html source rather than individual generated pages.
 
-Run `node tests/logic-test.js` and, after building, `node tests/service-worker-test.js` to check existing games, story quests, route logic and offline precaching. The installer uses available browser/device voices, not original character voice recordings. Streamed videos require internet.
+Run `node tests/logic-test.js` and, after building, `node tests/service-worker-test.js` to check existing games, story quests, route logic and progressive offline caching. The installer uses available browser/device voices, not original character voice recordings. Streamed videos require internet.
 
 ## Deployment
 Cloudflare's Wrangler custom build runs the build script before deployment; Vercel also uses the same script and public output directory. Both serve the actual subpage files. Existing root hash bookmarks such as `/#learn` and `/#island` redirect client-side to dedicated paths.
@@ -23,3 +23,6 @@ V9 retains V8 game IDs, routes and optional progress storage. New learning paths
 ## V10 — Polish edition and original artwork
 The homepage now uses seven separate purpose-built illustrations; the studio workstation is conceptual artwork and does not depict a claimed physical studio. The PL switch links to eight dedicated Polish pages under /pl/: homepage, island, games, books, films, creativity, parents and studio. The six new Polish games contain five practice questions each. All four storybooks are translated, including optional device-provided Polish text-to-speech; original videos remain in English with Polish titles and descriptions. The Polish canvas supports drawing and local image download. Polish activity completion is session-only, separate from the optional English passport.
 Polish route markup is built from build-polish.mjs, polish-data.mjs and polish.css. Runtime interaction is in polish.js. Run node tests/polish-test.mjs after rebuilding. The English experience is preserved. No new accounts, advertising trackers or backend collection.
+
+## V11 — mobile performance and puzzle fix
+Artwork uses optimized WebP with responsive smaller mobile hero/card variants; original JPEG files are retained for compatibility and wallpaper downloads. Only the active hero is prioritized on the homepage; other images decode asynchronously and load lazily. The creative canvas and episode catalogue initialize when needed. The service worker starts with a single lightweight offline fallback instead of fetching the entire island. Visited files are cached progressively; parents can explicitly save the whole island for offline games, stories and original wallpaper downloads. Videos are always streamed on demand. The picture puzzle uses a full-width square 3×3 grid with explicit rows and touch/keyboard-friendly selection. The deployed custom-domain configuration is unchanged.
