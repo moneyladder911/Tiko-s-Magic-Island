@@ -12,7 +12,13 @@ const pages=[
  ['stories','stories','Storybooks','Read illustrated stories about friendship, courage, patience and curiosity.'],
  ['create','create','Creative Studio','Discover coloring, puzzles, dress-up and music with the Magic Island friends.'],
  ['about','about','Our Story','Discover the original story and purpose behind Tiko’s Magic Island.'],
- ['parents','parents','For Parents & Families','Find family resources, printable activities and optional device-only learning progress controls.']
+ ['parents','parents','For Parents & Families','Find family resources, printable activities and optional device-only learning progress controls.'],
+ ['entertainment','entertainment','Magic Island Entertainment','Meet the island friends and discover original animated adventures and stories.'],
+ ['academy','learn','Magic Island Learning','Play free games and follow guided learning paths for early numbers, shapes, words and discovery.'],
+ ['educators','educators','For Educators','Explore free guided early-years activities, mini lessons and print-ready worksheets.'],
+ ['studios','studios','Magic Island Studios','Explore original character-led animation and creative production for adult-facing brand and education campaigns.'],
+ ['partners','partners','Brand Partnerships','Connect with Magic Island Studios to discuss education, creative campaigns and character collaborations.'],
+ ['race','race','Magic Island Grand Prix','Choose an island racer and solve five interactive learning gates in a gentle racing game.']
 ];
 await mkdir(output,{recursive:true});
 const shell=await readFile(path.join(root,'index.html'),'utf8');

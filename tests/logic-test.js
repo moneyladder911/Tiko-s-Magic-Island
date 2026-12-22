@@ -75,12 +75,12 @@ test('setProgressPreference(false)');assert(!storage.has('tiko-magic-island-prog
 test('filterEpisodes("Comedy")');assert(get('episode-cards').innerHTML.includes('watchEpisode(5)'));assert(get('episode-cards').innerHTML.includes('watchEpisode(9)'));assert(!get('episode-cards').innerHTML.includes('watchEpisode(8)'));
 console.log('PASS: all 4 quests/12 correct and incorrect answers, passport badges, opt-in, persistence, partial quest resume, reset, and episode filter.');
 
-assert.equal(test('routeDefs.length'),11);
+assert.equal(test('routeDefs.length'),17);
 assert.equal(test('routeFromURL("/watch/","")'),'watch');
 assert.equal(test('routeFromURL("/play/index.html","")'),'play');
 assert.equal(test('routeFromURL("/","#learn")'),'play');
 assert.equal(test('routeFromURL("/","#quests")'),'adventures');
-for(const id of ['home','friends','island','watch','adventures','play','passport','stories','create','about','parents']){
+for(const id of ['home','friends','island','watch','adventures','play','passport','stories','create','about','parents','entertainment','academy','educators','studios','partners','race']){
  test('showRoute('+JSON.stringify(id)+')');
  const panels=JSON.parse(test('JSON.stringify(routeDefs)'));
  for(const panel of panels)assert.equal(get(panel.panel).hidden,panel.id!==id, panel.id);
@@ -89,4 +89,27 @@ test('showRoute("watch");openQuest(2)');assert.equal(test('activeRoute'),'advent
 test('goGame(0)');assert.equal(test('activeRoute'),'play');
 test('openBook(2)');assert.equal(test('activeRoute'),'stories');
 test('watchEpisode(9)');assert.equal(test('activeRoute'),'watch');
-console.log('PASS: 11 exclusive page views, direct and legacy route resolution, video-to-quest, island-to-game and story navigation.');
+console.log('PASS: 17 exclusive page views, direct and legacy route resolution, video-to-quest, island-to-game and story navigation.');
+
+assert.equal(test('routeFromURL("/learn/","")'),'academy');
+assert.equal(test('routeFromURL("/studios/","")'),'studios');
+assert(get('learning-paths').innerHTML.includes('Numbers & patterns'));
+assert(get('learning-paths').innerHTML.includes('First English words'));
+for(let i=0;i<3;i++){test('printLesson('+i+')');assert(get('print-sheet').innerHTML.includes('Educator mini lesson'))}
+test('showRoute("studios");openStudioReel(8)');assert.equal(test('activeRoute'),'studios');assert(get('detail').innerHTML.includes('episode-8.mp4'));test('modal.close()');
+test('showRoute("partners")');get('project-company').value='Example preschool';get('project-goal').value='Early learning materials';get('project-type').value='Education collaboration';get('project-timeline').value='February';get('project-adult').checked=true;
+test('preparePartnerBrief({preventDefault(){}})');assert(get('brief-message').value.includes('Example preschool'));assert(get('brief-message').value.includes('Early learning materials'));assert(!get('brief-result').hidden);
+test('showRoute("home")');assert(get('brief-result').hidden);assert.equal(get('brief-message').value,'');
+test('showRoute("race")');for(let racer=0;racer<4;racer++){test('chooseRacer('+racer+')');assert(get('racer-options').innerHTML.includes('race-'+['tico','momo','lulu','bubble'][racer]+'.jpg'))}
+for(let course=0;course<3;course++){
+ test('resetRace();chooseRaceCourse('+course+');startRace()');
+ const gates=JSON.parse(test('JSON.stringify(raceCourses['+course+'].questions)'));
+ assert.equal(gates.length,5);
+ for(let step=0;step<gates.length;step++){
+  const gate=gates[step],correct=gate.options.indexOf(gate.answer);assert(correct>=0);
+  test('chooseRaceGate(btn,'+((correct+1)%3)+')');assert(!test('raceSolved'));assert(get('race-feedback').textContent.includes('Try another'));
+  test('chooseRaceGate(btn,'+correct+')');assert(test('raceSolved'));assert(!get('race-next').hidden);test('nextRaceGate()')
+ }
+ assert(!get('race-finish').hidden);assert.equal(test('raceStep'),5);
+}
+console.log('PASS: learning paths, 3 printable mini lessons, studio portfolio playback, locally generated inquiry brief, 4 racers and 15 race gates.');
