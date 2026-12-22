@@ -9,3 +9,6 @@
 .pl-narration{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:15px 0}
 .pl-narration select{max-width:100%;padding:9px 13px;border:1px solid #b5cbbe;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
 @media(max-width:700px){.pl-hero{grid-template-columns:minmax(0,1fr);padding:27px 5%;gap:24px}.pl-hero h1{font-size:clamp(36px,9vw,48px)}.pl-hero>img{width:min(100%,390px);height:auto;aspect-ratio:auto;object-fit:contain}.pl-hero p{font-size:17px}.pl-actions{margin:18px 0}}
+
+/* Keep the story illustration stable while the text advances. */
+.pl-story-page img{height:340px;min-height:0;max-height:none;align-self:start}.pl-story-text>p{min-height:6em}.pl-story-text #pl-voice-status{min-height:1.5em;margin-bottom:0}@media(max-width:700px){.pl-story-page img{height:200px;max-height:200px}.pl-story-text>p{min-height:0}}

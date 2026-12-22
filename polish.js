@@ -22,21 +22,33 @@
   $('pl-next').onclick=()=>{if(!solved)return;step++;solved=false;renderGame();(stage.querySelector('#pl-question')||stage.querySelector('h3')).focus?.()};
  }
  if(stage&&list){list.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>selectGame(Number(b.dataset.game),true));selectGame(0)}
- let bookIndex=0,page=0;
+ let bookIndex=0,page=0,listening=false;
  const book=$('pl-book'),bookList=$('pl-book-list');
  const stopVoice=()=>{if(window.IslandNarrator)window.IslandNarrator.stop();else if('speechSynthesis' in window)window.speechSynthesis.cancel()};
- const polishVoice=()=>('speechSynthesis' in window)?window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('pl')):null;
- function renderBook(){
-  const b=data[bookIndex],[art,title,story]=b.pages[page];stopVoice();
-  book.innerHTML='<div class="pl-story-page"><img src="/'+art+'" alt=""><div class="pl-story-text"><small>'+esc(b.name)+' · Strona '+(page+1)+' z '+b.pages.length+'</small><h2 tabindex="-1">'+esc(title)+'</h2><p>'+esc(story)+'</p>'+(page===b.pages.length-1?'<aside class="pl-story-reflection"><h3>Mała lekcja, wielkie znaczenie.</h3><p>'+esc(b.meaning)+'</p><h3>Porozmawiajmy razem</h3><p>'+esc(b.question)+'</p></aside>':'')+'<div class="pl-narration"><button class="pl-button secondary" id="pl-speak">🔊 Czytaj na głos</button><button class="pl-button secondary" id="pl-stop">■ Zatrzymaj</button><select data-narration-lang="pl" id="pl-voice" aria-label="Wybierz głos urządzenia" hidden></select></div><p id="pl-voice-status" role="status" style="font-size:13px"></p></div></div><div class="pl-story-controls"><button id="pl-close-book" class="pl-button secondary">← Biblioteczka</button><div class="pl-actions" style="margin:0"><button class="pl-button secondary" id="pl-prev" '+(page===0?'disabled':'')+'>← Wstecz</button><button class="pl-button" id="pl-next-page">'+(page===b.pages.length-1?'Zakończ bajkę ✓':'Dalej →')+'</button></div></div>';
-  $('pl-prev').onclick=()=>{if(page>0){page--;renderBook()}};
-  $('pl-next-page').onclick=()=>{if(page===b.pages.length-1)closeBook();else{page++;renderBook()}};
-  $('pl-close-book').onclick=closeBook;
-  $('pl-stop').onclick=()=>{stopVoice();$('pl-voice-status').textContent='Odtwarzanie zatrzymane.'};window.IslandNarrator?.configure($('pl-voice'),'pl');
-  $('pl-speak').onclick=()=>{const body=title+'. '+story+(page===b.pages.length-1?' Mała lekcja. '+b.meaning+' Porozmawiajmy razem. '+b.question:'');if(window.IslandNarrator){const status=$('pl-voice-status');window.IslandNarrator.playPage('pl',bookIndex+1,page+1,body,m=>{if(status)status.textContent=m});return}const voice=polishVoice();if(!voice||!('SpeechSynthesisUtterance' in window)){$('pl-voice-status').textContent='Na tym urządzeniu nie znaleziono polskiego głosu. Możecie przeczytać bajkę razem.';return}stopVoice();const u=new SpeechSynthesisUtterance(title+'. '+story+(page===b.pages.length-1?' Mała lekcja. '+b.meaning+' Porozmawiajmy razem. '+b.question:''));u.lang='pl-PL';u.voice=voice;u.rate=.85;window.speechSynthesis.speak(u);$('pl-voice-status').textContent='Czytanie w języku polskim.';u.onend=()=>{const st=$('pl-voice-status');if(st)st.textContent=''}};book.querySelector('h2').focus({preventScroll:true});book.scrollIntoView({block:'start',behavior:'instant'})
+ function initBook(){
+  book.innerHTML='<div class="pl-story-page"><img id="pl-story-art" alt=""><div class="pl-story-text"><small id="pl-page-number" aria-live="polite"></small><h2 id="pl-story-title" tabindex="-1"></h2><p id="pl-story-body"></p><aside id="pl-story-reflection" class="pl-story-reflection" hidden><h3>Mała lekcja, wielkie znaczenie.</h3><p id="pl-story-meaning"></p><h3>Porozmawiajmy razem</h3><p id="pl-story-question"></p></aside><div class="pl-narration"><button class="pl-button secondary" id="pl-speak" aria-pressed="false">🔊 Czytaj na głos</button><select data-narration-lang="pl" id="pl-voice" aria-label="Wybierz głos narratora" hidden></select></div><p id="pl-voice-status" role="status" style="font-size:13px"></p></div></div><div class="pl-story-controls"><button id="pl-close-book" class="pl-button secondary">← Biblioteczka</button><div class="pl-actions" style="margin:0"><button class="pl-button secondary" id="pl-prev">← Wstecz</button><button class="pl-button" id="pl-next-page">Dalej →</button></div></div>';
+  $('pl-prev').onclick=()=>turnBook(-1);$('pl-next-page').onclick=()=>{if(page===data[bookIndex].pages.length-1)closeBook();else turnBook(1)};
+  $('pl-close-book').onclick=closeBook;$('pl-speak').onclick=()=>{if(listening){listening=false;stopVoice();$('pl-voice-status').textContent='Odtwarzanie zatrzymane.';updateListen()}else{listening=true;updateListen();readBook()}};
+  window.IslandNarrator?.configure($('pl-voice'),'pl');
  }
- function closeBook(){stopVoice();book.hidden=true;bookList.hidden=false;bookList.querySelector('[data-book="'+bookIndex+'"]').focus()}
- if(book&&bookList)bookList.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{bookIndex=Number(b.dataset.book);page=0;book.hidden=false;bookList.hidden=true;renderBook();book.scrollIntoView({block:'start'})});
+ function updateListen(){const btn=$('pl-speak');btn.textContent=listening?'■ Zatrzymaj czytanie':'🔊 Czytaj na głos';btn.setAttribute('aria-pressed',String(listening))}
+ function renderBook(){
+  const b=data[bookIndex],[art,title,story]=b.pages[page],last=page===b.pages.length-1,img=$('pl-story-art');
+  if(img.dataset.art!==art){img.src='/'+art;img.dataset.art=art}
+  $('pl-page-number').textContent=b.name+' · Strona '+(page+1)+' z '+b.pages.length;
+  $('pl-story-title').textContent=title;$('pl-story-body').textContent=story;$('pl-story-reflection').hidden=!last;$('pl-story-meaning').textContent=b.meaning;$('pl-story-question').textContent=b.question;
+  $('pl-prev').disabled=page===0;$('pl-next-page').textContent=last?'Zakończ bajkę ✓':'Dalej →';$('pl-voice-status').textContent='';updateListen();
+ }
+ function turnBook(delta){const next=page+delta;if(next<0||next>=data[bookIndex].pages.length)return;stopVoice();page=next;renderBook();if(listening)readBook()}
+ function readBook(){
+  const b=data[bookIndex],[,title,story]=b.pages[page],body=title+'. '+story+(page===b.pages.length-1?' Mała lekcja. '+b.meaning+' Porozmawiajmy razem. '+b.question:'');
+  const status=$('pl-voice-status');
+  if(window.IslandNarrator){const ok=window.IslandNarrator.playPage('pl',bookIndex+1,page+1,body,m=>{status.textContent=m});if(ok)return}
+  else status.textContent='Czytanie na głos jest teraz niedostępne.';
+  listening=false;updateListen();
+ }
+ function closeBook(){listening=false;stopVoice();book.hidden=true;bookList.hidden=false;bookList.querySelector('[data-book="'+bookIndex+'"]').focus()}
+ if(book&&bookList)bookList.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{bookIndex=Number(b.dataset.book);page=0;listening=false;stopVoice();book.hidden=false;bookList.hidden=true;initBook();renderBook();book.scrollIntoView({block:'start',behavior:'instant'});$('pl-story-title').focus({preventScroll:true})});
  $('pl-print')?.addEventListener('click',()=>window.print());
  const canvas=$('pl-canvas');
  if(canvas){

@@ -4,25 +4,39 @@
  const recordings={};
  let audio=null,activeUtterance=null,epoch=0,selectedVoice={};
  const langs={en:'en-US',pl:'pl-PL'};
- function messages(lang){return lang==='pl'?{fallback:'Głos urządzenia: ',recorded:'Nagranie narratora',unavailable:'Brak głosu w tym języku. Przeczytajcie bajkę razem.',error:'Nie można odtworzyć nagrania. Spróbuj ponownie.',ended:'Odtwarzanie zakończone.',stopped:'Odtwarzanie zatrzymane.'}:{fallback:'Device voice: ',recorded:'Recorded narrator',unavailable:'No voice for this language is available. You can read together.',error:'Audio could not play. Please try again.',ended:'Finished reading.',stopped:'Reading stopped.'}}
+ function messages(lang){return lang==='pl'?{fallback:'Czytanie…',recorded:'Nagranie narratora',unavailable:'Brak głosu w tym języku. Przeczytajcie bajkę razem.',error:'Nie można odtworzyć nagrania. Spróbuj ponownie.',ended:'Odtwarzanie zakończone.',stopped:'Odtwarzanie zatrzymane.'}:{fallback:'Reading…',recorded:'Recorded narrator',unavailable:'No voice for this language is available. You can read together.',error:'Audio could not play. Please try again.',ended:'Finished reading.',stopped:'Reading stopped.'}}
  const engine=()=>window.speechSynthesis;
- const voiceScore=(voice,lang)=>{
-  let score=voice.lang.toLowerCase()===langs[lang].toLowerCase()?10:0;
-  if(/natural|neural|premium|enhanced|online/i.test(voice.name))score+=100;
-  if(/google/i.test(voice.name))score+=60;
-  if(/microsoft/i.test(voice.name))score+=20;
-  if(/samantha|serena|ava|zoe|zosia|agnieszka|siri/i.test(voice.name))score+=15;
-  if(voice.localService)score+=5;
-  if(voice.default)score+=2;
+ // Curated voices only. macOS exposes novelty/sound-effect voices as speech voices too.
+ const novelty=/\b(albert|bad news|good news|bahh|bells|boing|bubbles|cellos|deranged|fred|hysterical|jester|junior|kathy|organ|ralph|trinoids|whisper|wobble|zarvox|grandma|grandpa|superstar)\b/i;
+ const names={en:/\b(samantha|ava|serena|zoe|allison|susan|victoria|karen|moira|tessa|fiona|daniel|alex|tom|eddy|flo|oliver|kate|emma|siri)\b/i,pl:/\b(zosia|agnieszka|ewa|paulina|anna|marek|jacek|siri)\b/i};
+ const vendor=/\b(google|microsoft|samsung|amazon|nuance|vocalizer|cereproc)\b/i;
+ const quality=/\b(natural|neural|premium|enhanced|online)\b/i;
+ const suitable=(v,lang)=>!novelty.test(v.name)&&(quality.test(v.name)||vendor.test(v.name)||names[lang].test(v.name));
+ const voiceScore=(v,lang)=>{
+  let score=v.lang.toLowerCase()===langs[lang].toLowerCase()?10:0;
+  if(quality.test(v.name))score+=100;
+  if(/google/i.test(v.name))score+=60;
+  if(/microsoft/i.test(v.name))score+=25;
+  if(/\b(samantha|ava|serena|zoe|zosia|agnieszka|siri)\b/i.test(v.name))score+=20;
+  if(v.localService)score+=5;
+  if(v.default)score+=2;
   return score;
  };
- function voices(lang){return (engine()?.getVoices?.()||[]).filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang).sort((a,b)=>voiceScore(b,lang)-voiceScore(a,lang))}
+ function voices(lang){
+  if(!names[lang])return [];
+  const all=(engine()?.getVoices?.()||[]).filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang&&!novelty.test(v.name));
+  const candidates=all.filter(v=>suitable(v,lang)).sort((a,b)=>voiceScore(b,lang)-voiceScore(a,lang));
+  // Allow a normal platform default only when no curated narrator is present. Never list unknown voices.
+  if(!candidates.length)return all.filter(v=>v.default).slice(0,1);
+  const seen=new Set();
+  return candidates.filter(v=>{const key=v.name.toLowerCase().replace(/\s*\((?:enhanced|premium|natural)\)\s*/g,'').trim();if(seen.has(key))return false;seen.add(key);return true}).slice(0,2);
+ }
  function stop(){epoch++;if(audio){audio.pause();audio=null}engine()?.cancel?.();activeUtterance=null}
  function speech(text,lang,status=()=>{}){
   stop();const token=epoch,m=messages(lang),list=voices(lang),preferred=list.find(v=>v.voiceURI===selectedVoice[lang])||list[0];
   if(!engine()||!('SpeechSynthesisUtterance' in window)||!preferred){status(m.unavailable);return false}
   const u=new SpeechSynthesisUtterance(text);u.voice=preferred;u.lang=preferred.lang||langs[lang];u.rate=lang==='pl'?.87:.90;u.pitch=1;u.volume=1;
-  activeUtterance=u;status(m.fallback+preferred.name);
+  activeUtterance=u;status(m.fallback);
   u.onend=()=>{if(token===epoch){activeUtterance=null;status(m.ended)}};
   u.onerror=()=>{if(token===epoch){activeUtterance=null;status(m.unavailable)}};
   engine().speak(u);return true;
@@ -38,8 +52,8 @@
  function setVoice(lang,id){selectedVoice[lang]=id}
  function configure(select,lang){
   if(!select)return;
-  let list=voices(lang);const selected=selectedVoice[lang]||list[0]?.voiceURI;
-  select.replaceChildren(...list.map(v=>{const opt=document.createElement('option');opt.value=v.voiceURI;opt.textContent=v.name;opt.selected=v.voiceURI===selected;return opt}));
+  let list=voices(lang);const selected=list.some(v=>v.voiceURI===selectedVoice[lang])?selectedVoice[lang]:list[0]?.voiceURI;
+  select.replaceChildren(...list.map((v,i)=>{const opt=document.createElement('option');opt.value=v.voiceURI;opt.textContent=lang==='pl'?'Głos '+(i+1):'Narrator '+(i+1);opt.selected=v.voiceURI===selected;return opt}));
   select.hidden=list.length<2;select.onchange=()=>setVoice(lang,select.value);
  }
  if(engine()?.getVoices)engine().getVoices();
