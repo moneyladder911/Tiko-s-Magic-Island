@@ -1,8 +1,8 @@
 // Shared shell for every dedicated page. Video streaming remains network-only.
-const CACHE='tiko-island-v9-1';
-const ART=['tico.jpg','momo.jpg','lulu.jpg','bubble.jpg','hero-friends.jpg','island-hero-bg.jpg','magic-island.jpg','treehouse.jpg','jungle.jpg','garden.jpg','lagoon.jpg','forest.jpg','compass.jpg','banana.jpg','flower.jpg','pearl.jpg','icon-192.png','icon-512.png','episode-1.jpg','episode-2.jpg','episode-5.jpg','episode-6.jpg','episode-7.jpg','episode-8.jpg','episode-9.jpg','race-tico.jpg','race-momo.jpg','race-lulu.jpg','race-bubble.jpg'];
-const PAGES=['/','/friends/','/island/','/watch/','/adventures/','/play/','/passport/','/stories/','/create/','/about/','/parents/','/entertainment/','/learn/','/educators/','/studios/','/partners/','/race/'];
-const ASSETS=['/episodes.json','/manifest.webmanifest',...ART.map(x=>'/'+x)];
+const CACHE='tiko-island-v10-1';
+const ART=['tico.jpg','momo.jpg','lulu.jpg','bubble.jpg','hero-friends.jpg','island-hero-bg.jpg','magic-island.jpg','treehouse.jpg','jungle.jpg','garden.jpg','lagoon.jpg','forest.jpg','compass.jpg','banana.jpg','flower.jpg','pearl.jpg','icon-192.png','icon-512.png','episode-1.jpg','episode-2.jpg','episode-5.jpg','episode-6.jpg','episode-7.jpg','episode-8.jpg','episode-9.jpg','race-tico.jpg','race-momo.jpg','race-lulu.jpg','race-bubble.jpg','card-explore.jpg','card-play.jpg','card-story.jpg','card-create.jpg','card-entertainment.jpg','card-learning.jpg','card-studios.jpg','card-polish.jpg'];
+const PAGES=['/','/friends/','/island/','/watch/','/adventures/','/play/','/passport/','/stories/','/create/','/about/','/parents/','/entertainment/','/learn/','/educators/','/studios/','/partners/','/race/','/pl/','/pl/wyspa/','/pl/gry/','/pl/bajki/','/pl/filmy/','/pl/tworczosc/','/pl/rodzice/','/pl/studio/'];
+const ASSETS=['/episodes.json','/manifest.webmanifest','/polish.js',...ART.map(x=>'/'+x)];
 const SHELL=[...PAGES,...ASSETS];
 const scope=self.registration.scope;
 const urls=new Set(SHELL.map(p=>new URL(p,scope).href));

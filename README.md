@@ -1,4 +1,4 @@
-# Tiko's Magic Island — V9
+# Tiko's Magic Island — V10
 
 A static, child-friendly learning platform with 17 dedicated pages: Home, Friends, Island, Watch, Adventures, Play & Learn, Passport, Stories, Create, About, Parents, Entertainment, Learning, Educators, Studios, Partnerships and Grand Prix. The studio portfolio showcases existing original episodes; commercial inquiries are prepared on-device and sent by the adult visitor via the existing Instagram profile. The free learning paths, mini lessons and race mode require no account. Each page has a real URL, distinct HTML entry and page title. Client-side navigation preserves the current session's progress; direct URLs, refresh, and the browser's back/forward buttons work. No database, account system or advertising trackers are used. Device-only saving remains optional.
 
@@ -19,3 +19,7 @@ Run `node tests/logic-test.js` and, after building, `node tests/service-worker-t
 Cloudflare's Wrangler custom build runs the build script before deployment; Vercel also uses the same script and public output directory. Both serve the actual subpage files. Existing root hash bookmarks such as `/#learn` and `/#island` redirect client-side to dedicated paths.
 
 V9 retains V8 game IDs, routes and optional progress storage. New learning paths use the original activities; Grand Prix is a turn-based educational matching game with four fixed cars and three five-gate courses (no timer, separate session progress). The corporate pages do not list unverified clients or prices. No form backend: the adult brief is generated locally, copied by the visitor and sent via Instagram.
+
+## V10 — Polish edition and original artwork
+The homepage now uses seven separate purpose-built illustrations; the studio workstation is conceptual artwork and does not depict a claimed physical studio. The PL switch links to eight dedicated Polish pages under /pl/: homepage, island, games, books, films, creativity, parents and studio. The six new Polish games contain five practice questions each. All four storybooks are translated, including optional device-provided Polish text-to-speech; original videos remain in English with Polish titles and descriptions. The Polish canvas supports drawing and local image download. Polish activity completion is session-only, separate from the optional English passport.
+Polish route markup is built from build-polish.mjs, polish-data.mjs and polish.css. Runtime interaction is in polish.js. Run node tests/polish-test.mjs after rebuilding. The English experience is preserved. No new accounts, advertising trackers or backend collection.

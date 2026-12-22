@@ -1,5 +1,6 @@
 import {mkdir,readFile,readdir,writeFile,copyFile} from 'node:fs/promises';
 import path from 'node:path';
+import {buildPolish,polishPages} from './build-polish.mjs';
 const root=process.cwd(),output=path.join(root,'public');
 const pages=[
  ['home','', 'Tiko’s Magic Island | Little adventures. Big wonders.','Discover Tiko’s Magic Island: original animated adventures, interactive learning games and magical stories for families.'],
@@ -26,11 +27,13 @@ const escapeHTML=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,
 for(const [id,slug,title,description] of pages){
  const dir=path.join(output,slug);await mkdir(dir,{recursive:true});
  const pageTitle=id==='home'?title:title+' | Tiko’s Magic Island';
- let html=shell.replace(/<title>[^<]*<\/title>/, '<title>'+escapeHTML(pageTitle)+'</title>')
+ const polishRoute=({home:'/pl/',friends:'/pl/wyspa/',island:'/pl/wyspa/',watch:'/pl/filmy/',entertainment:'/pl/filmy/',play:'/pl/gry/',academy:'/pl/gry/',adventures:'/pl/gry/',race:'/pl/gry/',stories:'/pl/bajki/',create:'/pl/tworczosc/',parents:'/pl/rodzice/',educators:'/pl/rodzice/',studios:'/pl/studio/',partners:'/pl/studio/',about:'/pl/'})[id]||'/pl/';
+ let html=shell.replace('hreflang="pl" href="/pl/"','hreflang="pl" href="'+polishRoute+'"').replace('class="language-switch" href="/pl/"','class="language-switch" href="'+polishRoute+'"').replace(/<title>[^<]*<\/title>/, '<title>'+escapeHTML(pageTitle)+'</title>')
   .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+escapeHTML(description)+'">')
   .replace(/data-route-panel="([a-z]+)"(?: hidden)?/g,(_,view)=>'data-route-panel="'+view+'"'+(view===id?'':' hidden'));
  await writeFile(path.join(dir,'index.html'),html);
 }
-const assets=(await readdir(root)).filter(f=>/\.(jpg|mp4|png)$/i.test(f)||['manifest.webmanifest','sw.js','episodes.json'].includes(f));
+const assets=(await readdir(root)).filter(f=>/\.(jpg|mp4|png)$/i.test(f)||['manifest.webmanifest','sw.js','episodes.json','polish.js'].includes(f));
 for(const file of assets)await copyFile(path.join(root,file),path.join(output,file));
-console.log('Built '+pages.length+' dedicated pages and '+assets.length+' shared assets in public/.');
+await buildPolish(root,output);
+console.log('Built '+(pages.length+polishPages.length)+' dedicated pages and '+assets.length+' shared assets in public/.');
