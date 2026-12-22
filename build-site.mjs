@@ -35,10 +35,14 @@ for(const [id,slug,title,description] of pages){
   .replace(/data-route-panel="([a-z]+)"(?: hidden)?/g,(_,view)=>'data-route-panel="'+view+'"'+(view===id?'':' hidden'));
  await writeFile(path.join(dir,'index.html'),html);
 }
-const assets=(await readdir(root)).filter(f=>/\.(jpg|webp|mp4|png)$/i.test(f)||['manifest.webmanifest','sw.js','episodes.json','polish.js','offline.js','offline.html'].includes(f));
+const assets=(await readdir(root)).filter(f=>/\.(jpg|webp|mp4|mp3|png)$/i.test(f)||['manifest.webmanifest','sw.js','episodes.json','polish.js','narration.js','offline.js','offline.html'].includes(f));
 for(const file of assets)await copyFile(path.join(root,file),path.join(output,file));
 const episodeArt=rootFiles.filter(f=>/^episode-\d+\.(jpg|webp)$/.test(f)&&(!f.endsWith('.jpg')||!rootFiles.includes(f.replace('.jpg','.webp'))));
+const narrationFiles=rootFiles.filter(f=>/^narration-(en|pl)-[1-4]-[1-6]\.mp3$/.test(f));
+const narratorMap=Object.fromEntries(narrationFiles.map(f=>[f.slice(10,-4),f]));
+const narration=await readFile(path.join(root,'narration.js'),'utf8');
+await writeFile(path.join(output,'narration.js'),narration.replace('const recordings={};','const recordings='+JSON.stringify(narratorMap)+';'));
 const worker=await readFile(path.join(root,'sw.js'),'utf8');
-await writeFile(path.join(output,'sw.js'),worker.replace('const EPISODE_ART=[];','const EPISODE_ART='+JSON.stringify(episodeArt.map(f=>'/'+f))+';'));
+await writeFile(path.join(output,'sw.js'),worker.replace('const EPISODE_ART=[];','const EPISODE_ART='+JSON.stringify(episodeArt.map(f=>'/'+f))+';').replace('const NARRATION=[];','const NARRATION='+JSON.stringify(narrationFiles.map(f=>'/'+f))+';'));
 await buildPolish(root,output);
 console.log('Built '+(pages.length+polishPages.length)+' dedicated pages and '+assets.length+' shared assets in public/.');

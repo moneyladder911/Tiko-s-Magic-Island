@@ -1,4 +1,4 @@
-# Tiko's Magic Island — V11
+# Tiko's Magic Island — V12
 
 A static, child-friendly learning platform with 17 dedicated pages: Home, Friends, Island, Watch, Adventures, Play & Learn, Passport, Stories, Create, About, Parents, Entertainment, Learning, Educators, Studios, Partnerships and Grand Prix. The studio portfolio showcases existing original episodes; commercial inquiries are prepared on-device and sent by the adult visitor via the existing Instagram profile. The free learning paths, mini lessons and race mode require no account. Each page has a real URL, distinct HTML entry and page title. Client-side navigation preserves the current session's progress; direct URLs, refresh, and the browser's back/forward buttons work. No database, account system or advertising trackers are used. Device-only saving remains optional.
 
@@ -26,3 +26,9 @@ Polish route markup is built from build-polish.mjs, polish-data.mjs and polish.c
 
 ## V11 — mobile performance and puzzle fix
 Artwork uses optimized WebP with responsive smaller mobile hero/card variants; original JPEG files are retained for compatibility and wallpaper downloads. Only the active hero is prioritized on the homepage; other images decode asynchronously and load lazily. The creative canvas and episode catalogue initialize when needed. The service worker starts with a single lightweight offline fallback instead of fetching the entire island. Visited files are cached progressively; parents can explicitly save the whole island for offline games, stories and original wallpaper downloads. Videos are always streamed on demand. The picture puzzle uses a full-width square 3×3 grid with explicit rows and touch/keyboard-friendly selection. The deployed custom-domain configuration is unchanged.
+
+## V12 — expanded bilingual storybooks
+Four six-page stories in English and Polish, with original plots, emotional choices, a learning takeaway and a question for reading together. The first book has a new illustrated Tico compass cover. All 24 pages per language retain device-native read-aloud and the previously optimized on-demand artwork.
+
+## Narration
+Place reviewed MP3 files at the repository root named narration-en-1-1.mp3 (language, story 1–4, page 1–6), and equivalent narration-pl files. The build detects and publishes only files that exist. Record each page heading and body, plus lesson and discussion question on page six. The player requests only the current page after pressing Read aloud, cancels on navigation, and falls back to a clearly labelled language-matched device voice when no recording exists. No API keys or per-visit generation. Use only narration audio licensed for public/commercial use.

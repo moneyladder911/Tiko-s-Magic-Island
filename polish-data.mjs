@@ -8,22 +8,170 @@ export const gamesPL=[
  {name:'Magiczna kolejność',desc:'Wzory i logiczne myślenie',friend:'tico',color:'#d9f4df',rounds:[Q('Co powinno być następne?','🔴 🔵 🔴 🔵 ❓',['color:czerwony','color:zielony','color:niebieski'],0),Q('Uzupełnij brakującą liczbę.','1   2   ?   4',['2','3','5'],1),Q('Co powinno być następne?','🍌 🍎 🍌 🍎 ❓',['🍎','🍇','🍌'],2),Q('Co powinno być następne?','⭐ ⭐ 🌙 ⭐ ⭐ ❓',['🌙','⭐','☀️'],0),Q('Która liczba jest większa?','',['2','5','1'],1)]}
 ];
 export const booksPL=[
- {name:'Kompas odwagi Tico',friend:'tico',cover:'magic-island.webp',theme:'O odwadze i ciekawości',pages:[
- ['treehouse.webp','Świecący kompas','Pewnego ranka magiczny kompas Tico rozbłysnął. „Dokąd mnie dziś zaprowadzi?” – zastanawiał się. Wziął głęboki oddech i wyszedł ze swojego domku na drzewie.'],
- ['forest.webp','Odrobina odwagi','W lesie ścieżka wyglądała obco. Tico poczuł lekkie zaniepokojenie. Zatrzymał się, uważnie rozejrzał i ruszył za świecącymi gwiazdami.'],
- ['island-hero-bg.webp','Wspaniałe odkrycie','Na końcu ścieżki nad wyspą lśniła tęcza. Tico się uśmiechnął. Odwaga nie oznacza, że nigdy się nie boimy. Oznacza, że potrafimy zrobić kolejny mały krok.']]},
- {name:'Wielki banan Momo',friend:'momo',cover:'jungle.webp',theme:'O dzieleniu się i przyjaźni',pages:[
- ['jungle.webp','Złota niespodzianka','Momo zauważył pięknego złotego banana. „Co za wspaniałe śniadanie!” – roześmiał się. Banan był tak duży, że wystarczyłby na cały piknik.'],
- ['treehouse.webp','Pomysł na piknik','Momo pomyślał o przyjaciołach. Tico, Lulu i Bubble na pewno ucieszą się z przysmaku. Zebrał owoce i zaprosił wszystkich do domku na drzewie.'],
- ['island-hero-bg.webp','Piknik we czwórkę','Przyjaciele dzielili się owocami, opowiadali historie i śmiali się razem. Momo odkrył, że niespodzianka staje się jeszcze lepsza, gdy możemy się nią podzielić.']]},
- {name:'Lulu i śpiący kwiatek',friend:'lulu',cover:'garden.webp',theme:'O cierpliwości i trosce',pages:[
- ['garden.webp','Małe ziarenko','Lulu zasadziła małe ziarenko w swoim kolorowym ogrodzie. Delikatnie je podlała. „Dzień dobry, ziarenko” – szepnęła.'],
- ['garden.webp','Czekając na magię','Każdego dnia Lulu dbała, aby ziarenko miało wodę i światło słoneczne. Chciała, żeby od razu zakwitło, ale wzrost wymaga czasu. Cierpliwie o nie dbała.'],
- ['flower.webp','Najpiękniejsza niespodzianka','Pewnego słonecznego poranka kolorowy kwiat rozchylił płatki. Lulu klasnęła łapkami. „Małe rzeczy rosną, gdy dajemy im miłość i czas!” – powiedziała.']]},
- {name:'Morscy przyjaciele Bubble’a',friend:'bubble',cover:'lagoon.webp',theme:'O życzliwości i przyrodzie',pages:[
- ['lagoon.webp','Pod falami','Bubble pływał w lśniącej lagunie. Pomachał płetwą małym rybkom i obserwował kraba tańczącego wśród skał.'],
- ['lagoon.webp','Coś nie pasuje','Między koralowce wpłynęła plastikowa butelka. Bubble poprosił przyjaciół o pomoc. Bezpiecznie usunęli ją z rafy, z dala od zwierząt.'],
- ['pearl.webp','Piękniejsza laguna','Laguna znów była czysta. Bubble zachichotał, gdy obok przepływały kolorowe rybki. „Każdy mały dobry uczynek sprawia, że nasz dom jest piękniejszy!” – zawołał.']]}
+ {
+  "name": "Kompas odwagi Tico",
+  "friend": "tico",
+  "cover": "story-compass.webp",
+  "theme": "O odwadze i ciekawości",
+  "teaser": "Co się stanie, gdy kompas wskaże miejsce, którego Tico się boi?",
+  "meaning": "Odwaga to zauważanie swojego strachu, proszenie o pomoc i robienie jednego bezpiecznego kroku naraz.",
+  "question": "Kiedy udało ci się spróbować czegoś, choć trochę się bałeś? Kto może pomóc ci poczuć się bezpiecznie?",
+  "pages": [
+   [
+    "treehouse.webp",
+    "Kompas z tajemnicą",
+    "Pewnego ranka złoty kompas Tico zaczął świecić. Jego wskazówka zwróciła się w stronę lasu, gdzie między drzewami migotały małe światełka. Tico nigdy wcześniej nie wędrował tą ścieżką. Spakował przekąskę i opowiedział Momo o wyprawie. „Pójdziesz ze mną?” – zapytał. Momo kiwnął głową."
+   ],
+   [
+    "forest.webp",
+    "Zagubione światełko",
+    "Na skraju lasu przyjaciele usłyszeli ciche pociąganie nosem. Pod grzybkiem siedział mały świetlik. „Nie mogę znaleźć mojej rodziny” – szepnął. Tico chciał pomóc, ale las wydawał mu się ogromny i nieznajomy. Poczuł niepokój w brzuszku. „Trochę się boję” – powiedział Momo."
+   ],
+   [
+    "forest.webp",
+    "Jeden krok naraz",
+    "Momo wyciągnął do niego łapkę. „Możemy się zatrzymać, kiedy tylko będziemy tego potrzebować.” Tico spokojnie odetchnął. Przyjaciele wypatrywali znajomych znaków na ścieżce i nasłuchiwali delikatnego brzęczenia świetlików. Kompas lekko świecił, ale to uważne oczy i współpraca pomogły im wybrać bezpieczną drogę."
+   ],
+   [
+    "forest.webp",
+    "Brakujący blask",
+    "Wkrótce dotarli na polanę. Mały świetlik zawołał swoją rodzinę, ale wśród drzew panowała cisza. Tico wpadł na pomysł. Uniósł kompas, żeby jego złote światło było dobrze widoczne, a Momo cicho wyklaskał rytm. Zza liści zamigotało jedno światełko. Potem drugie. A potem aż dziesięć!"
+   ],
+   [
+    "forest.webp",
+    "Rodzina jak gwiazdy",
+    "Świetlik pofrunął w stronę światełek. Cała jego rodzina otoczyła go, migocząc jak małe niebo. „Dziękuję, że mi pomogliście” – powiedział. Tico poczuł spokój w brzuszku. Nie musiał być najodważniejszym odkrywcą na wyspie. Wystarczyli mu przyjaciel, odrobina cierpliwości i jeden mały krok."
+   ],
+   [
+    "island-hero-bg.webp",
+    "Odwaga w środku",
+    "Po powrocie do domku na drzewie Tico położył kompas obok okna. Wyspa lśniła pod tęczą. „Pokazał mi drogę” – powiedział do Momo – „ale to ty pomogłeś mi odnaleźć odwagę w sobie.” Jutro Tico znów może poczuć strach. I to nic złego. Razem zrobią kolejny mały krok."
+   ]
+  ]
+ },
+ {
+  "name": "Wielki banan Momo",
+  "friend": "momo",
+  "cover": "jungle.webp",
+  "theme": "O dzieleniu się i przyjaźni",
+  "teaser": "Momo znajduje największego banana na świecie. Czy wystarczy dla czworga przyjaciół?",
+  "meaning": "Dzielenie się to wybór, dzięki któremu coś dobrego może stać się pięknym wspomnieniem dla wszystkich.",
+  "question": "Czym możesz się dziś z kimś podzielić? Jak się czujesz, gdy ktoś dzieli się z tobą?",
+  "pages": [
+   [
+    "jungle.webp",
+    "Największy banan",
+    "Momo podskakiwał w dżungli, gdy spomiędzy liści wyjrzało coś złotego. To był największy banan, jaki kiedykolwiek widział! „Śniadanie godne króla!” – zawołał ze śmiechem. Wyobraził sobie, że zje go całego sam. W brzuchu mu zaburczało, więc dumnie przytulił swój skarb."
+   ],
+   [
+    "jungle.webp",
+    "Bardzo ciężki skarb",
+    "Banan okazał się znacznie cięższy, niż Momo się spodziewał. Próbował go podnieść, a potem przesunąć po trawie. Ledwie drgnął! Zjawił się Tico i zaproponował pomoc. Momo prawie odmówił. Obawiał się, że będzie musiał podzielić się skarbem. Zauważył jednak życzliwy uśmiech Tico."
+   ],
+   [
+    "treehouse.webp",
+    "Lepszy pomysł",
+    "„Przynieśmy go na nasz stół piknikowy” – zaproponował Tico. Razem potoczyli banana po ścieżce. Lulu rozkładała kwiaty na piknik, a Bubble przyniósł błyszczące muszelki do ozdobienia stołu. Momo spojrzał na przyjaciół, a potem na banana. Wpadł na nowy pomysł."
+   ],
+   [
+    "treehouse.webp",
+    "Cztery wesołe talerze",
+    "Momo poprosił dorosłego o pomoc w podzieleniu banana na cztery równe porcje. „Jedna dla Tico, jedna dla Lulu, jedna dla Bubble’a i jedna dla mnie!” – policzył. Wystarczyło dla wszystkich. Lulu przyniosła jagody, Tico jabłka, a mały piknik zamienił się w kolorową ucztę."
+   ],
+   [
+    "island-hero-bg.webp",
+    "Niespodzianka, która urosła",
+    "Śmiali się z bananowych żartów Momo i układali zabawne buźki z owoców na talerzach. Momo spróbował swojego kawałka. Wydał mu się jeszcze słodszy niż wtedy, gdy marzył o zjedzeniu całego banana w samotności. Przyjaciele zrobili miejsce dla siebie nawzajem i stworzyli piękne wspomnienie."
+   ],
+   [
+    "jungle.webp",
+    "Skarb, którym warto się dzielić",
+    "W drodze do domu Momo znalazł mały pusty koszyk na banany. Postanowił napełnić go owocami na jutrzejszy piknik. „Nadal uwielbiam banany” – uśmiechnął się – „ale jeszcze bardziej lubię nasz wspólny czas.” Nie musiał oddawać wszystkiego, żeby być życzliwym. Wystarczyło podzielić się odrobiną, by ktoś się uśmiechnął."
+   ]
+  ]
+ },
+ {
+  "name": "Lulu i śpiący kwiatek",
+  "friend": "lulu",
+  "cover": "garden.webp",
+  "theme": "O cierpliwości i trosce",
+  "teaser": "Lulu chce, żeby kwiatek zakwitł już dziś. Czy nauczy się cierpliwie czekać?",
+  "meaning": "Dobre rzeczy rozwijają się w swoim tempie. Troska polega na zauważaniu potrzeb, a nie na pośpiechu.",
+  "question": "Czego się uczysz, co wymaga czasu? Jaki mały krok możesz dziś zrobić?",
+  "pages": [
+   [
+    "garden.webp",
+    "Ziarenko pełne możliwości",
+    "Lulu znalazła malutkie ziarenko ukryte w złotym liściu. „Będziesz najpiękniejszym kwiatkiem na wyspie!” – wyszeptała. Posadziła je w doniczce z miękką ziemią i delikatnie podlała. Przed śniadaniem zajrzała do doniczki. Nic! Po śniadaniu sprawdziła ponownie. Wciąż nic."
+   ],
+   [
+    "garden.webp",
+    "Dlaczego nie rośnie?",
+    "Lulu chciała tego popołudnia pokazać przyjaciołom różowy kwiat. Zaśpiewała doniczce i ułożyła wokół niej kolorowe kamyki. Nie pojawił się ani jeden płatek. „Może nie umiem hodować kwiatów” – westchnęła. Tico usiadł obok. „Niektóre rzeczy potrzebują więcej czasu, niż myślimy” – powiedział łagodnie."
+   ],
+   [
+    "garden.webp",
+    "Nauka uważności",
+    "Życzliwy ogrodnik pokazał Lulu, jak sprawdzać ziemię i obserwować, ile słońca dociera do rośliny. Lulu dowiedziała się, że ziarenko potrzebuje odpowiedniej troski, a nie coraz większej ilości wody. Zrobiła mały kalendarz obrazkowy. Każdego ranka rysowała słoneczko i zaglądała do doniczki."
+   ],
+   [
+    "garden.webp",
+    "Najmniejsze zielone powitanie",
+    "Pewnego ranka coś maleńkiego i zielonego wyjrzało z ziemi. Lulu szeroko otworzyła oczy. „Witaj, mały listku!” – szepnęła. To jeszcze nie był kwiat, ale był to początek. Pokazała listek Momo i Bubble’owi, którzy radośnie mu kibicowali. Lulu zrozumiała, że małe postępy również warto świętować."
+   ],
+   [
+    "garden.webp",
+    "Wietrzny dzień",
+    "Pewnego wietrznego popołudnia mała łodyżka się pochyliła. Lulu zmartwiła się, że cała jej troska poszła na marne. Z pomocą ogrodnika osłoniła doniczkę i dała roślinie czas na odpoczynek. Następnego ranka łodyżka znów stała prosto. Lulu była dumna, że pomogła bez pośpiechu."
+   ],
+   [
+    "flower.webp",
+    "Własne tempo kwiatka",
+    "W końcu, pewnego ciepłego ranka, pączek rozchylił się w piękny różowy kwiat. Lulu nie wołała, by rósł szybciej. Uśmiechnęła się i podziękowała za niespodziankę. „Urosłeś, kiedy byłeś gotowy” – powiedziała. Postanowiła być równie łagodna dla siebie, kiedy będzie uczyć się czegoś nowego."
+   ]
+  ]
+ },
+ {
+  "name": "Morscy przyjaciele Bubble’a",
+  "friend": "bubble",
+  "cover": "lagoon.webp",
+  "theme": "O życzliwości i przyrodzie",
+  "teaser": "Kiedy rafa traci blask, Bubble odkrywa, jak wiele znaczą małe gesty troski.",
+  "meaning": "Życzliwość to troska o inne stworzenia i ich dom oraz proszenie o pomoc, gdy coś jest niebezpieczne.",
+  "question": "W jaki bezpieczny sposób możesz razem z dorosłym zadbać o otaczający cię świat?",
+  "pages": [
+   [
+    "lagoon.webp",
+    "Kolorowe sąsiedztwo",
+    "Bubble uwielbiał co rano witać rybki. Mały krab machał z ulubionej koralowej skałki, a ławica niebieskich ryb wirowała jak wstążki. „Dzień dobry, oceanie!” – zaśpiewał Bubble. Dziś krab wyglądał na zmartwionego. Coś zasłaniało miejsce, w którym lubił tańczyć."
+   ],
+   [
+    "lagoon.webp",
+    "Coś, co tu nie pasuje",
+    "Plastikowa butelka dopłynęła w pobliże rafy. Bubble zauważył, że krab nie może dotrzeć do swojego ulubionego miejsca. „To nie jest jedzenie ani dom” – powiedział. Trzymał się w bezpiecznej odległości od śmieci i dostrzegł kilka kolejnych kawałków płynących ku plaży. Chciał pomóc sąsiadom."
+   ],
+   [
+    "lagoon.webp",
+    "Prośba o pomoc",
+    "Bubble opowiedział dorosłemu opiekunowi rafy, co zauważył. „Dziękuję, że to dostrzegłeś” – powiedział opiekun. Wiedział, jak usunąć śmieci, nie uszkadzając koralowców i nie krzywdząc zwierząt. Bubble został przy rybkach, a opiekun bezpiecznie usunął butelkę. Krab ostrożnie wyjrzał."
+   ],
+   [
+    "island-hero-bg.webp",
+    "Mała drużyna",
+    "Na plaży Bubble spotkał Tico, Lulu i Momo. Razem z dorosłym wymyślili plan, by śmieci nie trafiały do morza. Wrzucili opakowania po pikniku do kosza i przypominali sobie, by zostawiać muszelki tam, gdzie żyją morskie stworzenia. Każdy mały wybór miał znaczenie."
+   ],
+   [
+    "lagoon.webp",
+    "Taniec kraba",
+    "Następnego ranka mały krab znów siedział na ulubionej skałce. Poruszał szczypcami, a potem zakręcił się w radosnym tańcu. Bubble zaśmiał się z zachwytu. Rafa była kolorowa, a małe rybki miały miejsce do pływania. „Wasz dom też jest wyjątkowy” – powiedział do morskich przyjaciół."
+   ],
+   [
+    "lagoon.webp",
+    "Obietnica dla oceanu",
+    "Bubble patrzył, jak promienie słońca tańczą na wodzie, i złożył małą obietnicę: zauważać, troszczyć się i prosić o pomoc. Nie mógł sam rozwiązać wszystkich problemów i nie musiał tego robić. Przyjaciele mogli każdego dnia czynić wyspę odrobinę bardziej przyjazną. Ocean zamigotał, a Bubble pomachał krabowi na dobranoc."
+   ]
+  ]
+ }
 ];
 export const episodePL={
  1:['Tęczowy kompas','Tico odkrywa magiczny kompas.','Przygoda'],

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="island-version" content="11.0">
+<meta name="island-version" content="12.1">
 <base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore Tiko’s Magic Island, meet four magical friends, watch original animated adventures and play early learning games together.">
@@ -155,6 +155,10 @@ footer.app-footer{display:flex;align-items:center;justify-content:space-between;
 .language-switch{font-weight:800;font-size:13px;border:1px solid #183d3924;border-radius:24px;background:#e5f1df;padding:9px 12px;white-space:nowrap;color:#183d39}.home-destination img,.division-link>img{aspect-ratio:16/9;object-fit:cover}.home-language{max-width:1128px;margin:0 auto 58px;display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#e6f2df;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}.home-language>img{width:100%;aspect-ratio:16/9;object-fit:cover}.home-language>div{padding:25px 35px}.home-language h2{font-size:clamp(30px,3.5vw,48px);margin:0 0 10px}.home-language p{margin:0 0 12px}.studio-hero-image>img{object-position:center!important}.app-nav .language-switch{flex-shrink:0}@media(max-width:1270px) and (min-width:1181px){nav.app-nav{gap:10px;padding:12px 4%;flex-wrap:wrap}.app-nav .menu-toggle{display:inline-flex;margin-left:auto;background:#e2f4df;padding:10px 16px;border-radius:14px}.app-nav .nav-passport{display:none}.app-nav .links{display:none;order:3;width:100%;flex:0 0 100%;gap:5px}.app-nav .links.menu-open{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.app-nav .links .mobile-only{display:block}.app-nav .links a{padding:12px 10px;background:#fff;white-space:normal;text-align:center;border:1px solid #1b3b3010}}@media(max-width:620px){.app-nav .brand strong{font-size:16px}.app-nav .language-switch{padding:7px 9px;font-size:12px}.home-destination img{aspect-ratio:16/9}.division-link>img{aspect-ratio:unset;height:100%;object-fit:cover}.home-language{grid-template-columns:1fr;margin:0 5% 45px}.home-language>div{padding:20px}.home-language>img{aspect-ratio:16/9}}
 
 @media(max-width:850px){.hero{background-image:linear-gradient(90deg,#082f32f5 0%,#082f32c9 35%,#082f3220 80%),url('island-hero-bg-mobile.webp')}}
+
+.book-card .book-teaser{font-size:15px;color:var(--ink);margin:0 0 18px}.book-card .book-meta{font-size:13px;flex:0;margin:0 0 14px}.story-reflection{background:#e5f4df;border-radius:22px;padding:22px;margin:25px 0 0;text-align:left}.story-reflection h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em}.story-reflection h3{font-size:21px;margin:20px 0 4px}.story-reflection p{font-size:clamp(16px,2vw,20px);margin:9px 0;line-height:1.5}
+
+.story-audio-options{padding:0 20px 25px;display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;text-align:center}.story-audio-options select{max-width:100%;font:inherit;font-size:13px;border:1px solid #b5cbbe;color:var(--ink);background:#fff;border-radius:12px;padding:9px 13px}.story-audio-options p{font-size:13px;color:#52736c;margin:0}
 </style>
 <meta name="theme-color" content="#123e3b">
 <link rel="alternate" hreflang="pl" href="/pl/">
@@ -171,7 +175,7 @@ footer.app-footer{display:flex;align-items:center;justify-content:space-between;
 <section id="quests" class="route-panel" data-route-panel="adventures" hidden><div class="quest-section"><div class="quest-heading"><div><h1 class="page-heading">Little explorers, big adventures.</h1><p>Help a friend solve three challenges, finish their story and discover a new passport sticker.</p></div><a href="/passport/" data-route="passport" class="btn secondary">My island passport →</a></div><div class="quest-grid" id="quest-cards"></div><div class="quest-player" id="quest-player" hidden aria-label="Interactive adventure"></div></div></section>
 <div class="route-panel play-section" id="learn" data-route-panel="play" hidden><section class="section"><div class="intro"><div class="eyebrow">The Magic Island learning club</div><h1 class="page-heading">Small discoveries. Big smiles.</h1><p>Learn numbers, shapes, English, science and more with your four island friends. Choose a character or explore all the games.</p></div><div class="learning-tools"><div class="filter-group" id="game-filters" aria-label="Filter learning games"></div><button class="quiet-btn" id="voice-toggle" onclick="toggleVoice()" aria-pressed="false">🔊 Read aloud: off</button></div><p class="game-summary" id="game-summary" aria-live="polite"></p><div class="play-layout"><div class="game-list" id="game-list" aria-label="Choose an activity"></div><div class="game-stage" id="game-stage" aria-label="Learning game"></div></div><section class="treasures" aria-label="Island treasures"><div class="treasures-head"><div><h3>Your island treasures</h3><p id="treasure-message">Complete a friend’s game to unlock their treasure.</p></div><span class="treasure-count" id="treasure-count">0 / 4 found</span></div><div class="treasure-grid" id="treasure-grid"></div></section></section></div>
 <section id="passport" class="route-panel" data-route-panel="passport" hidden><div class="quest-section"><div class="quest-heading"><div><h1 class="page-heading">My island passport.</h1><p>Remember the adventures you have finished and the magical treasures you have discovered.</p></div><a class="btn" href="/adventures/" data-route="adventures">Choose an adventure →</a></div><div class="passport-book"><div class="passport-cover"><img src="icon-192.png" alt="Tico" loading="lazy" decoding="async"><h3>Magic Island<br>Passport</h3><p>A little book of your discoveries.</p><small>Explore at your own pace.</small></div><div class="passport-pages"><div class="passport-stats" id="passport-stats" aria-label="Your progress"></div><h3>Adventure stickers</h3><div class="sticker-grid" id="passport-stickers"></div><p class="passport-note" id="passport-note"></p><a href="/parents/" data-route="parents" class="passport-note" style="text-decoration:underline">Grown-ups: manage progress</a></div></div></div></section>
-<section class="route-panel section" id="storybook" data-route-panel="stories" hidden><div class="intro"><div class="eyebrow">Illustrated island adventures</div><h1 class="page-heading">Stories to share.</h1><p>Choose a little story, turn the pages and listen together. Read-aloud uses your browser’s available voice.</p></div><div class="story-library" id="story-library"></div><div class="storybook-reader" id="story-reader" hidden></div></section>
+<section class="route-panel section" id="storybook" data-route-panel="stories" hidden><div class="intro"><div class="eyebrow">Illustrated island adventures</div><h1 class="page-heading">Stories to share.</h1><p>Choose a little story, turn the pages and listen together. Listen to a recorded narrator when available, or choose an available device voice.</p></div><div class="story-library" id="story-library"></div><div class="storybook-reader" id="story-reader" hidden></div></section>
 <div class="route-panel creative-section" id="creative" data-route-panel="create" hidden><section class="section"><div class="intro"><div class="eyebrow">Make, play and imagine</div><h1 class="page-heading">Creative adventures.</h1><p>Color a magical treasure, piece together a favorite friend, dress up and make music.</p></div><div class="creative-tabs" id="creative-tabs"></div><div class="creative-panel" id="creative-panel"></div></section></div>
 <div class="route-panel story" id="about" data-route-panel="about" hidden><section class="section"><div class="split"><article><div class="eyebrow">Our story & purpose</div><h1 class="page-heading">Every little discovery changes the world.</h1><p>Somewhere beyond a rainbow lies Magic Island, a place where curiosity makes extraordinary things happen. When Tiko discovers a glowing compass, it doesn't point north. It points toward wonder.</p><p>With Momo’s playful courage, Lulu’s kind heart and Bubble’s endless curiosity, every journey becomes a chance to learn, laugh and help a friend.</p><p><strong>Our purpose:</strong> to turn little moments of discovery into a lifetime of curiosity. Tiko’s Magic Island is an original AI-assisted animated universe created for young children and their families.</p></article><img src="magic-island.webp" alt="The enchanted island with waterfalls, tropical greenery and a rainbow" loading="lazy" decoding="async"></div><div class="pillars"><article><h3>Imagine.</h3><p>Enchanting original characters spark creative play.</p></article><article><h3>Discover.</h3><p>Short adventures introduce early concepts and English vocabulary.</p></article><article><h3>Belong.</h3><p>Friendship, kindness and laughter are at the heart of every adventure.</p></article></div></section></div>
 <section class="route-panel section" id="parents" data-route-panel="parents" hidden><div class="parent-panel"><div class="eyebrow">For parents & families</div><h1 class="page-heading">Make a little magic together.</h1><p>Enjoy our short stories with your child, then take the discovery beyond the screen. Activities are designed for shared preschool-age play, without sign-ups, purchases or advertising trackers on this page. Progress stays in this visit unless a grown-up enables device-only saving. Read-aloud uses your device or browser’s available voice.</p><div class="division-actions"><a class="btn secondary" href="/learn/" data-route="academy">Learning paths →</a><a class="btn secondary" href="/educators/" data-route="educators">Educator resources →</a></div><div class="parent-options"><article><h3>Screen-free activities</h3><p>Print a simple activity sheet for counting, shapes and coloring together.</p><div class="worksheet-controls" id="worksheet-controls"></div></article><article><h3>Continue the adventure</h3><p>Find a shape in the room, count fruit at snack time, or ask your child what their favorite character discovered today.</p><a href="/watch/" data-route="watch">Watch a story together →</a></article></div><div class="parent-tools"><article><h3>Learning progress</h3><p id="parent-progress"></p><label><input type="checkbox" id="save-progress" onchange="setProgressPreference(this.checked)"> Save progress on this device</label><p class="v7-status" id="storage-status" aria-live="polite"></p><button class="quiet-btn" onclick="resetIslandProgress()">Reset progress</button><p>Only completed activities and adventure steps are saved. No name, account or contact information is needed.</p></article><article><h3>Take the island with you</h3><p id="app-note">On iPhone or iPad, open the Share menu and select Add to Home Screen. On supported Android and desktop browsers, use Install App in the menu.</p><button id="install-button" onclick="installIsland()" hidden>Install Magic Island</button><p class="v7-status" id="connection-note"></p><p id="offline-note" role="status">Save the island for offline games and stories. Videos need internet.</p><button id="offline-download" class="quiet-btn" type="button" hidden>Save island for offline play ↓</button></article></div></div></section>
@@ -440,13 +444,14 @@ let memoryDeck=[],memoryOpen=[],memoryMatched=new Set(),memoryLock=false,gameEpo
 const paletteForGroup=['#d6f5df','#ffe6aa','#ffe1ef','#d7f1ff','#e5e3fc'];
 function speak(text,force=false){
  if(!force&&!voiceOn)return;
+ if(window.IslandNarrator){window.IslandNarrator.speak(text,'en');return}
  if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){if($('voice-toggle'))$('voice-toggle').textContent='Read aloud unavailable';return;}
- window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';utterance.rate=.83;utterance.pitch=1.15;
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';utterance.rate=.90;utterance.pitch=1;
  // Prefer local voices. If unavailable, leave the written question visible.
  const available=window.speechSynthesis.getVoices();const local=available.find(v=>v.localService&&v.lang.startsWith('en'));if(local)utterance.voice=local;
  window.speechSynthesis.speak(utterance)
 }
-function stopSpeech(){if('speechSynthesis'in window)window.speechSynthesis.cancel()}
+function stopSpeech(){if(window.IslandNarrator)window.IslandNarrator.stop();else if('speechSynthesis'in window)window.speechSynthesis.cancel()}
 function toggleVoice(){
  if(!('speechSynthesis'in window)){ $('voice-toggle').textContent='Read aloud unavailable on this browser';return}
  voiceOn=!voiceOn;$('voice-toggle').setAttribute('aria-pressed',String(voiceOn));$('voice-toggle').textContent='🔊 Read aloud: '+(voiceOn?'on':'off');if(voiceOn)readCurrent();else stopSpeech()
@@ -517,29 +522,179 @@ const mapCoords=[[50,16],[18,32],[29,66],[77,33],[78,75],[49,87]];
 $('map-pins').innerHTML=places.map((p,i)=>`<button class="map-pin" style="--px:${mapCoords[i][0]}%;--py:${mapCoords[i][1]}%" onclick="showPlace(${i})">${['🌈','🦕','🐵','🌸','🦈','⭐'][i]} ${p.name}</button>`).join('');
 // Four original, short illustrated stories using the established island artwork.
 const books=[
- {title:'Tico’s Compass of Courage',friend:0,cover:places[0].image,lesson:'Courage and curiosity',pages:[
- [places[1].image,'The glowing compass','One morning, Tico found his magic compass glowing. “Where will it take me today?” he wondered. He took a deep breath and stepped out of his treehouse.'],
- [places[5].image,'A little bravery','In the forest, the path looked unfamiliar. Tico felt a little nervous. He stopped, looked around carefully and followed the bright stars.'],
- [places[0].image,'A wonderful discovery','At the end of the path, a rainbow shimmered over the island. Tico smiled. Being brave does not mean never being scared. It means taking one little step at a time.']]},
- {title:'Momo’s Very Big Banana',friend:1,cover:places[2].image,lesson:'Sharing and friendship',pages:[
- [places[2].image,'A golden surprise','Momo spotted a beautiful golden banana. “What a wonderful breakfast!” he laughed. It looked big enough for a picnic.'],
- [places[1].image,'An idea to share','Momo thought about his friends. Tico, Lulu and Bubble might like a treat too. He gathered some fruit and invited everyone to the treehouse.'],
- [places[0].image,'A picnic for four','The friends shared their fruit, told stories and laughed together. Momo learned that a good surprise becomes even better when you share it.']]},
- {title:'Lulu and the Sleepy Flower',friend:2,cover:places[3].image,lesson:'Patience and care',pages:[
- [places[3].image,'A little seed','Lulu planted a tiny seed in her colorful garden. She watered it gently. “Good morning, little seed,” she whispered.'],
- [places[3].image,'Waiting for magic','Every day, Lulu gave her seed water and sunlight. She wanted it to bloom right away, but growing takes time. So she waited and cared for it.'],
- [places[3].image,'The prettiest surprise','One sunny morning, a bright flower opened its petals. Lulu clapped her paws. “Little things grow with love and patience,” she said.']]},
- {title:'Bubble’s Ocean Friends',friend:3,cover:places[4].image,lesson:'Kindness and the ocean',pages:[
- [places[4].image,'Under the waves','Bubble swam through the sparkling lagoon. He waved to the tiny fish and watched a crab dance between the rocks.'],
- [places[4].image,'Something out of place','A plastic bottle had floated into the coral. It did not belong there. Bubble asked his friends for help and they moved it away from the animals.'],
- [places[4].image,'A brighter lagoon','The lagoon was clean again. Bubble giggled as colorful fish swam past. “Every little act of kindness makes our home more beautiful!” he said.']]}
+ {
+  "title": "Tico’s Compass of Courage",
+  "friend": 0,
+  "cover": "story-compass.webp",
+  "lesson": "Courage and curiosity",
+  "teaser": "What happens when his compass points somewhere he is afraid to go?",
+  "meaning": "Being brave means noticing your fear, asking for help and taking one safe step at a time.",
+  "question": "When did you try something even though you felt nervous? Who could help you feel safe?",
+  "pages": [
+   [
+    "treehouse.webp",
+    "A compass with a secret",
+    "One morning, Tico’s golden compass began to glow. Its needle turned toward the forest, where tiny lights danced between the trees. Tico had never followed that path before. He packed a snack and told Momo where he wanted to go. “Will you come with me?” he asked. Momo nodded."
+   ],
+   [
+    "forest.webp",
+    "The little lost light",
+    "At the edge of the forest, the friends heard a tiny sniffle. A little firefly sat beneath a mushroom. “I can’t find my family,” she whispered. Tico wanted to help, but the forest looked big and unfamiliar. His tummy felt fluttery. “I’m a little scared,” he told Momo."
+   ],
+   [
+    "forest.webp",
+    "One step at a time",
+    "Momo held out his hand. “We can stop whenever we need to.” Tico took a slow breath. They looked for the familiar path markings and listened for the fireflies’ gentle hum. The compass glowed softly, but it was their careful eyes and teamwork that helped them choose the safe path."
+   ],
+   [
+    "forest.webp",
+    "The missing sparkle",
+    "Soon they reached a clearing. The little firefly called for her family, but the trees were quiet. Tico had an idea. He held his compass where its golden light could be seen, and Momo gently clapped a rhythm. From behind the leaves, one light blinked back. Then another. Then ten!"
+   ],
+   [
+    "forest.webp",
+    "A family of stars",
+    "The firefly flew toward the lights. Her whole family surrounded her, sparkling like a tiny sky. “Thank you for helping me,” she said. Tico’s tummy felt calm now. He hadn’t needed to be the bravest explorer on the island. He had just needed a friend, a little patience and one small step."
+   ],
+   [
+    "island-hero-bg.webp",
+    "The courage inside",
+    "Back at the treehouse, Tico placed his compass beside the window. The island shimmered under a rainbow. “It showed me where to go,” he told Momo, “but you helped me find the courage inside.” Tomorrow, he might feel nervous again. And that was okay. They could take another little step together."
+   ]
+  ]
+ },
+ {
+  "title": "Momo’s Very Big Banana",
+  "friend": 1,
+  "cover": "jungle.webp",
+  "lesson": "Sharing and friendship",
+  "teaser": "Momo finds the biggest banana ever. Can one treasure feed four friends?",
+  "meaning": "Sharing is a choice that can turn something good into a happy memory for everyone.",
+  "question": "What could you share with someone today? How does it feel when somebody shares with you?",
+  "pages": [
+   [
+    "jungle.webp",
+    "The biggest banana",
+    "Momo skipped through the jungle when something golden peeked out from the leaves. It was the biggest banana he had ever seen! “A breakfast fit for a king!” he laughed. He imagined eating it all by himself. Then he heard his tummy rumble, and hugged the banana proudly."
+   ],
+   [
+    "jungle.webp",
+    "A very heavy treasure",
+    "The banana was much heavier than Momo expected. He tried carrying it, then sliding it across the grass. It barely moved! Tico came along and offered to help. Momo almost said no; he was worried he might have to share his treasure. But then he noticed Tico’s kind smile."
+   ],
+   [
+    "treehouse.webp",
+    "A better idea",
+    "“Let’s bring it to our picnic table,” Tico suggested. Together they rolled the banana along the path. Lulu was setting out flowers for a picnic, and Bubble had brought shiny shells to decorate the table. Momo looked at his friends, then at his banana. He had a new idea."
+   ],
+   [
+    "treehouse.webp",
+    "Four happy plates",
+    "Momo asked a grown-up to help divide the banana into four fair portions. “One for Tico, one for Lulu, one for Bubble, and one for me!” he counted. There was enough for everyone. Lulu brought berries, Tico brought apples, and the little picnic became a colorful feast."
+   ],
+   [
+    "island-hero-bg.webp",
+    "The surprise that grew",
+    "They laughed at Momo’s banana jokes and made silly fruit faces on their plates. Momo tasted his piece. Somehow it seemed sweeter than when he imagined eating the whole banana alone. The friends had made room for each other, and now they all had a wonderful memory."
+   ],
+   [
+    "jungle.webp",
+    "A treasure worth sharing",
+    "On the way home, Momo found a little empty banana basket. He decided to fill it with fruit for tomorrow’s picnic. “I still love bananas,” he grinned, “but I love our time together even more.” He didn’t have to give everything away to be kind. A little sharing was enough to make someone smile."
+   ]
+  ]
+ },
+ {
+  "title": "Lulu and the Sleepy Flower",
+  "friend": 2,
+  "cover": "garden.webp",
+  "lesson": "Patience and care",
+  "teaser": "Lulu wants her flower to bloom today. Can she learn to wait?",
+  "meaning": "Good things grow at their own pace. Caring means noticing what is needed, not rushing.",
+  "question": "What is something you are learning that takes time? What small step could you take today?",
+  "pages": [
+   [
+    "garden.webp",
+    "A seed full of possibility",
+    "Lulu found a tiny seed tucked inside a golden leaf. “You’ll be the prettiest flower on the island!” she whispered. She planted it in a pot with soft soil and gave it a little water. Before breakfast, she checked the pot. Nothing! After breakfast, she checked again. Still nothing."
+   ],
+   [
+    "garden.webp",
+    "Why won't it grow?",
+    "Lulu wanted to show her friends a bright pink flower that afternoon. She tried singing to the pot and putting colorful stones around it. No petals appeared. “Maybe I’m not good at growing flowers,” she sighed. Tico sat beside her. “Some things need more time than we expect,” he said gently."
+   ],
+   [
+    "garden.webp",
+    "Learning to look",
+    "A friendly gardener showed Lulu how to check the soil and notice how much sunlight the plant received. Lulu learned that a seed needed the right care, not more and more water. She made a little picture calendar. Each morning, she drew a sun and checked on her seed."
+   ],
+   [
+    "garden.webp",
+    "The smallest green hello",
+    "One morning, something tiny and green pushed through the soil. Lulu’s eyes grew wide. “Hello, little leaf!” she whispered. It wasn’t a flower yet, but it was a start. She showed Momo and Bubble, who cheered for the little leaf. Lulu realized small progress was worth celebrating too."
+   ],
+   [
+    "garden.webp",
+    "A windy day",
+    "A windy afternoon bent the little stem. Lulu worried that all her care had been wasted. With the gardener’s help, she sheltered the pot and gave the plant time to recover. The next morning, the stem stood tall again. Lulu felt proud of helping without trying to hurry it."
+   ],
+   [
+    "flower.webp",
+    "The flower's own time",
+    "At last, one warm morning, the bud opened into a beautiful pink flower. Lulu didn’t shout for it to grow faster. She simply smiled and thanked it for the little surprise. “You grew when you were ready,” she said. And she decided to be just as gentle with herself whenever she learned something new."
+   ]
+  ]
+ },
+ {
+  "title": "Bubble’s Ocean Friends",
+  "friend": 3,
+  "cover": "lagoon.webp",
+  "lesson": "Kindness and the ocean",
+  "teaser": "When the reef loses its sparkle, Bubble discovers how little acts of care add up.",
+  "meaning": "Kindness means caring for other creatures and their home, and asking for help when something is unsafe.",
+  "question": "What is one safe way you and a grown-up can care for the world around you?",
+  "pages": [
+   [
+    "lagoon.webp",
+    "A colorful neighborhood",
+    "Bubble loved greeting the fish every morning. A little crab waved from his favorite coral rock, and a school of blue fish twirled like ribbons. “Good morning, ocean!” Bubble sang. Today, the crab looked worried. Something was blocking the small space where he liked to dance."
+   ],
+   [
+    "lagoon.webp",
+    "Something that doesn't belong",
+    "A plastic bottle had drifted near the reef. Bubble saw that the crab couldn't reach his favorite spot. “That isn’t food or a home,” Bubble said. He kept a safe distance from the litter and noticed a few more bits floating toward the beach. He wanted to help his neighbors."
+   ],
+   [
+    "lagoon.webp",
+    "Asking for help",
+    "Bubble told the island’s grown-up reef keeper what he had seen. “Thank you for noticing,” the keeper said. The keeper knew how to remove litter without harming the coral or the animals. Bubble stayed with the fish while the keeper safely cleared the bottle away. The crab peeped out."
+   ],
+   [
+    "island-hero-bg.webp",
+    "A little team",
+    "At the beach, Bubble met Tico, Lulu and Momo. Together with a grown-up, they made a plan to keep rubbish out of the sea. They put their picnic wrappers in a bin and reminded each other to leave shells where ocean creatures live. Every small choice mattered."
+   ],
+   [
+    "lagoon.webp",
+    "The crab's dance",
+    "The next morning, the little crab was back on his favorite rock. He wiggled his claws, then twirled in a happy dance. Bubble laughed with delight. The coral was bright, and the tiny fish had room to swim. “Your home is special too,” Bubble told his ocean friends."
+   ],
+   [
+    "lagoon.webp",
+    "A promise to the ocean",
+    "Bubble watched sunlight ripple on the water and made a tiny promise: notice, care and ask for help. He couldn’t fix every problem by himself, and he didn't have to. His friends could make their island a little kinder every day. The ocean shimmered, and Bubble waved goodnight to the crab."
+   ]
+  ]
+ }
 ];
+const bookCoverSrcset=b=>{const file=b.cover.replace('.webp',b.friend===0?'-mobile.webp':'-story-mobile.webp');return file+' 480w, '+b.cover+' '+(b.friend===0?900:1200)+'w'};
 let bookIndex=0,pageIndex=0;
-$('story-library').innerHTML=books.map((b,i)=>`<article class="book-card"><img src="${b.cover}" alt="" loading="lazy" decoding="async"><article><small class="eyebrow" style="margin-bottom:8px">${b.lesson}</small><h3>${b.title}</h3><p>3 illustrated pages · Read or listen together.</p><button onclick="openBook(${i})">Read story →</button></article></article>`).join('');
+$('story-library').innerHTML=books.map((b,i)=>`<article class="book-card"><img src="${b.cover}" srcset="${bookCoverSrcset(b)}" sizes="(max-width:850px) 44vw, 24vw" alt="" loading="lazy" decoding="async"><article><small class="eyebrow" style="margin-bottom:8px">${b.lesson}</small><h3>${b.title}</h3><p class="book-teaser">${b.teaser}</p><p class="book-meta">${b.pages.length} illustrated pages · Read or listen together.</p><button onclick="openBook(${i})">Read story →</button></article></article>`).join('');
 function openBook(i){showRoute('stories',{history:'push',scroll:true});bookIndex=i;pageIndex=0;stopSpeech();$('story-reader').hidden=false;$('storybook').classList.add('story-active');renderBook();window.scrollTo({top:0,behavior:'instant'});if(voiceOn)readStory()}
-function renderBook(){const b=books[bookIndex],p=b.pages[pageIndex],f=friends[b.friend];$('story-reader').innerHTML=`<div class="storybook-scene" style="background-image:linear-gradient(0deg,#123e3b40,transparent),url('${p[0]}')"><img src="${f.image}" alt="${f.name}" loading="lazy" decoding="async"></div><div class="storybook-page"><small class="eyebrow">${b.title} · Page ${pageIndex+1} of ${b.pages.length}</small><h1 class="activity-heading">${p[1]}</h1><p>${p[2]}</p></div><div class="storybook-controls"><button class="quiet-btn" onclick="turnPage(-1)" ${pageIndex===0?'disabled':''}>← Back</button><button onclick="readStory()">🔊 Read aloud</button><button onclick="${pageIndex===b.pages.length-1?'closeBook()':'turnPage(1)'}">${pageIndex===b.pages.length-1?'Finish story ✓':'Next page →'}</button><button class="quiet-btn" onclick="closeBook()">Close</button></div>`}
-function turnPage(n){const page=pageIndex+n;if(page<0||page>=books[bookIndex].pages.length)return;stopSpeech();pageIndex=page;renderBook();if(voiceOn)readStory()}
-function readStory(){const p=books[bookIndex].pages[pageIndex];speak(p[1]+'. '+p[2],true)}
+function renderBook(){const b=books[bookIndex],p=b.pages[pageIndex],f=friends[b.friend];$('story-reader').innerHTML=`<div class="storybook-scene" style="background-image:linear-gradient(0deg,#123e3b40,transparent),url('${p[0]}')"><img src="${f.image}" alt="${f.name}" loading="lazy" decoding="async"></div><div class="storybook-page"><small class="eyebrow">${b.title} · Page ${pageIndex+1} of ${b.pages.length}</small><h1 class="activity-heading" tabindex="-1">${p[1]}</h1><p>${p[2]}</p>${pageIndex===b.pages.length-1?`<aside class="story-reflection"><h2>Little lesson, big meaning.</h2><p>${b.meaning}</p><h3>Talk about it together</h3><p>${b.question}</p></aside>`:''}</div><div class="storybook-controls"><button class="quiet-btn" onclick="turnPage(-1)" ${pageIndex===0?'disabled':''}>← Back</button><button onclick="readStory()" id="story-play">🔊 Read aloud</button><button class="quiet-btn" onclick="stopStoryNarration()">■ Stop</button><button onclick="${pageIndex===b.pages.length-1?'closeBook()':'turnPage(1)'}">${pageIndex===b.pages.length-1?'Finish story ✓':'Next page →'}</button><button class="quiet-btn" onclick="closeBook()">Close</button></div><div class="story-audio-options"><select id="story-voice" data-narration-lang="en" aria-label="Choose a device narrator voice" hidden></select><p id="story-audio-status" role="status" aria-live="polite"></p></div>`;window.IslandNarrator?.configure($('story-voice'),'en')}
+function turnPage(n){const page=pageIndex+n;if(page<0||page>=books[bookIndex].pages.length)return;stopSpeech();pageIndex=page;renderBook();$('story-reader').scrollIntoView({block:'start',behavior:'instant'});$('story-reader').querySelector('h1').focus({preventScroll:true});if(voiceOn)readStory()}
+function readStory(){const b=books[bookIndex],p=b.pages[pageIndex],text=p[1]+'. '+p[2]+(pageIndex===b.pages.length-1?' Little lesson. '+b.meaning+' Talk about it together. '+b.question:'');if(window.IslandNarrator){const status=$('story-audio-status');window.IslandNarrator.playPage('en',bookIndex+1,pageIndex+1,text,message=>{if(status)status.textContent=message})}else speak(text,true)}
+function stopStoryNarration(){stopSpeech();const status=$('story-audio-status');if(status)status.textContent='Reading stopped.'}
 function closeBook(){stopSpeech();$('story-reader').hidden=true;$('storybook').classList.remove('story-active');window.scrollTo({top:0,behavior:'instant'})}
 // Creative activities
 const creativeNames=['Coloring studio','Picture puzzle','Dress-up','Music room','Wallpapers'];
@@ -890,6 +1045,6 @@ renderLearningPaths();renderRaceOptions();
 initRoutes();
 
 </script>
-<script src="/offline.js" defer></script>
+<script src="/narration.js" defer></script><script src="/offline.js" defer></script>
 </body></html>
 
