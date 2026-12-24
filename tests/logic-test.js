@@ -47,7 +47,8 @@ for(let g=0;g<games.length;g++){
 }
 assert.equal(get('treasure-count').textContent,'4 / 4 found');assert.equal(test('allDone.size'),27);assert.deepEqual(games.slice(23).map(g=>g.name),['Tico’s Missing Fruit','Lulu’s Magic Doors','Bubble’s Ocean Groups','Where Do Animals Live?']);
 for(let i=0;i<6;i++){test('showPlace('+i+')');assert(get('detail').innerHTML.includes('modal-actions'))}
-for(const id of [1,2,5,6,7,8,9]){test('watchEpisode('+id+')');assert(get('detail').innerHTML.includes('<video'))}
+for(const id of [1,2,5,6,7,8,9,10,11,12,13]){test('watchEpisode('+id+')');assert(get('detail').innerHTML.includes('<video'))}
+assert.equal(test('episodeList[0].id'),13);assert.equal(test('episodeGame[12]'),23);assert.equal(test('episodeGame[13]'),24);
 for(let i=0;i<4;i++){test('openBook('+i+')');assert(get('story-page-number').textContent.includes('Page 1'));const readerMarkup=get('story-reader').innerHTML;test('turnPage(1)');assert(get('story-page-number').textContent.includes('Page 2'));for(let p=3;p<=6;p++){test('turnPage(1)');assert(get('story-page-number').textContent.includes('Page '+p+' of 6'));assert.equal(get('story-reader').innerHTML,readerMarkup)}assert(!get('story-reflection').hidden);assert(get('story-question').textContent);assert(get('story-next').textContent.includes('Finish story'));test('turnPage(-1)');assert(get('story-page-number').textContent.includes('Page 5 of 6'));assert(get('story-reflection').hidden);test('closeBook()');assert(get('story-reader').hidden)}
 let narrated=[];ctx.window.IslandNarrator={configure:nothing,stop:nothing,playPage:(lang,b,p)=>{narrated.push([lang,b,p]);return true}};test('openBook(0);toggleStoryNarration();turnPage(1);turnPage(1);toggleStoryNarration();turnPage(1)');assert.deepEqual(narrated,[['en',1,1],['en',1,2],['en',1,3]]);test('closeBook()');delete ctx.window.IslandNarrator;
 
@@ -56,7 +57,7 @@ test('selectCreative(1);choosePuzzle(2)');test('puzzleTiles=[1,0,2,3,4,5,6,7,8];
 test('selectCreative(2);chooseDress(3);chooseAccessory(2);chooseDressColor(1)');assert(get('creative-panel').innerHTML.includes('🎀'));test('saveDress()');
 test('selectCreative(3);playNote(3);playMelody(0);stopMusic()');test('selectCreative(4)');assert(get('creative-panel').innerHTML.includes('All four friends'));
 for(let i=0;i<4;i++){test('printWorksheet('+i+')');assert(get('print-sheet').innerHTML.includes('Little adventurer'))}
-console.log('PASS: '+games.length+' games, '+rounds+' rounds, 4 rewards, map dialogs, seven video dialogs, 4 stories, coloring, puzzle, dress-up, music, wallpapers, 4 printable sheets. Mocked DOM logic only.');
+console.log('PASS: '+games.length+' games, '+rounds+' rounds, 4 rewards, map dialogs, eleven video dialogs, 4 stories, coloring, puzzle, dress-up, music, wallpapers, 4 printable sheets. Mocked DOM logic only.');
 console.log(games.map((g,i)=>i+': '+g.name).join('\n'));
 
 assert.equal(test('questData.length'),4);

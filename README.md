@@ -5,7 +5,7 @@ A static, child-friendly learning platform with 17 dedicated pages: Home, Friend
 ## Add an episode
 1. Export a numbered video and JPEG thumbnail (or optimized WebP): `episode-10.mp4` and `episode-10.jpg` (keep files within the hosting limits).
 2. Upload both files at repository root. If you upload a WebP thumbnail with the same episode number, the build prefers it; otherwise the JPEG works.
-3. Add an entry to `episodes.json` with a positive unique numeric id, title, tag, length, and desc. Existing records are the template. Update the files in one commit.
+3. Add an entry to `episodes.json` with a positive unique numeric id, title, tag, length, and desc. Existing records are the template. Add the matching Polish title, description and category in `polish-data.mjs`. The build validates the video, poster and translation and generates the English fallback from the catalogue. Update the files in one commit.
 4. Cloudflare deploys the commit when Git integration is active. Verify the video and thumbnail on the public website.
 
 YouTube publication alone does not add an episode. The locally hosted videos are not fetched from YouTube.
@@ -35,3 +35,6 @@ Place reviewed MP3 files at the repository root named narration-en-1-1.mp3 (lang
 
 ## V13 — episode-inspired bilingual games
 Four added activities (27 English and 10 Polish total): Tico’s Missing Fruit, Lulu’s Magic Doors, Bubble’s Ocean Groups (more/fewer) and animal habitats with Momo. Five challenges per activity, no timer; fruit practice allows a child to look again before answering. Existing game IDs and opt-in English passport saving are preserved. The existing shapes episode links to the door game; future catalogue entries 12 and 13 link to their matching challenges. Number-train and addition answer positions now vary. Mobile game selection focuses the selected game and Polish game selection is scrollable. No account, trackers, new assets or third-party dependencies.
+
+## V13.1 — updated Watch catalogue
+Episodes 10–13 are now available in both language editions, sorted newest first. Eleven original videos are hosted; episodes 3 and 4 still require their original MP4 files. Episode 12 and 13 link directly to the corresponding educational games. Videos are fast-start, mobile-sized H.264/AAC with original audio and existing on-screen subtitles retained.

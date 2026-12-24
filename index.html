@@ -254,7 +254,7 @@ footer.app-footer{display:flex;align-items:center;justify-content:space-between;
 'use strict';
 const $=id=>document.getElementById(id);
 const asset=path=>path;
-const optimizedEpisodeIds=[1,2,5,6,7,8,9];
+const optimizedEpisodeIds=[1,2,5,6,7,8,9,10,11,12,13];
 const episodePoster=id=>'episode-'+id+(optimizedEpisodeIds.includes(id)?'.webp':'.jpg');
 const friends=[
  {name:'Tico',role:'The curious explorer',description:'Numbers, shapes and brave discoveries.',image:'tico.webp',color:'#b5f5df',object:'Magic Compass',treasure:'compass.webp',emoji:'🧭',game:0,line:'A little courage can lead to a big discovery.'},
@@ -319,6 +319,34 @@ const episodes=[
   "tag": "Comedy",
   "length": "10 sec",
   "desc": "Bubble chases a Christmas gift with a very unexpected owner."
+ },
+ {
+  "id": 10,
+  "title": "Magic Island Grand Prix",
+  "tag": "Adventure",
+  "length": "10 sec",
+  "desc": "The four island friends race colorful cars through a magical track."
+ },
+ {
+  "id": 11,
+  "title": "Learn the Alphabet with Momo",
+  "tag": "Learning",
+  "length": "10 sec",
+  "desc": "Momo plays his banana-yellow guitar and sings letters of the alphabet."
+ },
+ {
+  "id": 12,
+  "title": "Which Fruit Is Missing?",
+  "tag": "Learning",
+  "length": "10 sec",
+  "desc": "Remember the fruits with Tico and guess which one disappears."
+ },
+ {
+  "id": 13,
+  "title": "Lulu’s Magic Door Escape",
+  "tag": "Learning",
+  "length": "10 sec",
+  "desc": "Help Lulu choose the correct shape before the bouncing jelly ball catches up."
  }
 ];
 const games=[
@@ -959,12 +987,12 @@ function nextQuest(){
  renderQuest();$('quest-player').querySelector('h1').focus({preventScroll:true});
 }
 // Update Watch from a small, verified local catalogue. No social platform tracking.
-let episodeFilter='All',episodeList=episodes.slice();
+let episodeFilter='All',episodeList=episodes.slice().sort((a,b)=>b.id-a.id);
 const episodeQuest={1:0,2:1,5:3,6:1,7:0,8:2,9:3};
 const episodeGame={8:games.findIndex(g=>g.name==='Lulu’s Magic Doors'),12:games.findIndex(g=>g.name==='Tico’s Missing Fruit'),13:games.findIndex(g=>g.name==='Lulu’s Magic Doors')};
 function episodeGameLink(id){return episodeGame[id]===undefined||episodeGame[id]<0?'':'<button class="quiet-btn episode-play" onclick="goGame('+episodeGame[id]+')">Play the challenge →</button>'}
 function renderEpisodeLibrary(){
- const types=['All',...new Set(episodeList.map(e=>e.tag))];if(!types.includes(episodeFilter))episodeFilter='All';
+ const available=new Set(episodeList.map(e=>e.tag));const types=['All',...['Adventure','Music & movement','Comedy','Learning'].filter(t=>available.delete(t)),...available];if(!types.includes(episodeFilter))episodeFilter='All';
  $('episode-filters').innerHTML=types.map((type,i)=>'<button class="'+(type===episodeFilter?'active':'')+'" aria-pressed="'+(type===episodeFilter)+'" data-filter="'+letterSafe(type)+'" onclick="filterEpisodes(this.dataset.filter)">'+letterSafe(type)+'</button>').join('');
  const list=episodeList.filter(e=>episodeFilter==='All'||e.tag===episodeFilter);
  $('episode-cards').innerHTML=list.map(e=>'<article class="episode"><button class="episode-cover" onclick="watchEpisode('+e.id+')" aria-label="Watch '+letterSafe(e.title)+'"><img src="'+episodePoster(e.id)+'" alt="" loading="lazy" decoding="async"><span class="duration">'+letterSafe(e.length)+'</span><span class="play-icon" aria-hidden="true">▶</span></button><div class="episode-info"><span class="tag">'+letterSafe(e.tag)+'</span><h3>'+letterSafe(e.title)+'</h3><p>'+letterSafe(e.desc)+'</p>'+(episodeQuest[e.id]!==undefined?'<button class="quiet-btn episode-play" onclick="openQuest('+episodeQuest[e.id]+')">Play the adventure →</button>':'')+episodeGameLink(e.id)+'</div></article>').join('');
@@ -980,7 +1008,7 @@ async function loadEpisodeCatalogue(){
  try{
   const response=await fetch('./episodes.json',{cache:'no-cache'});if(!response.ok)return;const entries=await response.json();if(!Array.isArray(entries)||!entries.length||entries.length>200)return;
   const valid=entries.every(e=>Number.isInteger(e.id)&&e.id>0&&e.id<1000&&['title','tag','length','desc'].every(k=>typeof e[k]==='string'&&e[k].length>0&&e[k].length<=300));
-  if(!valid||new Set(entries.map(e=>e.id)).size!==entries.length)return;episodeList=entries.slice().sort((a,b)=>a.id-b.id);renderEpisodeLibrary()
+  if(!valid||new Set(entries.map(e=>e.id)).size!==entries.length)return;episodeList=entries.slice().sort((a,b)=>b.id-a.id);renderEpisodeLibrary()
  }catch(e){/* Inline catalogue is available if the file cannot be read. */}
 }
 // Install support, with manual instructions when browser does not offer an install prompt.

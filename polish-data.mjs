@@ -208,5 +208,9 @@ export const episodePL={
  6:['Bananowa kolejka górska','Momo wyrusza w nieoczekiwaną podróż.','Przygoda'],
  7:['Tęczowy most','Tico odkrywa tajemniczą ścieżkę.','Przygoda'],
  8:['Kształty z Lulu','Odkrywaj kształty razem z Lulu.','Nauka'],
- 9:['Świąteczny prezent, który uciekł','Bubble goni prezent z nieoczekiwanym właścicielem.','Humor']
+ 9:['Świąteczny prezent, który uciekł','Bubble goni prezent z nieoczekiwanym właścicielem.','Humor'],
+ 10:['Wielkie wyścigi Magicznej Wyspy','Czworo przyjaciół ściga się kolorowymi samochodami po magicznym torze.','Przygoda'],
+ 11:['Alfabet z Momo','Momo gra na bananowożółtej gitarze i śpiewa litery alfabetu.','Nauka'],
+ 12:['Który owoc zniknął?','Zapamiętaj owoce razem z Tico i zgadnij, który zniknął.','Nauka'],
+ 13:['Magiczne drzwi Lulu','Pomóż Lulu wybrać właściwy kształt, zanim dogoni ją skacząca galaretkowa kula.','Nauka']
 };

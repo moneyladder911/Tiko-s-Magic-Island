@@ -1,6 +1,7 @@
 import {mkdir,readFile,readdir,writeFile,copyFile} from 'node:fs/promises';
 import path from 'node:path';
 import {buildPolish,polishPages} from './build-polish.mjs';
+import {episodePL} from './polish-data.mjs';
 const root=process.cwd(),output=path.join(root,'public');
 const pages=[
  ['home','', 'Tiko’s Magic Island | Little adventures. Big wonders.','Discover Tiko’s Magic Island: original animated adventures, interactive learning games and magical stories for families.'],
@@ -24,7 +25,14 @@ const pages=[
 await mkdir(output,{recursive:true});
 const rootFiles=await readdir(root);
 const episodeWebpIds=rootFiles.map(f=>/^episode-(\d+)\.webp$/.exec(f)).filter(Boolean).map(m=>Number(m[1]));
-const shell=(await readFile(path.join(root,'index.html'),'utf8')).replace(/const optimizedEpisodeIds=\[[^\]]*\];/,'const optimizedEpisodeIds='+JSON.stringify(episodeWebpIds)+';');
+const catalogue=JSON.parse(await readFile(path.join(root,'episodes.json'),'utf8'));
+const episodeIds=new Set();
+for(const episode of catalogue){
+ const id=episode.id;
+ if(!Number.isInteger(id)||id<1||episodeIds.has(id)||!['title','tag','length','desc'].every(k=>typeof episode[k]==='string'&&episode[k].trim())||!episodePL[id]||!rootFiles.includes('episode-'+id+'.mp4')||!['webp','jpg'].some(ext=>rootFiles.includes('episode-'+id+'.'+ext)))throw new Error('Episode '+id+' needs a unique ID, metadata, Polish translation, video and poster.');
+ episodeIds.add(id);
+}
+const shell=(await readFile(path.join(root,'index.html'),'utf8')).replace(/const episodes=\[[\s\S]*?\];\nconst games=/,()=> 'const episodes='+JSON.stringify(catalogue).replace(/</g,'\\u003c')+';\nconst games=').replace(/const optimizedEpisodeIds=\[[^\]]*\];/,'const optimizedEpisodeIds='+JSON.stringify(episodeWebpIds)+';');
 const escapeHTML=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 for(const [id,slug,title,description] of pages){
  const dir=path.join(output,slug);await mkdir(dir,{recursive:true});
