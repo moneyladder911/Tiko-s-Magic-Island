@@ -33,12 +33,15 @@ for(const episode of catalogue){
  episodeIds.add(id);
 }
 const shell=(await readFile(path.join(root,'index.html'),'utf8')).replace(/const episodes=\[[\s\S]*?\];\nconst games=/,()=> 'const episodes='+JSON.stringify(catalogue).replace(/</g,'\\u003c')+';\nconst games=').replace(/const optimizedEpisodeIds=\[[^\]]*\];/,'const optimizedEpisodeIds='+JSON.stringify(episodeWebpIds)+';');
+const site='https://tikosmagicisland.com';
 const escapeHTML=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 for(const [id,slug,title,description] of pages){
  const dir=path.join(output,slug);await mkdir(dir,{recursive:true});
  const pageTitle=id==='home'?title:title+' | Tiko’s Magic Island';
  const polishRoute=({home:'/pl/',friends:'/pl/wyspa/',island:'/pl/wyspa/',watch:'/pl/filmy/',entertainment:'/pl/filmy/',play:'/pl/gry/',academy:'/pl/gry/',adventures:'/pl/gry/',race:'/pl/gry/',stories:'/pl/bajki/',create:'/pl/tworczosc/',parents:'/pl/rodzice/',educators:'/pl/rodzice/',studios:'/pl/studio/',partners:'/pl/studio/',about:'/pl/'})[id]||'/pl/';
- let html=shell.replace('hreflang="pl" href="/pl/"','hreflang="pl" href="'+polishRoute+'"').replace('class="language-switch" href="/pl/"','class="language-switch" href="'+polishRoute+'"').replace(/<title>[^<]*<\/title>/, '<title>'+escapeHTML(pageTitle)+'</title>')
+ const canonical=site+'/'+(slug?slug+'/':'');
+ const seo='<link rel="canonical" href="'+canonical+'"><meta property="og:type" content="website"><meta property="og:title" content="'+escapeHTML(pageTitle)+'"><meta property="og:description" content="'+escapeHTML(description)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+site+'/hero-friends.webp"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="en" href="'+canonical+'">';
+ let html=shell.replace('</head>',seo+'</head>').replace('hreflang="pl" href="/pl/"','hreflang="pl" href="'+site+polishRoute+'"').replace('class="language-switch" href="/pl/"','class="language-switch" href="'+polishRoute+'"').replace(/<title>[^<]*<\/title>/, '<title>'+escapeHTML(pageTitle)+'</title>')
   .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+escapeHTML(description)+'">')
   .replace(/data-route-panel="([a-z]+)"(?: hidden)?/g,(_,view)=>'data-route-panel="'+view+'"'+(view===id?'':' hidden'));
  await writeFile(path.join(dir,'index.html'),html);
@@ -53,4 +56,7 @@ await writeFile(path.join(output,'narration.js'),narration.replace('const record
 const worker=await readFile(path.join(root,'sw.js'),'utf8');
 await writeFile(path.join(output,'sw.js'),worker.replace('const EPISODE_ART=[];','const EPISODE_ART='+JSON.stringify(episodeArt.map(f=>'/'+f))+';').replace('const NARRATION=[];','const NARRATION='+JSON.stringify(narrationFiles.map(f=>'/'+f))+';'));
 await buildPolish(root,output);
+const publicRoutes=[...pages.map(([,slug])=>"/"+(slug?slug+"/":"")),...polishPages.map(([slug])=>"/pl/"+(slug?slug+"/":""))];
+await writeFile(path.join(output,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${publicRoutes.map(route=>"<url><loc>"+site+route+"</loc></url>").join("")}</urlset>\n`);
+await writeFile(path.join(output,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: "+site+"/sitemap.xml\n");
 console.log('Built '+(pages.length+polishPages.length)+' dedicated pages and '+assets.length+' shared assets in public/.');

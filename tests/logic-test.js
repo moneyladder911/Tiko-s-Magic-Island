@@ -125,3 +125,9 @@ for(let course=0;course<3;course++){
  assert(!get('race-finish').hidden);assert.equal(test('raceStep'),5);
 }
 console.log('PASS: learning paths, 3 printable mini lessons, studio portfolio playback, locally generated inquiry brief, 4 racers and 15 race gates.');
+
+assert.equal(test('gameSlugs.length'),27);assert.equal(test('new Set(gameSlugs).size'),27);assert.equal(test('gameLevels.length'),27);
+test('goGame(14)');assert.equal(test('game'),14);assert(get('game-stage').innerHTML.includes('Find the letter A.'));
+test('filterLevel(2)');assert.equal(test('gameLevels[game]'),2);test('filterLevel(-1)');
+test('watchEpisode(11)');assert(get('detail').innerHTML.includes('goGame(14)'));test('watchEpisode(10)');assert(get('detail').innerHTML.includes('/race/'));assert(get('episode-stickers').innerHTML.includes('Fruit detective'));
+console.log('PASS: 27 stable game slugs, skill filters, episode-to-Alphabet and Grand Prix links, learning challenge stickers.');

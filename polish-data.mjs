@@ -35,6 +35,61 @@ export const gamesPL=[
   {...Q('Gdzie często żyje żaba?','🐸',['🏜️ Pustynia','🪷 Staw','❄️ Arktyka'],1),explanation:'Wiele żab żyje w stawach lub w ich pobliżu.'}
  ]}
 ];
+
+const groupColors={tico:'#d9f4df',momo:'#fff0bf',lulu:'#ffe0ed',bubble:'#dcecfe',forest:'#e5e3fc'};
+const extra=(id,name,desc,friend,rounds)=>({id,name,desc,friend,color:groupColors[friend],rounds});
+const number=(p,v,n,options)=>Q(p,v,options.map(String),options.indexOf(n));
+const color=(p,v,opts,a)=>Q(p,v,opts.map(x=>'color:'+x),opts.indexOf(a));
+const size=(p,values,a)=>Q(p,'',values.map(n=>'size:'+n),values.indexOf(a));
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const polishExtra=[
+ extra(3,'Pękające bąbelki','Liczenie i dotykanie','bubble',[2,4,1,5,3].map(n=>({...Q('Dotknij wszystkich bąbelków!','',['1','2','3'],0),kind:'tap',count:n,emoji:'🫧'}))),
+ extra(4,'Poszukiwanie gwiazdek','Odnajdź gwiazdki w lesie','forest',[{...Q('Odnajdź trzy ukryte gwiazdki.','',['1','2','3'],0),kind:'tap',count:3,emoji:'⭐'}]),
+ extra(5,'Magiczny pociąg liczb','Liczby od 1 do 10','tico',[6,8,7,10,9].map(n=>number('Ile wagoników ma pociąg?','🚂 '+Array(n).fill('🚃').join(' '),n,n===10?[8,9,10]:[n-1,n,n+1]))),
+ extra(6,'Brakująca liczba','Kolejność liczb','tico',[2,4,6,8,9].map(n=>number('Której liczby brakuje?',(n-1)+'  ?  '+(n+1),n,[n-1,n,n+1]))),
+ extra(7,'Kryształowa pamięć','Zapamiętywanie obrazków','tico',[
+  ['💎','⭐','🌙'],['🌈','🍌','🐚'],['🐢','🦋','🌷'],['⭐','🍎','☀️'],['🐟','💎','🦀']
+ ].map((fruits,i)=>({kind:'fruit',prompt:'Który obrazek zniknął?',fruits,removed:i%3,options:fruits,answer:i%3}))),
+ extra(9,'Matematyczne skarby','Dodawanie do 5','tico',[[1,1],[1,2],[2,2],[3,1],[2,3]].map(([a,b])=>number('Ile skarbów jest razem?',Array(a).fill('💎').join(' ')+' + '+Array(b).fill('💎').join(' '),a+b,[a+b-1,a+b,a+b+1]))),
+ extra(11,'Magiczny ogród kwiatów','Dopasuj kolory','lulu',[
+  ['różowy','niebieski','żółty'],['niebieski','zielony','czerwony'],['żółty','różowy','zielony'],['fioletowy','różowy','niebieski'],['czerwony','żółty','zielony']
+ ].map((opts)=>color('Dopasuj kolor kwiatu.','color:'+opts[0],opts,opts[0]))),
+ extra(12,'Jak się czujesz?','Rozpoznawanie emocji','lulu',[
+ Q('Jak czuje się ta buzia?','😊',['Radość','Smutek','Złość'],0),Q('Jak czuje się ta buzia?','😢',['Zdziwienie','Smutek','Radość'],1),Q('Jak czuje się ta buzia?','😮',['Radość','Złość','Zdziwienie'],2),Q('Jak czuje się ta buzia?','😠',['Złość','Radość','Senność'],0),Q('Jak czuje się ta buzia?','😴',['Zdziwienie','Senność','Smutek'],1)
+ ]),
+ extra(13,'Wyhoduj kwiat','Rośliny i przyroda','lulu',[
+ Q('Co sadzimy w ziemi, żeby wyrósł kwiat?','🌱',['💎 Kamień','🌰 Nasionko','🧸 Zabawka'],1),Q('Czego potrzebuje roślina do picia?','🪴',['💧 Wody','🎈 Balona','🍪 Ciastka'],0),Q('Co daje roślinie światło?','🌿',['🌙 Księżyc','🧸 Miś','☀️ Słońce'],2),Q('Który obrazek to kwiat?','🌱',['🍌 Banan','🌷 Tulipan','🐟 Ryba'],1),Q('Co zrobić, gdy ogród jest suchy?','🌼',['💧 Podlać','🗑️ Zaśmiecić','🧱 Przykryć'],0)
+ ]),
+ extra(14,'Alfabet z Momo','Litery A–Z','momo',Array.from(alphabet).map((letter,i)=>Q('Wskaż literę '+letter+'.','🔤',[alphabet[(i+25)%26],letter,alphabet[(i+1)%26]],1))),
+ extra(15,'Zgadnij zwierzę','Nazwy zwierząt','momo',[
+ Q('Jakie to zwierzę?','🐘',['Słoń','Kot','Pies'],0),Q('Jakie to zwierzę?','🦁',['Zebra','Lew','Małpa'],1),Q('Jakie to zwierzę?','🐸',['Żaba','Niedźwiedź','Królik'],0),Q('Jakie to zwierzę?','🐰',['Ptak','Słoń','Królik'],2),Q('Jakie to zwierzę?','🦒',['Żyrafa','Lew','Zebra'],0)
+ ]),
+ extra(16,'Posłuchaj i dopasuj','Rozumienie angielskich słów','momo',[
+ ['apple',['🍎 Jabłko','🍌 Banan','🍇 Winogrona'],0],['dog',['🐱 Kot','🐶 Pies','🐰 Królik'],1],['sun',['🌙 Księżyc','⭐ Gwiazda','☀️ Słońce'],2],['flower',['🌷 Kwiat','🌳 Drzewo','🍄 Grzyb'],0],['fish',['🐢 Żółw','🐟 Ryba','🐙 Ośmiornica'],1]
+ ].map(([word,opts,a])=>({...Q('Posłuchaj angielskiego słowa i wybierz obrazek.','',opts,a),kind:'listen',word}))),
+ extra(17,'Rytm kolorów Momo','Pamięć sekwencji','momo',[
+ ['🔴 🔵','🔴 🔵 🔴',['🔵','🔴','🟢'],0],['⭐ 🌙','⭐ 🌙 ⭐',['⭐','🌙','☀️'],1],['🟡 🟡 🟣','🟡 🟡 🟣 🟡 🟡',['🟣','🔵','🟡'],0],['🍎 🍌','🍎 🍌 🍎',['🍎','🍇','🍌'],2],['🔷 🔶','🔷 🔶 🔷',['🔶','🔴','🔷'],0]
+ ].map(([,v,opts,a])=>Q('Uzupełnij rytm obrazków.',v+' ?',opts,a))),
+ extra(19,'Duża czy mała?','Porównywanie rozmiarów','bubble',[
+ size('Wskaż największy bąbelek.',[34,76,52],76),size('Wskaż najmniejszy bąbelek.',[80,42,60],42),size('Wskaż największy bąbelek.',[70,42,90],90),size('Wskaż najmniejszy bąbelek.',[32,65,80],32),size('Wskaż największy bąbelek.',[45,90,65],90)
+ ]),
+ extra(20,'Znajdź różnicę','Spostrzegawczość','bubble',[
+ Q('Który obrazek nie pasuje?','🐟 🐟 🐙',['🐟','🐙','🦀'],1),Q('Który obrazek nie pasuje?','🦀 🐬 🦀',['🐬','🦀','🐢'],0),Q('Który obrazek nie pasuje?','⭐ ⭐ 🌙',['☀️','⭐','🌙'],2),Q('Który obrazek nie pasuje?','🌈 🐚 🐚',['🐚','🌈','🐠'],1),Q('Który obrazek nie pasuje?','🐢 🐠 🐢',['🐠','🐢','🐙'],0)
+ ]),
+ extra(21,'Tonąć czy pływać?','Pierwsze odkrycia naukowe','bubble',[
+ ['Suchy korek','🟤',1],['Stalowa moneta','🪙',0],['Nadmuchana piłka','🏐',1],['Zwykły pełny kamień','🪨',0],['Kawałek suchego styropianu','⬜',1]
+ ].map(([name,emoji,a])=>Q('Co zrobi w wodzie: '+name+'?',emoji,['Zatonie','Będzie pływać','Nie wiem'],a))),
+ extra(22,'Posprzątaj ocean','Troska o środowisko','bubble',[
+ Q('Co może usunąć dorosły z morza?','🪸',['🐟 Ryba','🥤 Plastikowy kubek','🐢 Żółw'],1),Q('Co nie należy do oceanu?','🌊',['🛍️ Plastikowa torba','🐙 Ośmiornica','🐚 Muszla'],0),Q('Co jest śmieciem?','🐠',['🦀 Krab','🐬 Delfin','🧴 Plastikowa butelka'],2),Q('Co należy wyrzucić do kosza?','🌊',['🥫 Puszka','🐚 Muszla','🐠 Ryba'],0),Q('Jak pomóc oceanowi?','🐬',['Rzucać śmieci','Segregować odpady','Niszczyć rafę'],1)
+ ])
+];
+const initialIds=[0,2,10,1,18,8,23,24,25,26];
+const sharedSlugs=["count","words","shapes","bubble-pop","forest-stars","number-train","missing-number","crystal-match","patterns","treasure-math","colors","flower-garden","feelings","grow-flower","alphabet","guess-animal","listen-match","rhythm","ocean-animals","big-small","odd-one-out","sink-float","clean-ocean","missing-fruit","magic-doors","ocean-groups","animal-habitats"];
+const sharedLevels=[0,0,0,0,0,1,1,1,1,2,0,0,0,1,1,0,1,2,0,0,1,2,1,2,1,1,2];
+gamesPL.forEach((g,i)=>g.id=initialIds[i]);
+gamesPL.push(...polishExtra);
+gamesPL.forEach(g=>{g.slug=sharedSlugs[g.id];g.level=sharedLevels[g.id]});
+
 export const booksPL=[
  {
   "name": "Kompas odwagi Tico",

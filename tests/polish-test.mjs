@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {gamesPL,booksPL,episodePL} from '../polish-data.mjs';
 import {polishPages} from '../build-polish.mjs';
-assert.equal(gamesPL.length,10);
-for(const g of gamesPL){assert.equal(g.rounds.length,5);for(const q of g.rounds){assert.equal(q.options.length,q.kind==='quantity'?2:q.kind==='fruit'?q.fruits.length:3);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length);assert.equal(new Set(q.options).size,q.options.length)}}
+assert.equal(gamesPL.length,27);assert.equal(new Set(gamesPL.map(g=>g.id)).size,27);assert.equal(new Set(gamesPL.map(g=>g.slug)).size,27);assert.equal(gamesPL.find(g=>g.slug==="alphabet").rounds.length,26);
+for(const g of gamesPL){assert(g.rounds.length>0);for(const q of g.rounds){if(q.kind==='tap'){assert(q.count>0);continue}assert.equal(q.options.length,q.kind==='quantity'?2:q.kind==='fruit'?q.fruits.length:3);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length);assert.equal(new Set(q.options).size,q.options.length)}}
 for(const g of gamesPL.slice(6))for(const q of g.rounds){
  if(q.kind==='fruit')assert(q.options[q.answer].startsWith(q.fruits[q.removed]));
  if(q.kind==='door')assert.equal(q.options[q.answer],q.visual);
@@ -26,6 +26,6 @@ const manifest=JSON.parse(fs.readFileSync('episodes.json','utf8'));
 assert.deepEqual(Object.keys(episodePL).map(Number),manifest.map(e=>e.id));
 assert.equal(manifest.length,11);
 const films=fs.readFileSync('public/pl/filmy/index.html','utf8');
-assert.deepEqual([...films.matchAll(/src="\/episode-(\d+)\.mp4"/g)].map(m=>Number(m[1])),manifest.map(e=>e.id).sort((a,b)=>b-a));
-assert(films.includes('game=missing-fruit')&&films.includes('game=magic-doors'));
-console.log('PASS: all 8 Polish routes, 50 questions, 24 story pages, translated episode labels, 7 unique home illustrations and valid links/assets.');
+assert.deepEqual([...films.matchAll(/data-video="(\d+)"/g)].map(m=>Number(m[1])),manifest.map(e=>e.id).sort((a,b)=>b-a));
+assert(films.includes('game=missing-fruit')&&films.includes('game=magic-doors')&&films.includes('game=alphabet'));assert(films.includes('data-pl-category=')&&films.includes('id="pl-video-dialog"'));assert(fs.readFileSync('public/sitemap.xml','utf8').includes('https://tikosmagicisland.com/pl/filmy/'));assert(fs.readFileSync('public/robots.txt','utf8').includes('Sitemap: https://tikosmagicisland.com/sitemap.xml'));
+console.log('PASS: all 8 Polish routes, 152 Polish rounds, 24 story pages, translated episode labels, 7 unique home illustrations and valid links/assets.');
