@@ -5,7 +5,35 @@ export const gamesPL=[
  {name:'Kolory w ogrodzie',desc:'Rozpoznawanie barw',friend:'lulu',color:'#ffe0ed',rounds:[Q('Wskaż kolor niebieski.','',['color:żółty','color:zielony','color:niebieski'],2),Q('Wskaż kolor czerwony.','',['color:czerwony','color:niebieski','color:różowy'],0),Q('Jaki kolor ma banan?','🍌',['color:niebieski','color:żółty','color:czerwony'],1),Q('Wskaż kolor zielony.','',['color:różowy','color:zielony','color:żółty'],1),Q('Jaki kolor ma ten kwiat?','🌸',['color:żółty','color:niebieski','color:różowy'],2)]},
  {name:'Angielski z Momo',desc:'Pierwsze słówka po angielsku',friend:'momo',color:'#fff0bf',rounds:[Q('Jak po angielsku nazywa się jabłko?','🍎',['Apple','Water','Cat'],0),Q('Jak po angielsku nazywa się kot?','🐱',['Dog','Bird','Cat'],2),Q('Jak powiesz „pies” po angielsku?','🐶',['Fish','Dog','Apple'],1),Q('Jak po angielsku nazywa się woda?','💧',['Water','Flower','Sun'],0),Q('Jak po angielsku nazywa się słońce?','☀️',['Moon','Water','Sun'],2)]},
  {name:'Co żyje w oceanie?',desc:'Zwierzęta, morze i przyroda',friend:'bubble',color:'#dcecfe',rounds:[Q('Znajdź kraba.','',['🦀 Krab','🦋 Motyl','🐱 Kot'],0),Q('Które zwierzę ma osiem ramion?','',['🐠 Ryba','🐙 Ośmiornica','🦀 Krab'],1),Q('Co należy usunąć z rafy z pomocą dorosłych?','🪸',['🐚 Muszla','🐠 Ryba','🧴 Plastikowa butelka'],2),Q('Znajdź żółwia morskiego.','',['🐦 Ptak','🐢 Żółw','🐶 Pies'],1),Q('Gdzie mieszka Bubble?','',['🌳 W lesie','🏠 W domku','🌊 W oceanie'],2)]},
- {name:'Magiczna kolejność',desc:'Wzory i logiczne myślenie',friend:'tico',color:'#d9f4df',rounds:[Q('Co powinno być następne?','🔴 🔵 🔴 🔵 ❓',['color:czerwony','color:zielony','color:niebieski'],0),Q('Uzupełnij brakującą liczbę.','1   2   ?   4',['2','3','5'],1),Q('Co powinno być następne?','🍌 🍎 🍌 🍎 ❓',['🍎','🍇','🍌'],2),Q('Co powinno być następne?','⭐ ⭐ 🌙 ⭐ ⭐ ❓',['🌙','⭐','☀️'],0),Q('Która liczba jest większa?','',['2','5','1'],1)]}
+ {name:'Magiczna kolejność',desc:'Wzory i logiczne myślenie',friend:'tico',color:'#d9f4df',rounds:[Q('Co powinno być następne?','🔴 🔵 🔴 🔵 ❓',['color:czerwony','color:zielony','color:niebieski'],0),Q('Uzupełnij brakującą liczbę.','1   2   ?   4',['2','3','5'],1),Q('Co powinno być następne?','🍌 🍎 🍌 🍎 ❓',['🍎','🍇','🍌'],2),Q('Co powinno być następne?','⭐ ⭐ 🌙 ⭐ ⭐ ❓',['🌙','⭐','☀️'],0),Q('Która liczba jest większa?','',['2','5','1'],1)]},
+ {name:'Znikający owoc Tico',desc:'Pamięć i koncentracja',friend:'tico',color:'#d9f4df',slug:'missing-fruit',rounds:[
+  {kind:'fruit',prompt:'Który owoc zniknął?',fruits:['🍌','🍎','🍓'],removed:1,options:['🍌 Banan','🍎 Jabłko','🍓 Truskawka'],answer:1},
+  {kind:'fruit',prompt:'Który owoc zniknął?',fruits:['🍐','🍊','🍇'],removed:0,options:['🍇 Winogrona','🍐 Gruszka','🍊 Pomarańcza'],answer:1},
+  {kind:'fruit',prompt:'Który owoc zniknął?',fruits:['🍎','🍌','🍐'],removed:2,options:['🍐 Gruszka','🍌 Banan','🍎 Jabłko'],answer:0},
+  {kind:'fruit',prompt:'Który owoc zniknął?',fruits:['🍇','🍓','🍊','🍌'],removed:2,options:['🍇 Winogrona','🍌 Banan','🍓 Truskawka','🍊 Pomarańcza'],answer:3},
+  {kind:'fruit',prompt:'Który owoc zniknął?',fruits:['🍊','🍐','🍎','🍇'],removed:3,options:['🍐 Gruszka','🍎 Jabłko','🍇 Winogrona','🍊 Pomarańcza'],answer:2}
+ ]},
+ {name:'Magiczne drzwi Lulu',desc:'Dopasuj kształt klucza',friend:'lulu',color:'#ffe0ed',slug:'magic-doors',rounds:[
+  {kind:'door',...Q('Które drzwi pasują do klucza?','shape:triangle',['shape:circle','shape:triangle','shape:square'],1),explanation:'Trójkątny klucz pasuje do drzwi z trójkątem.'},
+  {kind:'door',...Q('Które drzwi pasują do klucza?','shape:circle',['shape:square','shape:triangle','shape:circle'],2),explanation:'Okrągły klucz pasuje do drzwi z kołem.'},
+  {kind:'door',...Q('Które drzwi pasują do klucza?','shape:square',['shape:square','shape:circle','shape:triangle'],0),explanation:'Kwadratowy klucz pasuje do drzwi z kwadratem.'},
+  {kind:'door',...Q('Które drzwi pasują do klucza?','shape:star',['shape:triangle','shape:star','shape:circle'],1),explanation:'Klucz w kształcie gwiazdy pasuje do drzwi z gwiazdą.'},
+  {kind:'door',...Q('Które drzwi pasują do klucza?','shape:triangle',['shape:triangle','shape:square','shape:star'],0),explanation:'Trójkątny klucz pasuje do drzwi z trójkątem.'}
+ ]},
+ {name:'Oceaniczne grupy Bubble’a',desc:'Więcej i mniej',friend:'bubble',color:'#dcecfe',slug:'ocean-groups',rounds:[
+  {kind:'quantity',...Q('Gdzie jest więcej muszelek?','',['Po lewej','Po prawej'],1),emoji:'🐚',counts:[2,4]},
+  {kind:'quantity',...Q('Gdzie jest mniej rybek?','',['Po lewej','Po prawej'],1),emoji:'🐠',counts:[5,2]},
+  {kind:'quantity',...Q('Gdzie jest więcej krabów?','',['Po lewej','Po prawej'],0),emoji:'🦀',counts:[4,3]},
+  {kind:'quantity',...Q('Gdzie jest mniej gwiazdek?','',['Po lewej','Po prawej'],0),emoji:'⭐',counts:[1,5]},
+  {kind:'quantity',...Q('Gdzie jest więcej rybek?','',['Po lewej','Po prawej'],1),emoji:'🐟',counts:[3,6]}
+ ]},
+ {name:'Gdzie mieszkają zwierzęta?',desc:'Poznaj środowiska życia zwierząt',friend:'momo',color:'#fff0bf',slug:'animal-habitats',rounds:[
+  {...Q('Gdzie żyje niedźwiedź polarny?','🐻‍❄️',['🏜️ Pustynia','❄️ Arktyka','🌴 Las tropikalny'],1),explanation:'Niedźwiedzie polarne żyją w Arktyce.'},
+  {...Q('Gdzie żyje wielbłąd?','🐪',['🏜️ Pustynia','🌊 Ocean','❄️ Arktyka'],0),explanation:'Wielbłądy są przystosowane do życia na pustyni.'},
+  {...Q('Gdzie żyje delfin?','🐬',['🌳 Las','🏜️ Pustynia','🌊 Ocean'],2),explanation:'Większość delfinów żyje w oceanie.'},
+  {...Q('Gdzie żyje orangutan?','🦧',['🌴 Las tropikalny','❄️ Arktyka','🌊 Ocean'],0),explanation:'Orangutany żyją w lasach tropikalnych.'},
+  {...Q('Gdzie często żyje żaba?','🐸',['🏜️ Pustynia','🪷 Staw','❄️ Arktyka'],1),explanation:'Wiele żab żyje w stawach lub w ich pobliżu.'}
+ ]}
 ];
 export const booksPL=[
  {

@@ -15,15 +15,23 @@ const elements=new Map(),get=k=>{if(!elements.has(k))elements.set(k,new E());ret
 const storage=new Map();const ctx=vm.createContext({console,document:{getElementById:get,createElement:()=>new E(),body:new E(),querySelectorAll:()=>[],addEventListener:nothing},window:{print:nothing,addEventListener:nothing,confirm:()=>true,scrollTo:nothing},navigator:{onLine:true},location:{protocol:'file:',pathname:'/',hash:''},history:{scrollRestoration:'auto',pushState:nothing,replaceState:nothing},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async()=>({ok:false}),Path2D:FakePath,SpeechSynthesisUtterance:function(){},setTimeout:(fn)=>fn(),matchMedia:()=>({matches:false})});
 vm.runInContext(code,ctx);const test=code=>vm.runInContext(code,ctx);ctx.btn=new E();
 const games=JSON.parse(test('JSON.stringify(games.map((g,i)=>({name:g.name,questions:questions[i],group:gameGroup[i]})))'));
-assert.equal(games.length,23);
+assert.equal(games.length,27);
 let rounds=0;
 for(let g=0;g<games.length;g++){
  test('selectGame('+g+')');
  for(let r=0;r<games[g].questions.length;r++){
   rounds++;const q=games[g].questions[r];
+  if(q.type==='fruit-memory'){
+   assert(get('game-stage').innerHTML.includes('Remember the fruits!'));
+   assert(!get('game-stage').innerHTML.includes('challenge-fruit empty'));
+   test('checkAnswer(btn,'+JSON.stringify(q.correct)+')');assert(!test('solved'));
+   test('toggleFruitMemory()');assert(get('game-stage').innerHTML.includes('challenge-fruit empty'));
+   test('toggleFruitMemory()');assert(!get('game-stage').innerHTML.includes('challenge-fruit empty'));
+   test('toggleFruitMemory()');assert(test('fruitHidden'));
+  }
   assert(get('game-stage').innerHTML.includes(q.question),'question missing '+g);
   assert(get('next-btn').hidden);
-  if(['count','train','add','word','shape','color','quiz','listen','size'].includes(q.type)){
+  if(['count','train','add','word','shape','color','quiz','listen','size','fruit-memory','door-match','quantity'].includes(q.type)){
    const val=q.type==='count'||q.type==='train'?q.n:q.type==='add'?q.a+q.b:q.correct??q.answer;
    test('checkAnswer(btn,"WRONG")');assert(get('feedback').textContent.includes('Try another'),'wrong answer '+g);
    test('checkAnswer(btn,'+JSON.stringify(String(val))+')')
@@ -37,7 +45,7 @@ for(let g=0;g<games.length;g++){
  }
  assert(test('allDone.has('+g+')'),'game not completed '+g);
 }
-assert.equal(get('treasure-count').textContent,'4 / 4 found');assert.equal(test('allDone.size'),23);
+assert.equal(get('treasure-count').textContent,'4 / 4 found');assert.equal(test('allDone.size'),27);assert.deepEqual(games.slice(23).map(g=>g.name),['Tico’s Missing Fruit','Lulu’s Magic Doors','Bubble’s Ocean Groups','Where Do Animals Live?']);
 for(let i=0;i<6;i++){test('showPlace('+i+')');assert(get('detail').innerHTML.includes('modal-actions'))}
 for(const id of [1,2,5,6,7,8,9]){test('watchEpisode('+id+')');assert(get('detail').innerHTML.includes('<video'))}
 for(let i=0;i<4;i++){test('openBook('+i+')');assert(get('story-page-number').textContent.includes('Page 1'));const readerMarkup=get('story-reader').innerHTML;test('turnPage(1)');assert(get('story-page-number').textContent.includes('Page 2'));for(let p=3;p<=6;p++){test('turnPage(1)');assert(get('story-page-number').textContent.includes('Page '+p+' of 6'));assert.equal(get('story-reader').innerHTML,readerMarkup)}assert(!get('story-reflection').hidden);assert(get('story-question').textContent);assert(get('story-next').textContent.includes('Finish story'));test('turnPage(-1)');assert(get('story-page-number').textContent.includes('Page 5 of 6'));assert(get('story-reflection').hidden);test('closeBook()');assert(get('story-reader').hidden)}
@@ -67,7 +75,7 @@ assert.equal(test('completedQuests.size'),4);
 assert(get('passport-stats').innerHTML.includes('4/4'));
 test('setProgressPreference(true)');assert(storage.has('tiko-magic-island-progress-v7'));
 test('allDone.clear();earned.clear();completedQuests.clear();restoreProgress()');
-assert.equal(test('allDone.size'),23);assert.equal(test('completedQuests.size'),4);assert.equal(test('earned.size'),4);
+assert.equal(test('allDone.size'),27);assert.equal(test('completedQuests.size'),4);assert.equal(test('earned.size'),4);
 test('resetIslandProgress()');assert.equal(test('allDone.size'),0);assert.equal(test('completedQuests.size'),0);
 test('openQuest(2);answerQuest(qbtn,1);nextQuest()');
 assert.equal(test('questPositions.garden'),1);
@@ -87,7 +95,7 @@ for(const id of ['home','friends','island','watch','adventures','play','passport
  const panels=JSON.parse(test('JSON.stringify(routeDefs)'));
  for(const panel of panels)assert.equal(get(panel.panel).hidden,panel.id!==id, panel.id);
 }
-test('showRoute("watch");openQuest(2)');assert.equal(test('activeRoute'),'adventures');
+test('watchEpisode(8)');assert(get('detail').innerHTML.includes('goGame(24)'));test('goGame(24)');assert.equal(test('game'),24);test('showRoute("watch");openQuest(2)');assert.equal(test('activeRoute'),'adventures');
 test('goGame(0)');assert.equal(test('activeRoute'),'play');
 test('openBook(2)');assert.equal(test('activeRoute'),'stories');
 test('watchEpisode(9)');assert.equal(test('activeRoute'),'watch');

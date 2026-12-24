@@ -1,5 +1,5 @@
 // Lightweight startup, progressive cache, explicit offline download. Videos remain network-only.
-const CACHE='tiko-island-v12-3';
+const CACHE='tiko-island-v13-1';
 const ART=['story-compass.webp','story-compass-mobile.webp','jungle-story-mobile.webp','garden-story-mobile.webp','lagoon-story-mobile.webp','tico.webp','momo.webp','lulu.webp','bubble.webp','hero-friends.webp','island-hero-bg.webp','magic-island.webp','treehouse.webp','jungle.webp','garden.webp','lagoon.webp','forest.webp','compass.webp','banana.webp','flower.webp','pearl.webp','hero-friends-mobile.webp','island-hero-bg-mobile.webp','icon-192.png','icon-512.png','episode-1.webp','episode-2.webp','episode-5.webp','episode-6.webp','episode-7.webp','episode-8.webp','episode-9.webp','race-tico.webp','race-momo.webp','race-lulu.webp','race-bubble.webp','card-explore.webp','card-play.webp','card-story.webp','card-create.webp','card-entertainment.webp','card-learning.webp','card-studios.webp','card-polish.webp'];
 const PAGES=['/','/friends/','/island/','/watch/','/adventures/','/play/','/passport/','/stories/','/create/','/about/','/parents/','/entertainment/','/learn/','/educators/','/studios/','/partners/','/race/','/pl/','/pl/wyspa/','/pl/gry/','/pl/bajki/','/pl/filmy/','/pl/tworczosc/','/pl/rodzice/','/pl/studio/'];
 const EPISODE_ART=[];

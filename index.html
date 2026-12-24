@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="island-version" content="12.2">
+<meta name="island-version" content="13">
 <base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore Tiko’s Magic Island, meet four magical friends, watch original animated adventures and play early learning games together.">
@@ -159,6 +159,29 @@ footer.app-footer{display:flex;align-items:center;justify-content:space-between;
 .book-card .book-teaser{font-size:15px;color:var(--ink);margin:0 0 18px}.book-card .book-meta{font-size:13px;flex:0;margin:0 0 14px}.story-reflection{background:#e5f4df;border-radius:22px;padding:22px;margin:25px 0 0;text-align:left}.story-reflection h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em}.story-reflection h3{font-size:21px;margin:20px 0 4px}.story-reflection p{font-size:clamp(16px,2vw,20px);margin:9px 0;line-height:1.5}
 
 .story-audio-options{padding:0 20px 25px;display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;text-align:center}.story-audio-options select{max-width:100%;font:inherit;font-size:13px;border:1px solid #b5cbbe;color:var(--ink);background:#fff;border-radius:12px;padding:9px 13px}.story-audio-options p{font-size:13px;color:#52736c;margin:0}
+
+/* Episode-inspired activities: the objects stay visible and touch targets stay large. */
+.game-stage{scroll-margin-top:100px}
+.game-question:focus-visible{outline:2px solid #0b8b82;outline-offset:5px;border-radius:6px}
+.challenge-fruits{display:flex;justify-content:center;gap:clamp(7px,2vw,18px);margin:18px auto;max-width:430px}
+.challenge-fruit{display:grid;place-items:center;flex:1;min-width:0;aspect-ratio:1;border-radius:20px;border:2px solid #efdbaa;background:#fff8df;font-size:clamp(32px,8vw,68px);line-height:1}
+.challenge-fruit.empty{border:2px dashed #b3c9b8;background:#f4f8f2;color:#59796d;font-size:clamp(26px,6vw,46px)}
+.memory-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 18px}
+.door-key{display:inline-flex;gap:0;align-items:center;margin:5px auto 18px;filter:drop-shadow(0 3px 0 #ac7e2833)}
+.door-key .shape{width:58px;height:58px;background:#e7b747;box-shadow:none}
+.door-key-handle{width:55px;height:14px;border-radius:4px;background:#e7b747;position:relative}
+.door-key-handle::after{content:'';position:absolute;right:0;bottom:-10px;width:10px;height:15px;background:#e7b747;box-shadow:-20px 0 #e7b747;border-radius:2px}
+.door-options{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.answer.magic-door{display:flex;flex-direction:column;justify-content:center;min-width:0;width:clamp(76px,23vw,125px);min-height:122px;aspect-ratio:3/4;border-radius:22px 22px 7px 7px;background:#e7ddff;border:3px solid #b6a0dc;padding:10px 5px;position:relative;box-shadow:inset 0 0 0 4px #ffffff65}
+.magic-door .shape{width:clamp(30px,7vw,48px);height:clamp(30px,7vw,48px);background:#6842a5;box-shadow:none}
+.magic-door .door-knob{width:9px;height:9px;border-radius:50%;background:#d8a638;position:absolute;right:10px;bottom:21px}
+.magic-door.correct{background:#d7f5de;border-color:#35a36b}.magic-door.correct .shape{background:#21865f}
+.quantity-visual{display:flex;justify-content:center;gap:12px;margin:10px auto 22px;max-width:520px}
+.quantity-basket{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-content:center;justify-items:center;min-height:86px;background:#e8f6ff;border:2px solid #b9dce9;border-radius:18px;padding:10px}
+.quantity-basket span{font-size:clamp(22px,5vw,38px)}
+.game-body .feedback{min-height:34px}
+@media(max-width:620px){.game-stage{scroll-margin-top:82px}.challenge-fruit{border-radius:14px}.answer.magic-door{min-height:108px}.game-body .memory-actions button{padding:11px 15px}}
+@media(prefers-reduced-motion:reduce){.magic-door,.challenge-fruit{transition:none}}
 </style>
 <meta name="theme-color" content="#123e3b">
 <link rel="alternate" hreflang="pl" href="/pl/">
@@ -334,7 +357,7 @@ function openDialog(html){if(modal.open)modal.close();detail.innerHTML=html;moda
 function showFriend(i){const f=friends[i];openDialog(`<img class="friend-image" src="${f.image}" alt="${f.name}" style="background:${f.color}" loading="lazy" decoding="async"><article><h2>${f.name}</h2><div class="tag">${f.role}</div><p>${f.line}</p><p><strong>Magical treasure:</strong> ${f.object}</p><div class="modal-actions"><button onclick="goGame(${i})">Play with ${f.name} →</button><button class="quiet-btn" onclick="modal.close()">Keep exploring</button></div></article>`)}
 function showPlace(i){const p=places[i];openDialog(`<img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async"><article><h2>${p.name}</h2><p>${p.description}</p><div class="modal-actions"><button onclick="${p.game===null?'goFriends()':'goGame('+p.game+')'}">${p.game===null?'Meet the friends':p.hint} →</button>${[1,2,3,4].includes(i)?`<button class="quiet-btn" onclick="openQuest(${i-1})">Story adventure →</button>`:''}<button class="quiet-btn" onclick="modal.close()">Back to the island</button></div></article>`)}
 function goFriends(){if(modal.open)modal.close();showRoute('friends',{history:'push',scroll:true,focus:true})}
-function goGame(i){if(modal.open)modal.close();showRoute('play',{history:'push',scroll:true});selectGame(i);$('game-stage').querySelector('h3').focus({preventScroll:true})}
+function goGame(i){if(modal.open)modal.close();showRoute('play',{history:'push',scroll:true});selectGame(i,true)}
 function watchEpisode(id){watchCatalogEpisode(id)}
 $('modal-close').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});modal.addEventListener('close',()=>{if(modal.open)return;const v=detail.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}detail.innerHTML=''});
 $('friend-cards').innerHTML=friends.map((f,i)=>`<div class="card" style="background:${f.color}"><button class="portrait" onclick="greet(this,${i})" aria-label="Say hello to ${f.name}"><img src="${f.image}" alt="${f.name}" loading="lazy" decoding="async"><span class="hello" aria-hidden="true">Hi, friend! ✦</span></button><article><span class="tag">${f.role}</span><h3>${f.name}</h3><p>${f.description}</p><button onclick="showFriend(${i})">Discover ${f.name} →</button></article></div>`).join('');
@@ -440,6 +463,30 @@ addGame(3,'Clean the Ocean','Care for the environment',[
  {type:'clean',question:'Tap the three pieces of litter. Leave the animals alone.',items:[icon('🐟','Fish'),icon('🥤','Plastic cup'),icon('🐢','Turtle'),icon('🛍️','Plastic bag'),icon('🐙','Octopus'),icon('🧴','Plastic bottle')],trash:[1,3,5]},
  {type:'clean',question:'Find the litter, not the sea creatures.',items:[icon('🧃','Juice box'),icon('🦀','Crab'),icon('🥫','Empty can'),icon('🐬','Dolphin'),icon('🗞️','Newspaper'),icon('🐚','Shell')],trash:[0,2,4]}
 ]);
+// New activities are appended so existing passport IDs remain compatible.
+const fruitRound=(fruits,removed)=>({type:'fruit-memory',question:'Which fruit is missing?',fruits,removed,correct:fruits[removed].label,values:fruits});
+const fruit=(emoji,label)=>({emoji,label});
+const banana=fruit('🍌','Banana'),apple=fruit('🍎','Apple'),strawberry=fruit('🍓','Strawberry'),grapes=fruit('🍇','Grapes'),orange=fruit('🍊','Orange'),pear=fruit('🍐','Pear');
+addGame(0,'Tico’s Missing Fruit','Memory & concentration',[
+ fruitRound([banana,apple,strawberry],1),fruitRound([pear,orange,grapes],0),fruitRound([apple,banana,pear],2),fruitRound([grapes,strawberry,orange,banana],2),fruitRound([orange,pear,apple,grapes],3)
+]);
+const doorRound=(correct,values)=>({type:'door-match',question:'Which door matches the key?',correct,values,explanation:'The '+(correct==='star-shape'?'star':correct)+' key matches the '+(correct==='star-shape'?'star':correct)+' door.'});
+addGame(2,'Lulu’s Magic Doors','Match key shapes',[
+ doorRound('triangle',['circle','triangle','square']),doorRound('circle',['square','triangle','circle']),doorRound('square',['square','circle','triangle']),doorRound('star-shape',['triangle','star-shape','circle']),doorRound('triangle',['triangle','square','star-shape'])
+]);
+const quantityRound=(emoji,a,b,more)=>({type:'quantity',question:'Which group has '+(more?'more':'fewer')+'?',emoji,a,b,correct:(more?a>b:a<b)?'Left':'Right',explanation:a+' on the left and '+b+' on the right.'});
+addGame(3,'Bubble’s Ocean Groups','Compare more & fewer',[
+ quantityRound('🐚',2,4,true),quantityRound('🐠',5,2,false),quantityRound('🦀',4,3,true),quantityRound('⭐',1,5,false),quantityRound('🐟',3,6,true)
+]);
+addGame(1,'Where Do Animals Live?','Animal habitats',[
+ {...choices('Where does a polar bear live?','🐻‍❄️',[icon('🏜️','Desert'),icon('❄️','Arctic'),icon('🌴','Rainforest')],'Arctic','pictured'),explanation:'Polar bears live in the Arctic.'},
+ {...choices('Where does a camel live?','🐪',[icon('🏜️','Desert'),icon('🌊','Ocean'),icon('❄️','Arctic')],'Desert','pictured'),explanation:'Camels are adapted to life in deserts.'},
+ {...choices('Where does a dolphin live?','🐬',[icon('🌳','Forest'),icon('🏜️','Desert'),icon('🌊','Ocean')],'Ocean','pictured'),explanation:'Most dolphins live in the ocean.'},
+ {...choices('Where does an orangutan live?','🦧',[icon('🌴','Rainforest'),icon('❄️','Arctic'),icon('🌊','Ocean')],'Rainforest','pictured'),explanation:'Orangutans live in tropical rainforests.'},
+ {...choices('Where does a frog often live?','🐸',[icon('🏜️','Desert'),icon('🪷','Pond'),icon('❄️','Arctic')],'Pond','pictured'),explanation:'Many frogs live in or near ponds.'}
+]);
+const shapeLabel=s=>s==='star-shape'?'star':s;
+let fruitHidden=false;
 let memoryDeck=[],memoryOpen=[],memoryMatched=new Set(),memoryLock=false,gameEpoch=0,rhythmAt=0,rhythmPlaying=false,cleaned=new Set();
 const paletteForGroup=['#d6f5df','#ffe6aa','#ffe1ef','#d7f1ff','#e5e3fc'];
 function speak(text,force=false){
@@ -456,7 +503,7 @@ function toggleVoice(){
  if(!('speechSynthesis'in window)){ $('voice-toggle').textContent='Read aloud unavailable on this browser';return}
  voiceOn=!voiceOn;$('voice-toggle').setAttribute('aria-pressed',String(voiceOn));$('voice-toggle').textContent='🔊 Read aloud: '+(voiceOn?'on':'off');if(voiceOn)readCurrent();else stopSpeech()
 }
-function readCurrent(){const q=questions[game][round];speak(finished?'Wonderful work, little explorer!':q.type==='listen'?q.word:q.question,true)}
+function readCurrent(){const q=questions[game][round];speak(finished?'Wonderful work, little explorer!':q.type==='listen'?q.word:q.type==='fruit-memory'&&!fruitHidden?'Remember the fruits. Press ready when you are ready.':q.question,true)}
 let audioContext=null;
 function tone(note,duration=.18,delay=0){
  try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return false;if(!audioContext)audioContext=new Audio();audioContext.resume().catch(()=>{});const o=audioContext.createOscillator(),gain=audioContext.createGain(),t=audioContext.currentTime+delay;o.type='sine';o.frequency.value=note;gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.16,t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(gain);gain.connect(audioContext.destination);o.start(t);o.stop(t+duration+.03);return true}catch{return false}
@@ -466,7 +513,7 @@ function filterGames(i){groupFilter=i;if(i!==-1&&gameGroup[game]!==i)selectGame(
 function renderTabs(){
  $('game-filters').innerHTML=[[-1,'All games'],...groupNames.map((x,i)=>[i,x])].map(([i,x])=>`<button class="${groupFilter===i?'active':''}" aria-pressed="${groupFilter===i}" onclick="filterGames(${i})">${x}</button>`).join('');
  const visible=games.map((g,i)=>[g,i]).filter(([,i])=>groupFilter===-1||gameGroup[i]===groupFilter);
- $('game-list').innerHTML=visible.map(([g,i])=>`<button class="game-tab ${game===i?'active':''}" aria-pressed="${game===i}" onclick="selectGame(${i})"><img src="${g.image}" alt="" loading="lazy" decoding="async"><div><strong>${g.name}</strong><small>${g.sub}</small></div><span class="tab-check">${allDone.has(i)?'✓':'→'}</span></button>`).join('');
+ $('game-list').innerHTML=visible.map(([g,i])=>`<button class="game-tab ${game===i?'active':''}" aria-pressed="${game===i}" onclick="selectGame(${i},true)"><img src="${g.image}" alt="" loading="lazy" decoding="async"><div><strong>${g.name}</strong><small>${g.sub}</small></div><span class="tab-check">${allDone.has(i)?'✓':'→'}</span></button>`).join('');
  $('game-summary').textContent=visible.length+' activities · '+allDone.size+' of '+games.length+' completed'
 }
 function renderTreasures(){
@@ -474,25 +521,38 @@ function renderTreasures(){
  $('treasure-mini').innerHTML=friends.map((f,i)=>`<span class="${earned.has(i)?'earned':''}" aria-label="${f.object}: ${earned.has(i)?'found':'not found'}">${f.emoji}</span>`).join('');$('treasure-count').textContent=earned.size+' / 4 found';$('treasure-message').textContent=earned.size===4?'You discovered all four magical treasures! Wonderful exploring.':'Complete a friend’s game to unlock their treasure.'
 }
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function resetRound(){gameEpoch++;popped=0;found=0;memoryOpen=[];memoryMatched=new Set();memoryLock=false;rhythmAt=0;rhythmPlaying=false;cleaned=new Set();memoryDeck=shuffle([0,1,2,3,0,1,2,3])}
-function selectGame(i){if(i<0||i>=games.length)return;stopSpeech();game=i;round=0;solved=false;finished=false;resetRound();if(groupFilter!==-1&&gameGroup[i]!==groupFilter)groupFilter=gameGroup[i];renderTabs();renderGame();if(voiceOn)readCurrent()}
+function resetRound(){fruitHidden=false;gameEpoch++;popped=0;found=0;memoryOpen=[];memoryMatched=new Set();memoryLock=false;rhythmAt=0;rhythmPlaying=false;cleaned=new Set();memoryDeck=shuffle([0,1,2,3,0,1,2,3])}
+function selectGame(i,focus=false){if(!Number.isInteger(i)||i<0||i>=games.length)return;stopSpeech();game=i;round=0;solved=false;finished=false;resetRound();if(groupFilter!==-1&&gameGroup[i]!==groupFilter)groupFilter=gameGroup[i];renderTabs();renderGame();if(focus){const stage=$('game-stage');stage.querySelector('h3').focus({preventScroll:true});if(matchMedia('(max-width:850px)').matches)stage.scrollIntoView({block:'start',behavior:'instant'})}if(voiceOn)readCurrent()}
 function visualText(s){return `<div class="visual"><span class="big-token">${s}</span></div>`}
 function letterSafe(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function answerBtn(label,value,content=letterSafe(label),extra='word'){return `<button class="answer ${extra}" data-answer="${letterSafe(value)}" aria-label="${letterSafe(label)}" onclick="checkAnswer(this,this.dataset.answer)">${content}</button>`}
 function memoryMarkup(){return `<div class="memory-grid">${memoryDeck.map((v,i)=>`<button class="memory-card ${memoryMatched.has(i)?'matched':''} ${memoryOpen.includes(i)?'open':''}" ${memoryMatched.has(i)||memoryOpen.includes(i)?'disabled':''} aria-label="${memoryMatched.has(i)||memoryOpen.includes(i)?friends[v].name:'Card '+(i+1)}" onclick="flipMemory(${i})">${memoryMatched.has(i)||memoryOpen.includes(i)?`<img src="${friends[v].image}" alt="${friends[v].name}" loading="lazy" decoding="async">`:'✦'}</button>`).join('')}</div>`}
+function toggleFruitMemory(){if(solved||finished||questions[game][round].type!=='fruit-memory')return;fruitHidden=!fruitHidden;renderGame();$('game-stage').querySelector('.game-question').focus({preventScroll:true});if(voiceOn)readCurrent()}
 function renderGame(){
  const g=games[game],q=questions[game][round],total=questions[game].length,group=gameGroup[game];let body='';
  if(finished){const f=friends[group];body=`<div class="finished">${f?`<img src="${f.treasure}" alt="${f.object}" loading="lazy" decoding="async">`:'<div class="visual" aria-hidden="true"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>'}<h3>${f?'You found the '+f.object+'!':'You found all the stars!'}</h3><p>${f?'Wonderful job, little explorer! Your treasure is now in the collection.':'The Magic Forest is shining again. Great discovering!'}</p><div class="answers"><button onclick="selectGame(${game})">Play again</button><button class="quiet-btn" onclick="selectGame(${(game+1)%games.length})">Another adventure →</button></div></div>`}
  else{
  let visual='',answers='';
  if(q.type==='count'){visual=`<div class="visual" aria-label="${q.n} stars">${Array.from({length:q.n},()=>'<span class="star" aria-hidden="true">⭐</span>').join('')}</div>`;answers=[1,2,3,4,5].map(n=>answerBtn(String(n),n,String(n),'')).join('')}
+ if(q.type==='fruit-memory'){
+ visual='<div class="challenge-fruits">'+q.fruits.map((f,i)=>'<span class="challenge-fruit'+(fruitHidden&&i===q.removed?' empty':'')+'" role="img" aria-label="'+(fruitHidden&&i===q.removed?'Empty space':f.label)+'">'+(fruitHidden&&i===q.removed?'?':f.emoji)+'</span>').join('')+'</div><div class="memory-actions"><button class="quiet-btn" onclick="toggleFruitMemory()">'+(fruitHidden?'Look again':'I’m ready! Hide a fruit')+'</button></div>';
+ if(fruitHidden)answers=shuffle(q.values).map(f=>answerBtn(f.label,f.label,'<span>'+f.emoji+'</span><span class="choice-label">'+f.label+'</span>','icon-answer')).join('')
+ }
+ if(q.type==='door-match'){
+ visual='<div class="door-key" role="img" aria-label="'+shapeLabel(q.correct)+' key"><span class="shape '+q.correct+'"></span><span class="door-key-handle"></span></div>';
+ answers=q.values.map(x=>answerBtn(shapeLabel(x)+' door',x,'<span class="shape '+x+'"></span><span class="door-knob" aria-hidden="true"></span>','magic-door')).join('')
+ }
+ if(q.type==='quantity'){
+ visual='<div class="quantity-visual">'+[q.a,q.b].map((n,i)=>'<div class="quantity-basket" role="img" aria-label="'+(i===0?'Left: ':'Right: ')+n+' objects">'+Array.from({length:n},()=>'<span aria-hidden="true">'+q.emoji+'</span>').join('')+'</div>').join('')+'</div>';
+ answers=['Left','Right'].map(x=>answerBtn(x,x,x==='Left'?'← Left':'Right →')).join('')
+ }
  if(q.type==='word'){visual=visualText(q.emoji);answers=q.choices.map(x=>answerBtn(x,x)).join('')}
  if(q.type==='shape'){visual='<div class="visual" style="min-height:30px;margin:10px"></div>';answers=q.choices.map(x=>answerBtn(x,x,`<span class="shape ${x}"></span>`,'')).join('')}
  if(q.type==='color'){visual='<div class="visual" style="min-height:30px;margin:10px"></div>';answers=q.choices.map(x=>answerBtn(x,x,`<span style="font-size:65px;color:${colorMap[x]};line-height:1" aria-hidden="true">✿</span>`,'')).join('')}
  if(q.type==='bubble'){visual=`<div class="bubble-field" aria-label="Bubbles to pop">${Array.from({length:q.n},(_,i)=>`<button class="bubble-target" aria-label="Pop bubble ${i+1}" onclick="popBubble(this)">✧</button>`).join('')}</div><strong id="pop-count">0 / ${q.n}</strong>`}
  if(q.type==='forest'){visual=`<div class="forest-game" aria-label="Find the stars in the forest">${[[20,33],[75,28],[59,77]].map(([x,y],i)=>`<button class="forest-gem" style="left:${x}%;top:${y}%" aria-label="Find star ${i+1}" onclick="findGem(this)">⭐</button>`).join('')}</div><strong id="pop-count">0 / 3 stars</strong>`}
- if(q.type==='train'){visual=`<div class="visual number-train"><span class="train-engine">🚂</span>${Array.from({length:q.n},()=>'<span class="train-car">✦</span>').join('')}</div>`;answers=(q.n===10?[8,9,10]:[q.n-1,q.n,q.n+1]).map(n=>answerBtn(String(n),n)).join('')}
- if(q.type==='add'){visual=`<div class="visual"><span class="big-token">${'💎'.repeat(q.a)}</span><strong style="font-size:38px">+</strong><span class="big-token">${'💎'.repeat(q.b)}</span></div>`;answers=[q.a+q.b-1,q.a+q.b,q.a+q.b+1].map(n=>answerBtn(String(n),n)).join('')}
+ if(q.type==='train'){visual=`<div class="visual number-train"><span class="train-engine">🚂</span>${Array.from({length:q.n},()=>'<span class="train-car">✦</span>').join('')}</div>`;answers=shuffle(q.n===10?[8,9,10]:[q.n-1,q.n,q.n+1]).map(n=>answerBtn(String(n),n)).join('')}
+ if(q.type==='add'){visual=`<div class="visual"><span class="big-token">${'💎'.repeat(q.a)}</span><strong style="font-size:38px">+</strong><span class="big-token">${'💎'.repeat(q.b)}</span></div>`;answers=shuffle([q.a+q.b-1,q.a+q.b,q.a+q.b+1]).map(n=>answerBtn(String(n),n)).join('')}
  if(q.type==='quiz'){
  if(q.kind==='swatch'){visual=`<div class="visual"><span style="font-size:100px;line-height:1;color:${colorNames[q.visual]}">${g.name.includes('Flower')?'✿':'●'}</span></div>`;answers=q.values.map(x=>answerBtn(x,x,`<span class="swatch" style="display:block;background:${colorNames[x]}"></span>`,'')).join('')}
  else if(q.kind==='pictured'){visual=visualText(q.visual);answers=q.values.map(x=>answerBtn(x.label,x.label,`<span>${x.emoji}</span><span class="choice-label">${x.label}</span>`,'icon-answer')).join('')}
@@ -503,12 +563,12 @@ function renderGame(){
  if(q.type==='memory'){visual=`<div id="memory-board">${memoryMarkup()}</div><p id="memory-count">0 / 4 pairs</p>`}
  if(q.type==='rhythm'){visual=`<div class="mini-panel"><button onclick="playRhythm()" id="rhythm-play">▶ Play pattern</button><p id="rhythm-status">Watch the colors and listen. Then repeat the pattern.</p><div class="rhythm-pads">${['#ffcf55','#80ddd0','#f3abd4'].map((c,i)=>`<button class="rhythm-pad" style="background:${c}" data-pad="${i}" onclick="tapRhythm(${i})" aria-label="Musical pad ${i+1}">${['●','▲','■'][i]}</button>`).join('')}</div></div>`}
  if(q.type==='clean'){visual=`<div class="clean-grid">${q.items.map((x,i)=>`<button aria-label="${x.label}" onclick="cleanOcean(this,${i})">${x.emoji}</button>`).join('')}</div><p id="clean-count">0 / ${q.trash.length} pieces collected</p>`}
- body=`<div class="game-progress"><span>Challenge ${round+1} of ${total}</span><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${round}"><div class="progress-fill" style="width:${round/total*100}%"></div></div></div><h4 class="game-question">${q.question}</h4>${visual}<div class="answers">${answers}</div><p class="feedback" id="feedback" aria-live="polite"></p><button class="next-btn" id="next-btn" hidden onclick="advance()">${round===total-1?'Finish adventure →':'Next challenge →'}</button>`;
+ body=`<div class="game-progress"><span>Challenge ${round+1} of ${total}</span><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${round}"><div class="progress-fill" style="width:${round/total*100}%"></div></div></div><h4 class="game-question" tabindex="-1">${q.type==='fruit-memory'&&!fruitHidden?'Remember the fruits!':q.question}</h4>${visual}<div class="answers">${answers}</div><p class="feedback" id="feedback" aria-live="polite"></p><button class="next-btn" id="next-btn" hidden onclick="advance()">${round===total-1?'Finish adventure →':'Next challenge →'}</button>`;
  }
  $('game-stage').innerHTML=`<div class="game-banner" style="background:${g.color}"><img src="${g.image}" alt="" loading="lazy" decoding="async"><div><h3 tabindex="-1">${g.name}</h3><small>${g.sub}</small></div><button class="read-btn" onclick="readCurrent()" aria-label="Read question aloud">🔊</button></div><div class="game-body">${body}</div>`;
 }
-function success(msg){if(solved)return;solved=true;$('feedback').textContent=msg;$('next-btn').hidden=false;const progress=$('game-stage').querySelector('.progress-track');progress.setAttribute('aria-valuenow',round+1);progress.querySelector('.progress-fill').style.width=((round+1)/questions[game].length*100)+'%';$('game-stage').querySelectorAll('.answer').forEach(b=>b.disabled=true);celebrate();speak(msg);$('next-btn').focus({preventScroll:true})}
-function checkAnswer(btn,value){if(solved)return;const q=questions[game][round];const target=q.type==='count'||q.type==='train'?q.n:q.type==='add'?q.a+q.b:q.correct??q.answer;$('game-stage').querySelectorAll('.answer').forEach(b=>b.classList.remove('wrong'));if(String(value)===String(target)){btn.classList.add('correct');success('Wonderful! You got it right!')}else{btn.classList.add('wrong');$('feedback').textContent='Not quite. Try another one!';speak('Try another one.')}}
+function success(msg){if(solved)return;solved=true;$('feedback').textContent=msg;$('next-btn').hidden=false;const progress=$('game-stage').querySelector('.progress-track');progress.setAttribute('aria-valuenow',round+1);progress.querySelector('.progress-fill').style.width=((round+1)/questions[game].length*100)+'%';$('game-stage').querySelectorAll('.answer,.memory-actions button').forEach(b=>b.disabled=true);celebrate();speak(msg);$('next-btn').focus({preventScroll:true})}
+function checkAnswer(btn,value){if(solved||finished)return;const q=questions[game][round];if(q.type==='fruit-memory'&&!fruitHidden)return;const target=q.type==='count'||q.type==='train'?q.n:q.type==='add'?q.a+q.b:q.correct??q.answer;$('game-stage').querySelectorAll('.answer').forEach(b=>b.classList.remove('wrong'));if(String(value)===String(target)){btn.classList.add('correct');success(q.type==='fruit-memory'?'Yes! The '+q.correct.toLowerCase()+' disappeared.':q.explanation||'Wonderful! You got it right!')}else{btn.classList.add('wrong');$('feedback').textContent='Not quite. Try another one!';speak('Try another one.')}}
 function popBubble(btn){if(btn.disabled||solved)return;btn.disabled=true;btn.classList.add('popped');popped++;const n=questions[game][round].n;$('pop-count').textContent=popped+' / '+n;if(voiceOn)tone(420+popped*65,.12);if(popped===n)success('Pop, pop! You counted '+n+'!')}
 function findGem(btn){if(btn.disabled||solved)return;btn.disabled=true;btn.classList.add('found');found++;$('pop-count').textContent=found+' / 3 stars';if(found===3)success('You found all three!')}
 function flipMemory(i){if(memoryLock||memoryMatched.has(i)||memoryOpen.includes(i)||solved)return;memoryOpen.push(i);$('memory-board').innerHTML=memoryMarkup();if(memoryOpen.length===2){const [a,b]=memoryOpen;if(memoryDeck[a]===memoryDeck[b]){memoryMatched.add(a);memoryMatched.add(b);memoryOpen=[];$('memory-board').innerHTML=memoryMarkup();$('memory-count').textContent=memoryMatched.size/2+' / 4 pairs';if(memoryMatched.size===8)success('You matched all four friends!')}else{memoryLock=true;const epoch=gameEpoch;setTimeout(()=>{if(epoch!==gameEpoch)return;memoryOpen=[];memoryLock=false;$('memory-board').innerHTML=memoryMarkup()},850)}}}
@@ -517,7 +577,7 @@ function flashPad(i){const button=$('game-stage').querySelector('[data-pad="'+i+
 function playRhythm(){if(solved||rhythmPlaying)return;rhythmPlaying=true;rhythmAt=0;$('rhythm-status').textContent='Listen and watch…';const seq=questions[game][round].seq,epoch=gameEpoch;seq.forEach((n,i)=>{if(i===0)flashPad(n);else setTimeout(()=>{if(epoch===gameEpoch)flashPad(n)},i*510)});setTimeout(()=>{if(epoch!==gameEpoch)return;rhythmPlaying=false;$('rhythm-status').textContent='Your turn!'},seq.length*510+100)}
 function tapRhythm(i){if(solved||rhythmPlaying)return;const q=questions[game][round];flashPad(i);if(q.seq[rhythmAt]===i){rhythmAt++;$('rhythm-status').textContent=rhythmAt+' / '+q.seq.length+' notes';if(rhythmAt===q.seq.length)success('Beautiful rhythm!')}else{rhythmAt=0;$('rhythm-status').textContent='Try again. Play the pattern if you need help.'}}
 function cleanOcean(btn,i){if(solved||cleaned.has(i))return;const q=questions[game][round];if(!q.trash.includes(i)){$('feedback').textContent='That belongs in the ocean. Look for litter!';return}cleaned.add(i);btn.disabled=true;btn.classList.add('removed');$('clean-count').textContent=cleaned.size+' / '+q.trash.length+' pieces collected';if(cleaned.size===q.trash.length)success('Wonderful! The ocean is cleaner.')}
-function advance(){if(!solved||finished)return;round++;solved=false;resetRound();if(round>=questions[game].length){round=questions[game].length-1;finished=true;allDone.add(game);const group=gameGroup[game];if(group<4)earned.add(group);else forestDone=true;renderTreasures();renderTabs();renderPassport();saveProgress()}renderGame();$('game-stage').querySelector('h3').focus({preventScroll:true});if(voiceOn)readCurrent()}
+function advance(){if(!solved||finished)return;round++;solved=false;resetRound();if(round>=questions[game].length){round=questions[game].length-1;finished=true;allDone.add(game);const group=gameGroup[game];if(group<4)earned.add(group);else forestDone=true;renderTreasures();renderTabs();renderPassport();saveProgress()}renderGame();$('game-stage').querySelector(finished?'h3':'.game-question').focus({preventScroll:true});if(voiceOn)readCurrent()}
 const mapCoords=[[50,16],[18,32],[29,66],[77,33],[78,75],[49,87]];
 $('map-pins').innerHTML=places.map((p,i)=>`<button class="map-pin" style="--px:${mapCoords[i][0]}%;--py:${mapCoords[i][1]}%" onclick="showPlace(${i})">${['🌈','🦕','🐵','🌸','🦈','⭐'][i]} ${p.name}</button>`).join('');
 // Four original, short illustrated stories using the established island artwork.
@@ -901,17 +961,19 @@ function nextQuest(){
 // Update Watch from a small, verified local catalogue. No social platform tracking.
 let episodeFilter='All',episodeList=episodes.slice();
 const episodeQuest={1:0,2:1,5:3,6:1,7:0,8:2,9:3};
+const episodeGame={8:games.findIndex(g=>g.name==='Lulu’s Magic Doors'),12:games.findIndex(g=>g.name==='Tico’s Missing Fruit'),13:games.findIndex(g=>g.name==='Lulu’s Magic Doors')};
+function episodeGameLink(id){return episodeGame[id]===undefined||episodeGame[id]<0?'':'<button class="quiet-btn episode-play" onclick="goGame('+episodeGame[id]+')">Play the challenge →</button>'}
 function renderEpisodeLibrary(){
  const types=['All',...new Set(episodeList.map(e=>e.tag))];if(!types.includes(episodeFilter))episodeFilter='All';
  $('episode-filters').innerHTML=types.map((type,i)=>'<button class="'+(type===episodeFilter?'active':'')+'" aria-pressed="'+(type===episodeFilter)+'" data-filter="'+letterSafe(type)+'" onclick="filterEpisodes(this.dataset.filter)">'+letterSafe(type)+'</button>').join('');
  const list=episodeList.filter(e=>episodeFilter==='All'||e.tag===episodeFilter);
- $('episode-cards').innerHTML=list.map(e=>'<article class="episode"><button class="episode-cover" onclick="watchEpisode('+e.id+')" aria-label="Watch '+letterSafe(e.title)+'"><img src="'+episodePoster(e.id)+'" alt="" loading="lazy" decoding="async"><span class="duration">'+letterSafe(e.length)+'</span><span class="play-icon" aria-hidden="true">▶</span></button><div class="episode-info"><span class="tag">'+letterSafe(e.tag)+'</span><h3>'+letterSafe(e.title)+'</h3><p>'+letterSafe(e.desc)+'</p>'+(episodeQuest[e.id]!==undefined?'<button class="quiet-btn episode-play" onclick="openQuest('+episodeQuest[e.id]+')">Play the adventure →</button>':'')+'</div></article>').join('');
+ $('episode-cards').innerHTML=list.map(e=>'<article class="episode"><button class="episode-cover" onclick="watchEpisode('+e.id+')" aria-label="Watch '+letterSafe(e.title)+'"><img src="'+episodePoster(e.id)+'" alt="" loading="lazy" decoding="async"><span class="duration">'+letterSafe(e.length)+'</span><span class="play-icon" aria-hidden="true">▶</span></button><div class="episode-info"><span class="tag">'+letterSafe(e.tag)+'</span><h3>'+letterSafe(e.title)+'</h3><p>'+letterSafe(e.desc)+'</p>'+(episodeQuest[e.id]!==undefined?'<button class="quiet-btn episode-play" onclick="openQuest('+episodeQuest[e.id]+')">Play the adventure →</button>':'')+episodeGameLink(e.id)+'</div></article>').join('');
 }
 function filterEpisodes(filter){episodeFilter=filter;renderEpisodeLibrary()}
 function watchCatalogEpisode(id){
  const e=episodeList.find(x=>x.id===id);if(!e)return;showRoute('watch',{history:'push'});
  if(!navigator.onLine){openDialog('<article><h2>Watch when connected</h2><p>Videos need an internet connection. You can still explore the learning adventures offline.</p><button onclick="modal.close()">Close</button></article>');return}
- openDialog('<video controls autoplay playsinline preload="metadata" poster="'+episodePoster(id)+'" src="episode-'+id+'.mp4" aria-label="'+letterSafe(e.title)+'"></video><div class="video-title"><h3>'+letterSafe(e.title)+'</h3><p>'+letterSafe(e.desc)+'</p><p id="video-error" class="v7-status" hidden>Video could not load. Check your connection and try again.</p>'+(episodeQuest[id]!==undefined?'<button onclick="openQuest('+episodeQuest[id]+')">Play the adventure →</button>':'')+'</div>');
+ openDialog('<video controls autoplay playsinline preload="metadata" poster="'+episodePoster(id)+'" src="episode-'+id+'.mp4" aria-label="'+letterSafe(e.title)+'"></video><div class="video-title"><h3>'+letterSafe(e.title)+'</h3><p>'+letterSafe(e.desc)+'</p><p id="video-error" class="v7-status" hidden>Video could not load. Check your connection and try again.</p>'+(episodeQuest[id]!==undefined?'<button onclick="openQuest('+episodeQuest[id]+')">Play the adventure →</button>':'')+episodeGameLink(id)+'</div>');
  detail.querySelector('video').addEventListener('error',()=>{if($('video-error'))$('video-error').hidden=false},{once:true});
 }
 async function loadEpisodeCatalogue(){

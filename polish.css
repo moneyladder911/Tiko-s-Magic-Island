@@ -12,3 +12,15 @@
 
 /* Keep the story illustration stable while the text advances. */
 .pl-story-page img{height:340px;min-height:0;max-height:none;align-self:start}.pl-story-text>p{min-height:6em}.pl-story-text #pl-voice-status{min-height:1.5em;margin-bottom:0}@media(max-width:700px){.pl-story-page img{height:200px;max-height:200px}.pl-story-text>p{min-height:0}}
+
+/* Episode-inspired challenge components */
+.pl-game{scroll-margin-top:84px}.pl-challenge-fruits{display:flex;justify-content:center;gap:clamp(7px,2vw,16px);margin:16px auto;max-width:430px}
+.pl-fruit{flex:1;min-width:0;aspect-ratio:1;display:grid;place-items:center;background:#fff8df;border:2px solid #efdbaa;border-radius:18px;font-size:clamp(30px,8vw,65px);line-height:1}
+.pl-fruit.empty{border:2px dashed #b3c9b8;background:#f4f8f2;color:#59796d;font-size:clamp(26px,6vw,46px)}
+.pl-door-key{display:inline-flex;align-items:center;margin:6px 0 18px;gap:0}.pl-door-key .pl-shape{width:58px;height:58px;background:#e7b747;border:none}
+.pl-key-handle{width:55px;height:14px;border-radius:4px;background:#e7b747;position:relative}.pl-key-handle::after{content:'';position:absolute;right:0;bottom:-10px;width:10px;height:15px;background:#e7b747;box-shadow:-20px 0 #e7b747;border-radius:2px}
+.pl-option.pl-magic-door{position:relative;min-width:0;width:clamp(76px,23vw,125px);min-height:116px;aspect-ratio:3/4;border-radius:22px 22px 7px 7px;background:#e7ddff;border:3px solid #b6a0dc;box-shadow:inset 0 0 0 4px #ffffff65;padding:10px 5px}
+.pl-magic-door .pl-shape{width:clamp(30px,7vw,48px);height:clamp(30px,7vw,48px);background:#6842a5;border:0}.pl-door-knob{position:absolute;right:10px;bottom:21px;width:9px;height:9px;border-radius:50%;background:#d8a638}
+.pl-magic-door.correct{background:#d7f5de;border-color:#35a36b}.pl-magic-door.correct .pl-shape{background:#21865f}
+.pl-quantity{display:flex;justify-content:center;gap:12px;max-width:520px;margin:10px auto 22px}.pl-basket{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-content:center;justify-items:center;min-height:86px;background:#e8f6ff;border:2px solid #b9dce9;border-radius:18px;padding:10px}.pl-basket span{font-size:clamp(22px,5vw,38px)}
+@media(max-width:700px){.pl-game-list{max-height:300px;overflow:auto;overscroll-behavior:contain}.pl-magic-door{min-height:108px}.pl-options{gap:8px}}

@@ -8,7 +8,7 @@ const pages=[
  ['island','island','Explore the Island','Explore six magical island environments and discover their treasures.'],
  ['watch','watch','Watch Adventures','Watch original short animated adventures with Tiko and friends.'],
  ['adventures','adventures','Interactive Adventures','Help the four island friends complete interactive learning adventures and collect passport stickers.'],
- ['play','play','Play & Learn','Play 23 early learning games covering numbers, English, shapes, colors and nature.'],
+ ['play','play','Play & Learn','Play 27 early learning games covering numbers, English, shapes, colors and nature.'],
  ['passport','passport','My Island Passport','See completed adventures, collected stickers and learning treasures.'],
  ['stories','stories','Storybooks','Read illustrated stories about friendship, courage, patience and curiosity.'],
  ['create','create','Creative Studio','Discover coloring, puzzles, dress-up and music with the Magic Island friends.'],

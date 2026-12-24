@@ -1,0 +1,58 @@
+// DOM-light regression tests for the Polish game player (no browser dependencies).
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {gamesPL} from '../polish-data.mjs';
+
+const noop=()=>{};
+class Element{
+ constructor(dataset={}){this.dataset=dataset;this.hidden=false;this.disabled=false;this.textContent='';this.value=0;this.classList={add:noop,remove:noop,toggle:noop};this.setAttribute=noop;this.focus=noop;this.scrollIntoView=noop}
+}
+const elements=new Map(),el=k=>{if(!elements.has(k))elements.set(k,new Element());return elements.get(k)};
+const tabs=gamesPL.map((_,i)=>{const tab=new Element({game:String(i)});tab.mark=new Element();tab.querySelector=()=>tab.mark;return tab});
+const list=el('pl-game-list');
+list.querySelectorAll=()=>tabs;
+list.querySelector=selector=>tabs[Number(selector.match(/"(\d+)"/)[1])].mark;
+let answers=[];
+const stage=el('pl-game');
+Object.defineProperty(stage,'innerHTML',{
+ get(){return this.markup||''},
+ set(html){this.markup=html;answers=[...html.matchAll(/data-answer="(\d+)"/g)].map(m=>new Element({answer:m[1]}));for(const id of ['pl-question','pl-feedback','pl-next','pl-hide-fruit','pl-replay','pl-next-game'])elements.delete(id);el('pl-next').hidden=html.includes('id="pl-next" hidden')}
+});
+stage.querySelectorAll=()=>answers;
+stage.querySelector=selector=>el(selector);
+el('pl-data').textContent=JSON.stringify(gamesPL);
+vm.runInNewContext(fs.readFileSync('polish.js','utf8'),{
+ window:{addEventListener:noop,location:{search:'?game=magic-doors'}},
+ document:{getElementById:k=>['pl-game','pl-game-list','pl-data','pl-question','pl-feedback','pl-next','pl-hide-fruit','pl-replay','pl-next-game'].includes(k)?el(k):null,addEventListener:noop},URLSearchParams,innerWidth:390,
+});
+assert(stage.innerHTML.includes('Magiczne drzwi Lulu'),'deep link selects door game');
+let count=0;
+for(let i=0;i<gamesPL.length;i++){
+ tabs[i].onclick();
+ const game=gamesPL[i];
+ for(const q of game.rounds){
+  count++;
+  if(q.kind==='fruit'){
+   assert(stage.innerHTML.includes('Zapamiętaj owoce!'));
+   assert.equal(answers.length,0);
+   el('pl-hide-fruit').onclick();
+   assert(stage.innerHTML.includes('pl-fruit empty'));
+   el('pl-hide-fruit').onclick();
+   assert(!stage.innerHTML.includes('pl-fruit empty'));
+   el('pl-hide-fruit').onclick();
+  }
+  assert(stage.innerHTML.includes(q.prompt));
+  assert.equal(answers.length,q.options.length);
+  answers[(q.answer+1)%answers.length].onclick();
+  assert(el('pl-feedback').textContent.includes('Spróbuj jeszcze raz'));
+  answers[q.answer].onclick();
+  assert(!el('pl-next').hidden);
+  assert(answers.every(b=>b.disabled));
+  if(q.kind==='fruit')assert(el('pl-hide-fruit').disabled);
+  el('pl-next').onclick();
+ }
+ assert(stage.innerHTML.includes('Brawo!'));
+ assert.equal(tabs[i].mark.textContent,'✓');
+}
+console.log('PASS: '+gamesPL.length+' Polish games / '+count+' rounds, wrong/correct responses, fruit hide/peek, completion, direct shape-door link (mocked DOM).');

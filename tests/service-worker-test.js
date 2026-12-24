@@ -13,7 +13,7 @@ const self={registration:{scope},location:{origin:'https://example.test'},addEve
 const fetch=async req=>{network++;const u=typeof req==='string'?req:req.url;if(!connected||u.endsWith(failAsset)&&failAsset)throw Error('OFFLINE');assert(fs.existsSync(path.join(__dirname,'..','public',fileFor(u))),u);return new Response('online '+u)};
 const ctx=vm.createContext({self,caches,fetch,URL,Response});
 vm.runInContext(fs.readFileSync(path.join(__dirname,'..','public','sw.js'),'utf8'),ctx);
-(async()=>{let pending;handlers.install({waitUntil:p=>pending=p});await pending;const cache=db.get('tiko-island-v12-3');assert.equal(cache.m.size,1);assert.equal(network,0);
+(async()=>{let pending;handlers.install({waitUntil:p=>pending=p});await pending;const cache=db.get('tiko-island-v13-1');assert.equal(cache.m.size,1);assert.equal(network,0);
 handlers.activate({waitUntil:p=>pending=p});await pending;
 async function request(url,mode='cors',range=false){let res;handlers.fetch({request:{method:'GET',url:scope+url,mode,headers:{has:k=>!!range&&k==='range',get:k=>k==='range'?range:null}},respondWith:p=>res=p});return res?await res:undefined}
 async function message(data){const messages=[];handlers.message({data,ports:[{postMessage:m=>messages.push(m)}],waitUntil:p=>pending=p});await pending;return messages;}
