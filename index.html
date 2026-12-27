@@ -963,9 +963,9 @@ function watchCatalogEpisode(id){
 }
 async function loadEpisodeCatalogue(){
  try{
-  const response=await fetch('./episodes.json',{cache:'no-cache'});if(!response.ok)return;const entries=await response.json();if(!Array.isArray(entries)||!entries.length||entries.length>200)return;
+  const response=await fetch('./episodes-v14.json',{cache:'no-cache'});if(!response.ok)return;const entries=await response.json();if(!Array.isArray(entries)||!entries.length||entries.length>200)return;
   const valid=entries.every(e=>Number.isInteger(e.id)&&e.id>0&&e.id<1000&&['title','tag','length','desc'].every(k=>typeof e[k]==='string'&&e[k].length>0&&e[k].length<=300));
-  if(!valid||new Set(entries.map(e=>e.id)).size!==entries.length)return;episodeList=entries.slice().sort((a,b)=>b.id-a.id);renderEpisodeLibrary()
+  if(!valid||new Set(entries.map(e=>e.id)).size!==entries.length)return;if(Math.max(...entries.map(e=>e.id))<Math.max(...episodes.map(e=>e.id)))return;episodeList=entries.slice().sort((a,b)=>b.id-a.id);renderEpisodeLibrary()
  }catch(e){/* Inline catalogue is available if the file cannot be read. */}
 }
 // Install support, with manual instructions when browser does not offer an install prompt.

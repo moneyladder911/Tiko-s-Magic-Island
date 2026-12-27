@@ -38,3 +38,8 @@ for(const e of manifest.filter(x=>x.game)){
 }
 assert(films.includes('id="pl-video-game"'));
 console.log('PASS: six bilingual episode challenge links and all new media assets.');
+
+assert(films.includes('src="/polish-v14.js"'));
+assert.equal(fs.readFileSync('public/polish-v14.js','utf8'),fs.readFileSync('polish.js','utf8'));
+assert.equal(fs.readFileSync('public/episodes-v14.json','utf8'),fs.readFileSync('episodes.json','utf8'));
+console.log('PASS: versioned Polish runtime and episode catalogue are built from current source.');

@@ -50,6 +50,8 @@ for(const [id,slug,title,description] of pages){
 }
 const assets=(await readdir(root)).filter(f=>/\.(jpg|webp|mp4|mp3|png)$/i.test(f)||['manifest.webmanifest','sw.js','episodes.json','polish.js','narration.js','offline.js','offline.html'].includes(f));
 for(const file of assets)await copyFile(path.join(root,file),path.join(output,file));
+// Versioned runtime assets avoid mixed releases at CDN/browser caches.
+for(const file of ['polish.js','episodes.json'])await copyFile(path.join(root,file),path.join(output,file.replace('.', '-v14.')));
 const episodeArt=rootFiles.filter(f=>/^episode-\d+\.(jpg|webp)$/.test(f)&&(!f.endsWith('.jpg')||!rootFiles.includes(f.replace('.jpg','.webp'))));
 const narrationFiles=rootFiles.filter(f=>/^narration-(en|pl)-[1-4]-[1-6]\.mp3$/.test(f));
 const narratorMap=Object.fromEntries(narrationFiles.map(f=>[f.slice(10,-4),f]));
