@@ -15,7 +15,10 @@ for(const f of all){
  for(const link of pl?['/pl/rodzice/','/pl/studio/','/pl/wyspa/']:['/parents/','/educators/','/about/','/studios/','/partners/','/friends/','/pl/'])assert(footer.includes('href="'+link+'"'));
  assert(footer.includes('footer-language')&&footer.includes('© 2026 Tiko’s Magic Island'));
  assert(html.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
- assert(html.includes('name="island-version" content="17"'));
+ assert(html.includes('name="island-version" content="17.1"'));
  assert(!footer.includes('undefined'));
+ const footerStyle=html.match(/footer\.island-footer\{[^}]+\}/)?.[0];
+ assert(footerStyle&&footerStyle.includes('--footer-forest:#173f38')&&footerStyle.includes('--footer-gold:#ffcf55')&&footerStyle.includes('--footer-cream:#fffaf0')&&footerStyle.includes('--footer-mint:#d1e6d9'));
+ assert(!footerStyle.includes('#192e50')&&!footerStyle.includes('#75548a61'));
 }
 console.log('PASS: bilingual footer artwork, links, language switch and responsive layout across all 25 pages.');
