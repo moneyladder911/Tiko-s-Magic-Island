@@ -15,7 +15,7 @@ const elements=new Map(),get=k=>{if(!elements.has(k))elements.set(k,new E());ret
 const storage=new Map();const ctx=vm.createContext({console,document:{getElementById:get,createElement:()=>new E(),body:new E(),querySelectorAll:()=>[],addEventListener:nothing},window:{print:nothing,addEventListener:nothing,confirm:()=>true,scrollTo:nothing},navigator:{onLine:true},location:{protocol:'file:',pathname:'/',hash:''},history:{scrollRestoration:'auto',pushState:nothing,replaceState:nothing},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async()=>({ok:false}),Path2D:FakePath,SpeechSynthesisUtterance:function(){},setTimeout:(fn)=>fn(),matchMedia:()=>({matches:false})});
 vm.runInContext(code,ctx);const test=code=>vm.runInContext(code,ctx);ctx.btn=new E();
 const games=JSON.parse(test('JSON.stringify(games.map((g,i)=>({name:g.name,questions:questions[i],group:gameGroup[i]})))'));
-assert.equal(games.length,27);
+assert.equal(games.length,33);
 let rounds=0;
 for(let g=0;g<games.length;g++){
  test('selectGame('+g+')');
@@ -45,11 +45,11 @@ for(let g=0;g<games.length;g++){
  }
  assert(test('allDone.has('+g+')'),'game not completed '+g);
 }
-assert.equal(get('treasure-count').textContent,'4 / 4 found');assert.equal(test('allDone.size'),27);assert.deepEqual(games.slice(23).map(g=>g.name),['Tico’s Missing Fruit','Lulu’s Magic Doors','Bubble’s Ocean Groups','Where Do Animals Live?']);
+assert.equal(get('treasure-count').textContent,'4 / 4 found');assert.equal(test('allDone.size'),33);assert.deepEqual(games.slice(23,27).map(g=>g.name),['Tico’s Missing Fruit','Lulu’s Magic Doors','Bubble’s Ocean Groups','Where Do Animals Live?']);
 for(let i=0;i<6;i++){test('showPlace('+i+')');assert(get('detail').innerHTML.includes('modal-actions'))}
-for(const id of [1,2,5,6,7,8,9,10,11,12,13]){test('watchEpisode('+id+')');assert(get('detail').innerHTML.includes('<video'))}
+for(const id of [1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]){test('watchEpisode('+id+')');assert(get('detail').innerHTML.includes('<video'))}
 assert.equal(test('friends[3].role'),'The ocean detective');assert.deepEqual(JSON.parse(test('JSON.stringify(friends.map(f=>f.color))')),['#e8faf3','#fff4d9','#fff0f7','#eaf5ff']);
-assert.equal(test('episodeList[0].id'),13);assert.equal(test('episodeGame[12]'),23);assert.equal(test('episodeGame[13]'),24);
+assert.equal(test('episodeList[0].id'),20);assert.equal(test('episodeGame[12]'),23);assert.equal(test('episodeGame[13]'),24);
 for(let i=0;i<4;i++){test('openBook('+i+')');assert(get('story-page-number').textContent.includes('Page 1'));const readerMarkup=get('story-reader').innerHTML;test('turnPage(1)');assert(get('story-page-number').textContent.includes('Page 2'));for(let p=3;p<=6;p++){test('turnPage(1)');assert(get('story-page-number').textContent.includes('Page '+p+' of 6'));assert.equal(get('story-reader').innerHTML,readerMarkup)}assert(!get('story-reflection').hidden);assert(get('story-question').textContent);assert(get('story-next').textContent.includes('Finish story'));test('turnPage(-1)');assert(get('story-page-number').textContent.includes('Page 5 of 6'));assert(get('story-reflection').hidden);test('closeBook()');assert(get('story-reader').hidden)}
 let narrated=[];ctx.window.IslandNarrator={configure:nothing,stop:nothing,playPage:(lang,b,p)=>{narrated.push([lang,b,p]);return true}};test('openBook(0);toggleStoryNarration();turnPage(1);turnPage(1);toggleStoryNarration();turnPage(1)');assert.deepEqual(narrated,[['en',1,1],['en',1,2],['en',1,3]]);test('closeBook()');delete ctx.window.IslandNarrator;
 
@@ -77,7 +77,7 @@ assert.equal(test('completedQuests.size'),4);
 assert(get('passport-stats').innerHTML.includes('4/4'));
 test('setProgressPreference(true)');assert(storage.has('tiko-magic-island-progress-v7'));
 test('allDone.clear();earned.clear();completedQuests.clear();restoreProgress()');
-assert.equal(test('allDone.size'),27);assert.equal(test('completedQuests.size'),4);assert.equal(test('earned.size'),4);
+assert.equal(test('allDone.size'),33);assert.equal(test('completedQuests.size'),4);assert.equal(test('earned.size'),4);
 test('resetIslandProgress()');assert.equal(test('allDone.size'),0);assert.equal(test('completedQuests.size'),0);
 test('openQuest(2);answerQuest(qbtn,1);nextQuest()');
 assert.equal(test('questPositions.garden'),1);
@@ -126,8 +126,16 @@ for(let course=0;course<3;course++){
 }
 console.log('PASS: learning paths, 3 printable mini lessons, studio portfolio playback, locally generated inquiry brief, 4 racers and 15 race gates.');
 
-assert.equal(test('gameSlugs.length'),27);assert.equal(test('new Set(gameSlugs).size'),27);assert.equal(test('gameLevels.length'),27);
+assert.equal(test('gameSlugs.length'),33);assert.equal(test('new Set(gameSlugs).size'),33);assert.equal(test('gameLevels.length'),33);
 test('goGame(14)');assert.equal(test('game'),14);assert(get('game-stage').innerHTML.includes('Find the letter A.'));
 test('filterLevel(2)');assert.equal(test('gameLevels[game]'),2);test('filterLevel(-1)');
 test('watchEpisode(11)');assert(get('detail').innerHTML.includes('goGame(14)'));test('watchEpisode(10)');assert(get('detail').innerHTML.includes('/race/'));assert(get('episode-stickers').innerHTML.includes('Fruit detective'));
-console.log('PASS: 27 stable game slugs, skill filters, episode-to-Alphabet and Grand Prix links, learning challenge stickers.');
+console.log('PASS: 33 stable game slugs, skill filters, episode-to-Alphabet and Grand Prix links, learning challenge stickers.');
+
+for(const [id,gameId] of [[14,27],[15,28],[17,29],[18,30],[19,31],[20,32]]){
+ test('watchEpisode('+id+')');assert(get('detail').innerHTML.includes('goGame('+gameId+')'));
+ test('goGame('+gameId+')');assert.equal(test('game'),gameId);assert.equal(games[gameId].questions.length,5);
+ assert(get('game-stage').innerHTML.includes('episode-answer'));assert(get('game-stage').innerHTML.includes('watchEpisode('+id+')'));assert(get('game-stage').innerHTML.includes(id===15?'coconut-art':'/challenge-'+id+'.webp'));
+}
+test('watchEpisode(16)');assert(!get('detail').innerHTML.includes('Play the challenge'));test('modal.close()');
+console.log('PASS: all seven new videos, six direct picture-game links, Christmas entertainment only.');

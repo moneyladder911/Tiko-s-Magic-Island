@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {gamesPL,booksPL,episodePL} from '../polish-data.mjs';
 import {polishPages} from '../build-polish.mjs';
-assert.equal(gamesPL.length,27);assert.equal(new Set(gamesPL.map(g=>g.id)).size,27);assert.equal(new Set(gamesPL.map(g=>g.slug)).size,27);assert.equal(gamesPL.find(g=>g.slug==="alphabet").rounds.length,26);
+assert.equal(gamesPL.length,33);assert.equal(new Set(gamesPL.map(g=>g.id)).size,33);assert.equal(new Set(gamesPL.map(g=>g.slug)).size,33);assert.equal(gamesPL.find(g=>g.slug==="alphabet").rounds.length,26);
 for(const g of gamesPL){assert(g.rounds.length>0);for(const q of g.rounds){if(q.kind==='tap'){assert(q.count>0);continue}assert.equal(q.options.length,q.kind==='quantity'?2:q.kind==='fruit'?q.fruits.length:3);assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length);assert.equal(new Set(q.options).size,q.options.length)}}
 for(const g of gamesPL.slice(6))for(const q of g.rounds){
  if(q.kind==='fruit')assert(q.options[q.answer].startsWith(q.fruits[q.removed]));
@@ -13,7 +13,7 @@ assert.equal(booksPL.length,4);
 for(const b of booksPL){assert(b.meaning&&b.question&&b.teaser);assert.equal(b.pages.length,6);for(const [file,title,body] of b.pages){assert(fs.existsSync('public/'+file));assert(title&&body.length>30)}}
 const urls=new Set(polishPages.map(([slug])=>'/pl/'+(slug?slug+'/':'')));
 for(const [slug,title,en] of polishPages){const file='public/pl/'+(slug?slug+'/':'')+'index.html',html=fs.readFileSync(file,'utf8');
- assert(html.includes('<html lang="pl">'),file);assert(html.includes('name="island-version" content="13"'));assert(html.includes('<title>'+title));assert(html.includes('href="'+en+'" lang="en"'));assert(!html.includes('undefined'));for(const match of html.matchAll(/(?:src|poster|href)="(\/[^"#?]+)"/g)){const u=match[1];assert(fs.existsSync('public'+u+(u.endsWith('/')?'index.html':'')),file+' broken '+u)}
+ assert(html.includes('<html lang="pl">'),file);assert(html.includes('name="island-version" content="14"'));assert(html.includes('<title>'+title));assert(html.includes('href="'+en+'" lang="en"'));assert(!html.includes('undefined'));for(const match of html.matchAll(/(?:src|poster|href)="(\/[^"#?]+)"/g)){const u=match[1];assert(fs.existsSync('public'+u+(u.endsWith('/')?'index.html':'')),file+' broken '+u)}
 }
 const html=fs.readFileSync('public/index.html','utf8');
 const cards=[...html.matchAll(/<(?:a) class="(?:home-destination|division-link(?: studio-link)?)"[^>]+>\s*<img src="([^"]+)"/g)].map(x=>x[1]);
@@ -24,8 +24,17 @@ for(const tint of ['#e8faf3','#fff4d9','#fff0f7','#eaf5ff'])assert(island.includ
 assert(island.includes('Morski detektyw')&&!island.includes('Odkrywca oceanów'));
 const manifest=JSON.parse(fs.readFileSync('episodes.json','utf8'));
 assert.deepEqual(Object.keys(episodePL).map(Number),manifest.map(e=>e.id));
-assert.equal(manifest.length,11);
+assert.equal(manifest.length,18);
 const films=fs.readFileSync('public/pl/filmy/index.html','utf8');
 assert.deepEqual([...films.matchAll(/data-video="(\d+)"/g)].map(m=>Number(m[1])),manifest.map(e=>e.id).sort((a,b)=>b-a));
 assert(films.includes('game=missing-fruit')&&films.includes('game=magic-doors')&&films.includes('game=alphabet'));assert(films.includes('data-pl-category=')&&films.includes('id="pl-video-dialog"'));assert(fs.readFileSync('public/sitemap.xml','utf8').includes('https://tikosmagicisland.com/pl/filmy/'));assert(fs.readFileSync('public/robots.txt','utf8').includes('Sitemap: https://tikosmagicisland.com/sitemap.xml'));
-console.log('PASS: all 8 Polish routes, 152 Polish rounds, 24 story pages, translated episode labels, 7 unique home illustrations and valid links/assets.');
+console.log('PASS: all 8 Polish routes, 182 Polish rounds, 24 story pages, translated episode labels, 7 unique home illustrations and valid links/assets.');
+
+for(const e of manifest.filter(x=>x.game)){
+ const game=gamesPL.find(g=>g.slug===e.game);assert(game&&game.episode===e.id&&game.rounds.length===5);
+ assert(films.includes('data-game-href="/pl/gry/?game='+e.game+'"'));
+ assert(fs.statSync('public/episode-'+e.id+'.mp4').size>0);
+ if(e.id!==15)assert(fs.statSync('public/challenge-'+e.id+'.webp').size>0);
+}
+assert(films.includes('id="pl-video-game"'));
+console.log('PASS: six bilingual episode challenge links and all new media assets.');

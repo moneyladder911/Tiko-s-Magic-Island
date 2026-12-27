@@ -31,3 +31,13 @@
 .pl-daily{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}.pl-daily .pl-button{font-size:13px}.pl-card.character .pl-button{margin-top:8px;display:inline-flex;font-size:13px}
 
 .pl-sticker>img{aspect-ratio:1;object-fit:cover}.pl-sticker h3{font-size:19px}.pl-progress-settings{margin-top:20px}.pl-progress-settings summary{cursor:pointer;font-weight:700}.pl-progress-settings label{display:flex;gap:8px;align-items:center;margin:16px 0}.pl-progress-settings input{width:20px;height:20px}.pl-tap-field.forest{position:relative}.pl-tap-field.forest .pl-tap{position:absolute;background:#fff4;min-width:48px;min-height:48px;font-size:30px}.pl-tap-field.forest .pl-tap:nth-child(1){left:17%;top:60%}.pl-tap-field.forest .pl-tap:nth-child(2){left:64%;top:20%}.pl-tap-field.forest .pl-tap:nth-child(3){left:78%;top:65%}
+
+.episode-choice-art{display:block;width:100%;aspect-ratio:4/5;background-size:500% 100%;background-repeat:no-repeat;border-radius:11px;background-color:#eaf6f1;overflow:hidden}
+.answers .episode-answer,.pl-options .pl-episode-answer{flex:1 1 0;width:0;min-width:62px;max-width:152px;padding:5px;border-radius:15px;align-self:stretch;min-height:0}
+.episode-listen{margin:8px 0 16px;text-align:center}
+.coconut-art{position:relative;background:linear-gradient(#eaf9d8 76%,#c6dfab 76%);display:flex;align-items:center;justify-content:center;font-size:clamp(20px,5vw,38px);line-height:1.1}
+.coconut-art span{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(42px,10vw,80px)}
+.coconut-art.concept-0 span{font-size:clamp(22px,5vw,36px);top:38%}.coconut-art.concept-1 span{top:26%}.coconut-art.concept-2 span{top:7%;font-size:clamp(31px,7vw,48px)}.coconut-art.concept-3 span{bottom:10%;font-size:clamp(31px,7vw,48px)}.coconut-art.concept-4{display:block;padding:27% 0;text-align:center}
+.episode-answer:focus-visible,.pl-episode-answer:focus-visible{outline:3px solid #168a71;outline-offset:3px}
+
+.pl-return-episode{font-size:13px;margin-left:auto;align-self:center}.pl-game-top:has(.pl-return-episode){flex-wrap:wrap}.pl-game-top:has(.pl-return-episode) .pl-return-episode{margin-left:0}

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="island-version" content="13">
+<meta name="island-version" content="14">
 <base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore Tiko’s Magic Island, meet four magical friends, watch original animated adventures and play early learning games together.">
@@ -184,6 +184,15 @@ footer.app-footer{display:flex;align-items:center;justify-content:space-between;
 @media(prefers-reduced-motion:reduce){.magic-door,.challenge-fruit{transition:none}}
 #level-filters{margin:8px 0 13px;display:flex;gap:7px;flex-wrap:wrap}#level-filters button{font-size:13px;padding:8px 13px;border-radius:22px;background:white;color:var(--ink)}#level-filters button.active{background:#d8efdf;box-shadow:inset 0 0 0 2px #288d76}#level-filters button:focus-visible{outline:3px solid #168d76;outline-offset:2px}a.episode-play{display:inline-flex;align-items:center;text-decoration:none}
 .daily-challenge{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 14px;font-size:14px}.daily-challenge button{background:#ffe395;color:#123e3b;padding:8px 14px;font-size:13px}.episode-passport-heading{font-size:clamp(25px,3vw,36px);margin:28px 0 18px}#episode-stickers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#episode-stickers img{aspect-ratio:1;object-fit:cover;border-radius:18px}#episode-stickers button{margin-top:8px;font-size:12px}@media(max-width:700px){#episode-stickers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.episode-choice-art{display:block;width:100%;aspect-ratio:4/5;background-size:500% 100%;background-repeat:no-repeat;border-radius:11px;background-color:#eaf6f1;overflow:hidden}
+.answers .episode-answer,.pl-options .pl-episode-answer{flex:1 1 0;width:0;min-width:62px;max-width:152px;padding:5px;border-radius:15px;align-self:stretch;min-height:0}
+.episode-listen{margin:8px 0 16px;text-align:center}
+.coconut-art{position:relative;background:linear-gradient(#eaf9d8 76%,#c6dfab 76%);display:flex;align-items:center;justify-content:center;font-size:clamp(20px,5vw,38px);line-height:1.1}
+.coconut-art span{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(42px,10vw,80px)}
+.coconut-art.concept-0 span{font-size:clamp(22px,5vw,36px);top:38%}.coconut-art.concept-1 span{top:26%}.coconut-art.concept-2 span{top:7%;font-size:clamp(31px,7vw,48px)}.coconut-art.concept-3 span{bottom:10%;font-size:clamp(31px,7vw,48px)}.coconut-art.concept-4{display:block;padding:27% 0;text-align:center}
+.episode-answer:focus-visible,.pl-episode-answer:focus-visible{outline:3px solid #168a71;outline-offset:3px}
+
 </style>
 <meta name="theme-color" content="#123e3b">
 <link rel="alternate" hreflang="pl" href="/pl/">
@@ -256,7 +265,7 @@ footer.app-footer{display:flex;align-items:center;justify-content:space-between;
 'use strict';
 const $=id=>document.getElementById(id);
 const asset=path=>path;
-const optimizedEpisodeIds=[1,2,5,6,7,8,9,10,11,12,13];
+const optimizedEpisodeIds=[1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 const episodePoster=id=>'episode-'+id+(optimizedEpisodeIds.includes(id)?'.webp':'.jpg');
 const friends=[
  {name:'Tico',role:'The curious explorer',description:'Numbers, shapes and brave discoveries.',image:'tico.webp',color:'#e8faf3',object:'Magic Compass',treasure:'compass.webp',emoji:'🧭',game:0,episode:12,line:'A little courage can lead to a big discovery.'},
@@ -272,85 +281,7 @@ const places=[
  {name:'Bubble’s Lagoon',image:'lagoon.webp',description:'Dive into a world of coral, crystals and bubbles. Help Bubble count every one.',hint:'Pop the bubbles',game:3},
  {name:'Magic Forest',image:'forest.webp',description:'Three glowing stars are hidden in the enchanted forest. Find them all!',hint:'Find the hidden stars',game:4}
 ];
-const episodes=[
- {
-  "id": 1,
-  "title": "The Rainbow Compass",
-  "tag": "Adventure",
-  "length": "10 sec",
-  "desc": "Tiko discovers a magical compass."
- },
- {
-  "id": 2,
-  "title": "The Banana Dance",
-  "tag": "Music & movement",
-  "length": "10 sec",
-  "desc": "Tiko and Momo dance together."
- },
- {
-  "id": 5,
-  "title": "Bubble’s Giant Sneeze",
-  "tag": "Comedy",
-  "length": "10 sec",
-  "desc": "A little sneeze leads to a big ocean surprise!"
- },
- {
-  "id": 6,
-  "title": "Banana Rollercoaster",
-  "tag": "Adventure",
-  "length": "15 sec",
-  "desc": "Momo takes an unexpected ride."
- },
- {
-  "id": 7,
-  "title": "The Rainbow Bridge",
-  "tag": "Adventure",
-  "length": "10 sec",
-  "desc": "Tiko explores a mysterious path."
- },
- {
-  "id": 8,
-  "title": "Learn Shapes with Lulu",
-  "tag": "Learning",
-  "length": "10 sec",
-  "desc": "Discover shapes with Lulu."
- },
- {
-  "id": 9,
-  "title": "The Christmas Present That Ran Away",
-  "tag": "Comedy",
-  "length": "10 sec",
-  "desc": "Bubble chases a Christmas gift with a very unexpected owner."
- },
- {
-  "id": 10,
-  "title": "Magic Island Grand Prix",
-  "tag": "Adventure",
-  "length": "10 sec",
-  "desc": "The four island friends race colorful cars through a magical track."
- },
- {
-  "id": 11,
-  "title": "Learn the Alphabet with Momo",
-  "tag": "Learning",
-  "length": "10 sec",
-  "desc": "Momo plays his banana-yellow guitar and sings letters of the alphabet."
- },
- {
-  "id": 12,
-  "title": "Which Fruit Is Missing?",
-  "tag": "Learning",
-  "length": "10 sec",
-  "desc": "Remember the fruits with Tico and guess which one disappears."
- },
- {
-  "id": 13,
-  "title": "Lulu’s Magic Door Escape",
-  "tag": "Learning",
-  "length": "10 sec",
-  "desc": "Help Lulu choose the correct shape before the bouncing jelly ball catches up."
- }
-];
+const episodes=[{"id":1,"title":"The Rainbow Compass","tag":"Adventure","length":"10 sec","desc":"Tiko discovers a magical compass."},{"id":2,"title":"The Banana Dance","tag":"Music & movement","length":"10 sec","desc":"Tiko and Momo dance together."},{"id":5,"title":"Bubble’s Giant Sneeze","tag":"Comedy","length":"10 sec","desc":"A little sneeze leads to a big ocean surprise!"},{"id":6,"title":"Banana Rollercoaster","tag":"Adventure","length":"15 sec","desc":"Momo takes an unexpected ride."},{"id":7,"title":"The Rainbow Bridge","tag":"Adventure","length":"10 sec","desc":"Tiko explores a mysterious path."},{"id":8,"title":"Learn Shapes with Lulu","tag":"Learning","length":"10 sec","desc":"Discover shapes with Lulu."},{"id":9,"title":"The Christmas Present That Ran Away","tag":"Comedy","length":"10 sec","desc":"Bubble chases a Christmas gift with a very unexpected owner."},{"id":10,"title":"Magic Island Grand Prix","tag":"Adventure","length":"10 sec","desc":"The four island friends race colorful cars through a magical track."},{"id":11,"title":"Learn the Alphabet with Momo","tag":"Learning","length":"10 sec","desc":"Momo plays his banana-yellow guitar and sings letters of the alphabet."},{"id":12,"title":"Which Fruit Is Missing?","tag":"Learning","length":"10 sec","desc":"Remember the fruits with Tico and guess which one disappears."},{"id":13,"title":"Lulu’s Magic Door Escape","tag":"Learning","length":"10 sec","desc":"Help Lulu choose the correct shape before the bouncing jelly ball catches up."},{"id":14,"title":"Bubble’s Ocean Friends","tag":"Learning","length":"10 sec","desc":"Meet five ocean animals: octopus, sea turtle, jellyfish, seahorse, whale.","game":"ocean-friends"},{"id":15,"title":"Momo’s Magic Coconut","tag":"Learning","length":"10 sec","desc":"Size, position and quantity: small, big, up, down, many.","game":"magic-coconut"},{"id":16,"title":"Tico’s Merry Christmas","tag":"Music & movement","length":"10 sec","desc":"Celebrate Christmas with Tico’s festive dance and a glowing star."},{"id":17,"title":"Lulu’s Wild Cat Friends","tag":"Learning","length":"10 sec","desc":"Meet five wild cats: tiger, leopard, cheetah, puma, lion.","game":"wild-cats"},{"id":18,"title":"Bubble’s Ocean Machines","tag":"Learning","length":"10 sec","desc":"Explore five water vehicles: submarine, sailboat, speedboat, jet ski, cargo ship.","game":"ocean-machines"},{"id":19,"title":"Momo’s Jungle Orchestra","tag":"Learning","length":"10 sec","desc":"Recognize five instruments: drums, maracas, trumpet, piano, xylophone.","game":"jungle-orchestra"},{"id":20,"title":"Tico’s Magic Weather","tag":"Learning","length":"10 sec","desc":"Recognize five weather conditions: sunny, rainy, windy, snowy, stormy.","game":"magic-weather"}];
 const games=[
  {name:'Count with Tico',sub:'Numbers 1–5',image:friends[0].image,color:'#d6f5df'},
  {name:'Words with Momo',sub:'Early English vocabulary',image:friends[1].image,color:'#ffe6aa'},
@@ -516,9 +447,17 @@ addGame(1,'Where Do Animals Live?','Animal habitats',[
  {...choices('Where does an orangutan live?','🦧',[icon('🌴','Rainforest'),icon('❄️','Arctic'),icon('🌊','Ocean')],'Rainforest','pictured'),explanation:'Orangutans live in tropical rainforests.'},
  {...choices('Where does a frog often live?','🐸',[icon('🏜️','Desert'),icon('🪷','Pond'),icon('❄️','Arctic')],'Pond','pictured'),explanation:'Many frogs live in or near ponds.'}
 ]);
+
+// V14: visual challenges from original episode scenes.
+addGame(3,"Bubble’s Ocean Friends","Meet five ocean animals",[{"type":"quiz","kind":"episode-choice","question":"Find the octopus.","visual":"","values":["Octopus","Sea turtle","Seahorse"],"tiles":[0,1,3],"correct":"Octopus","episode":14,"explanation":"An octopus has eight arms."},{"type":"quiz","kind":"episode-choice","question":"Find the sea turtle.","visual":"","values":["Sea turtle","Jellyfish","Whale"],"tiles":[1,2,4],"correct":"Sea turtle","episode":14,"explanation":"Sea turtles swim with flippers."},{"type":"quiz","kind":"episode-choice","question":"Find the jellyfish.","visual":"","values":["Jellyfish","Seahorse","Octopus"],"tiles":[2,3,0],"correct":"Jellyfish","episode":14,"explanation":"A jellyfish has a soft, bell-shaped body."},{"type":"quiz","kind":"episode-choice","question":"Find the seahorse.","visual":"","values":["Seahorse","Whale","Sea turtle"],"tiles":[3,4,1],"correct":"Seahorse","episode":14,"explanation":"A seahorse is a fish with a curled tail."},{"type":"quiz","kind":"episode-choice","question":"Find the whale.","visual":"","values":["Whale","Octopus","Jellyfish"],"tiles":[4,0,2],"correct":"Whale","episode":14,"explanation":"Whales breathe air with lungs."}]);games[games.length-1].episode=14;
+addGame(1,"Momo’s Magic Coconut","Size, position and quantity",[{"type":"quiz","kind":"episode-choice","question":"Find the small coconut.","visual":"","values":["Small","Big","Many"],"tiles":[0,1,4],"correct":"Small","episode":15,"explanation":"Small means little in size."},{"type":"quiz","kind":"episode-choice","question":"Find the big coconut.","visual":"","values":["Big","Small","Many"],"tiles":[1,0,4],"correct":"Big","episode":15,"explanation":"Big means large in size."},{"type":"quiz","kind":"episode-choice","question":"Which coconut is up high?","visual":"","values":["Up","Down","Many"],"tiles":[2,3,4],"correct":"Up","episode":15,"explanation":"Up means above you."},{"type":"quiz","kind":"episode-choice","question":"Which coconut is down low?","visual":"","values":["Down","Up","Many"],"tiles":[3,2,4],"correct":"Down","episode":15,"explanation":"Down means toward the ground."},{"type":"quiz","kind":"episode-choice","question":"Which picture has many coconuts?","visual":"","values":["Many","Small","Big"],"tiles":[4,0,1],"correct":"Many","episode":15,"explanation":"Many means more than just a few."}]);games[games.length-1].episode=15;
+addGame(2,"Lulu’s Wild Cat Friends","Meet five wild cats",[{"type":"quiz","kind":"episode-choice","question":"Find the cat with stripes: the tiger.","visual":"","values":["Tiger","Leopard","Puma"],"tiles":[0,1,3],"correct":"Tiger","episode":17,"explanation":"Tigers have stripes."},{"type":"quiz","kind":"episode-choice","question":"Find the leopard from Lulu’s garden.","visual":"","values":["Leopard","Cheetah","Lion"],"tiles":[1,2,4],"correct":"Leopard","episode":17,"explanation":"Leopards have spots arranged in rosettes."},{"type":"quiz","kind":"episode-choice","question":"Which cat dashed past Lulu?","visual":"","values":["Cheetah","Puma","Tiger"],"tiles":[2,3,0],"correct":"Cheetah","episode":17,"explanation":"Cheetahs are the fastest land animals."},{"type":"quiz","kind":"episode-choice","question":"Find the plain tawny cat: the puma.","visual":"","values":["Puma","Lion","Leopard"],"tiles":[3,4,1],"correct":"Puma","episode":17,"explanation":"Adult pumas usually have plain tawny fur."},{"type":"quiz","kind":"episode-choice","question":"Find the lion with a mane.","visual":"","values":["Lion","Tiger","Cheetah"],"tiles":[4,0,2],"correct":"Lion","episode":17,"explanation":"Male lions often grow a large mane."}]);games[games.length-1].episode=17;
+addGame(3,"Bubble’s Ocean Machines","Explore five water vehicles",[{"type":"quiz","kind":"episode-choice","question":"Which vehicle travels underwater?","visual":"","values":["Submarine","Sailboat","Jet ski"],"tiles":[0,1,3],"correct":"Submarine","episode":18,"explanation":"A submarine can travel below the surface."},{"type":"quiz","kind":"episode-choice","question":"Which boat uses a sail?","visual":"","values":["Sailboat","Speedboat","Cargo ship"],"tiles":[1,2,4],"correct":"Sailboat","episode":18,"explanation":"A sailboat uses wind to move."},{"type":"quiz","kind":"episode-choice","question":"Find the red speedboat.","visual":"","values":["Speedboat","Jet ski","Submarine"],"tiles":[2,3,0],"correct":"Speedboat","episode":18,"explanation":"A speedboat uses a motor."},{"type":"quiz","kind":"episode-choice","question":"Find the small jet ski.","visual":"","values":["Jet ski","Cargo ship","Sailboat"],"tiles":[3,4,1],"correct":"Jet ski","episode":18,"explanation":"A jet ski is a small motorized watercraft."},{"type":"quiz","kind":"episode-choice","question":"Which ship carries containers?","visual":"","values":["Cargo ship","Submarine","Speedboat"],"tiles":[4,0,2],"correct":"Cargo ship","episode":18,"explanation":"Cargo ships carry goods across the ocean."}]);games[games.length-1].episode=18;
+addGame(1,"Momo’s Jungle Orchestra","Recognize five instruments",[{"type":"quiz","kind":"episode-choice","question":"Which instrument has round drums?","visual":"","values":["Drums","Maracas","Piano"],"tiles":[0,1,3],"correct":"Drums","episode":19,"explanation":"Drums make sound when their surfaces are struck."},{"type":"quiz","kind":"episode-choice","question":"Which instruments do you shake?","visual":"","values":["Maracas","Trumpet","Xylophone"],"tiles":[1,2,4],"correct":"Maracas","episode":19,"explanation":"Maracas rattle when you shake them."},{"type":"quiz","kind":"episode-choice","question":"Which instrument do you blow into?","visual":"","values":["Trumpet","Piano","Drums"],"tiles":[2,3,0],"correct":"Trumpet","episode":19,"explanation":"A trumpet makes sound when you buzz your lips into it."},{"type":"quiz","kind":"episode-choice","question":"Which instrument has black and white keys?","visual":"","values":["Piano","Xylophone","Maracas"],"tiles":[3,4,1],"correct":"Piano","episode":19,"explanation":"A piano plays notes when you press its keys."},{"type":"quiz","kind":"episode-choice","question":"Which instrument has colorful bars?","visual":"","values":["Xylophone","Drums","Trumpet"],"tiles":[4,0,2],"correct":"Xylophone","episode":19,"explanation":"A xylophone makes sounds when its bars are tapped."}]);games[games.length-1].episode=19;
+addGame(0,"Tico’s Magic Weather","Recognize five weather conditions",[{"type":"quiz","kind":"episode-choice","question":"Find the sunny sky.","visual":"","values":["Sunny","Rainy","Snowy"],"tiles":[0,1,3],"correct":"Sunny","episode":20,"explanation":"Sunny weather has bright sunshine."},{"type":"quiz","kind":"episode-choice","question":"Find the picture with falling rain.","visual":"","values":["Rainy","Sunny","Snowy"],"tiles":[1,0,3],"correct":"Rainy","episode":20,"explanation":"Rain is water falling from clouds."},{"type":"quiz","kind":"episode-choice","question":"Which picture shows leaves blowing in the wind?","visual":"","values":["Windy","Snowy","Sunny"],"tiles":[2,3,0],"correct":"Windy","episode":20,"explanation":"Wind is moving air."},{"type":"quiz","kind":"episode-choice","question":"Find the snowy landscape.","visual":"","values":["Snowy","Stormy","Rainy"],"tiles":[3,4,1],"correct":"Snowy","episode":20,"explanation":"Snow falls as ice crystals."},{"type":"quiz","kind":"episode-choice","question":"Find the sky with lightning.","visual":"","values":["Stormy","Sunny","Windy"],"tiles":[4,0,2],"correct":"Stormy","episode":20,"explanation":"Thunderstorms can have lightning and thunder."}]);games[games.length-1].episode=20;
 const shapeLabel=s=>s==='star-shape'?'star':s;
-const gameSlugs=["count","words","shapes","bubble-pop","forest-stars","number-train","missing-number","crystal-match","patterns","treasure-math","colors","flower-garden","feelings","grow-flower","alphabet","guess-animal","listen-match","rhythm","ocean-animals","big-small","odd-one-out","sink-float","clean-ocean","missing-fruit","magic-doors","ocean-groups","animal-habitats"];
-const gameLevels=[0,0,0,0,0,1,1,1,1,2,0,0,0,1,1,0,1,2,0,0,1,2,1,2,1,1,2];
+const gameSlugs=["count","words","shapes","bubble-pop","forest-stars","number-train","missing-number","crystal-match","patterns","treasure-math","colors","flower-garden","feelings","grow-flower","alphabet","guess-animal","listen-match","rhythm","ocean-animals","big-small","odd-one-out","sink-float","clean-ocean","missing-fruit","magic-doors","ocean-groups","animal-habitats","ocean-friends","magic-coconut","wild-cats","ocean-machines","jungle-orchestra","magic-weather"]
+const gameLevels=[0,0,0,0,0,1,1,1,1,2,0,0,0,1,1,0,1,2,0,0,1,2,1,2,1,1,2,0,0,1,1,0,0];
 function updateActivityLink(route,query){if(activeRoute!==route||location.protocol==='file:')return;const root=route==='play'?'/play/':'/stories/';const pl=route==='play'?'/pl/gry/':'/pl/bajki/';const url=root+query;if(location.pathname+location.search!==url)history.replaceState({route},'',url);document.querySelector?.('.language-switch')?.setAttribute('href',pl+query)}
 function queryParam(key){return typeof URLSearchParams!=='undefined'?new URLSearchParams(location.search||'').get(key):null}
 
@@ -549,7 +488,7 @@ function chooseFilteredGame(){const available=games.map((_,i)=>i).filter(i=>(gro
 function filterGames(i){groupFilter=i;chooseFilteredGame()}
 function filterLevel(i){levelFilter=i;chooseFilteredGame()}
 function renderTabs(){
- const today=new Date();const dailyIds=[0,6,8,9,14,15,18,23,24,25,26];const pick=dailyIds[(today.getFullYear()*372+(today.getMonth()+1)*31+today.getDate())%dailyIds.length];$('daily-challenge').innerHTML='<strong>Today’s little challenge</strong><button onclick="goGame('+pick+')">'+games[pick].name+' →</button>';
+ const today=new Date();const dailyIds=[0,6,8,9,14,15,18,23,24,25,26,27,28,29,30,31,32];const pick=dailyIds[(today.getFullYear()*372+(today.getMonth()+1)*31+today.getDate())%dailyIds.length];$('daily-challenge').innerHTML='<strong>Today’s little challenge</strong><button onclick="goGame('+pick+')">'+games[pick].name+' →</button>';
  $('game-filters').innerHTML=[[-1,'All games'],...groupNames.map((x,i)=>[i,x])].map(([i,x])=>`<button class="${groupFilter===i?'active':''}" aria-pressed="${groupFilter===i}" onclick="filterGames(${i})">${x}</button>`).join('');
  const visible=games.map((g,i)=>[g,i]).filter(([,i])=>(groupFilter===-1||gameGroup[i]===groupFilter)&&(levelFilter===-1||gameLevels[i]===levelFilter));
  $('level-filters').innerHTML=[[-1,'All levels'],[0,'Little explorers'],[1,'Magic learners'],[2,'Island champions']].map(([i,n])=>'<button class="'+(levelFilter===i?'active':'')+'" aria-pressed="'+(levelFilter===i)+'" onclick="filterLevel('+i+')">'+n+'</button>').join('');
@@ -567,6 +506,7 @@ function selectGame(i,focus=false){if(!Number.isInteger(i)||i<0||i>=games.length
 function visualText(s){return `<div class="visual"><span class="big-token">${s}</span></div>`}
 function letterSafe(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function answerBtn(label,value,content=letterSafe(label),extra='word'){return `<button class="answer ${extra}" data-answer="${letterSafe(value)}" aria-label="${letterSafe(label)}" onclick="checkAnswer(this,this.dataset.answer)">${content}</button>`}
+function episodeChoiceArt(episode,tile){if(episode===15){return '<span class="episode-choice-art coconut-art concept-'+tile+'" aria-hidden="true">'+(tile===4?'🥥🥥🥥<br>🥥🥥🥥':'<span>🥥</span>')+'</span>'}return '<span class="episode-choice-art" aria-hidden="true" style="background-image:url(/challenge-'+episode+'.webp);background-position:'+tile*25+'% center"></span>'}
 function memoryMarkup(){return `<div class="memory-grid">${memoryDeck.map((v,i)=>`<button class="memory-card ${memoryMatched.has(i)?'matched':''} ${memoryOpen.includes(i)?'open':''}" ${memoryMatched.has(i)||memoryOpen.includes(i)?'disabled':''} aria-label="${memoryMatched.has(i)||memoryOpen.includes(i)?friends[v].name:'Card '+(i+1)}" onclick="flipMemory(${i})">${memoryMatched.has(i)||memoryOpen.includes(i)?`<img src="${friends[v].image}" alt="${friends[v].name}" loading="lazy" decoding="async">`:'✦'}</button>`).join('')}</div>`}
 function toggleFruitMemory(){if(solved||finished||questions[game][round].type!=='fruit-memory')return;fruitHidden=!fruitHidden;renderGame();$('game-stage').querySelector('.game-question').focus({preventScroll:true});if(voiceOn)readCurrent()}
 function renderGame(){
@@ -595,7 +535,8 @@ function renderGame(){
  if(q.type==='train'){visual=`<div class="visual number-train"><span class="train-engine">🚂</span>${Array.from({length:q.n},()=>'<span class="train-car">✦</span>').join('')}</div>`;answers=shuffle(q.n===10?[8,9,10]:[q.n-1,q.n,q.n+1]).map(n=>answerBtn(String(n),n)).join('')}
  if(q.type==='add'){visual=`<div class="visual"><span class="big-token">${'💎'.repeat(q.a)}</span><strong style="font-size:38px">+</strong><span class="big-token">${'💎'.repeat(q.b)}</span></div>`;answers=shuffle([q.a+q.b-1,q.a+q.b,q.a+q.b+1]).map(n=>answerBtn(String(n),n)).join('')}
  if(q.type==='quiz'){
- if(q.kind==='swatch'){visual=`<div class="visual"><span style="font-size:100px;line-height:1;color:${colorNames[q.visual]}">${g.name.includes('Flower')?'✿':'●'}</span></div>`;answers=shuffle(q.values).map(x=>answerBtn(x,x,`<span class="swatch" style="display:block;background:${colorNames[x]}"></span>`,'')).join('')}
+ if(q.kind==='episode-choice'){visual='<div class="episode-listen"><button class="quiet-btn" onclick="readCurrent()">🔊 Hear the question</button></div>';answers=shuffle(q.values).map(x=>answerBtn(x,x,episodeChoiceArt(q.episode,q.tiles[q.values.indexOf(x)]),'episode-answer')).join('')}
+ else if(q.kind==='swatch'){visual=`<div class="visual"><span style="font-size:100px;line-height:1;color:${colorNames[q.visual]}">${g.name.includes('Flower')?'✿':'●'}</span></div>`;answers=shuffle(q.values).map(x=>answerBtn(x,x,`<span class="swatch" style="display:block;background:${colorNames[x]}"></span>`,'')).join('')}
  else if(q.kind==='pictured'){visual=visualText(q.visual);answers=shuffle(q.values).map(x=>answerBtn(x.label,x.label,`<span>${x.emoji}</span><span class="choice-label">${x.label}</span>`,'icon-answer')).join('')}
  else{if(q.visual)visual=visualText(q.visual);answers=shuffle(q.values).map(x=>answerBtn(x,x,letterSafe(x),q.kind==='emoji'?'icon-answer':'word')).join('')}
  }
@@ -606,7 +547,7 @@ function renderGame(){
  if(q.type==='clean'){visual=`<div class="clean-grid">${q.items.map((x,i)=>`<button aria-label="${x.label}" onclick="cleanOcean(this,${i})">${x.emoji}</button>`).join('')}</div><p id="clean-count">0 / ${q.trash.length} pieces collected</p>`}
  body=`<div class="game-progress"><span>Challenge ${round+1} of ${total}</span><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${round}"><div class="progress-fill" style="width:${round/total*100}%"></div></div></div><h4 class="game-question" tabindex="-1">${q.type==='fruit-memory'&&!fruitHidden?'Remember the fruits!':q.question}</h4>${visual}<div class="answers">${answers}</div><p class="feedback" id="feedback" aria-live="polite"></p><button class="next-btn" id="next-btn" hidden onclick="advance()">${round===total-1?'Finish adventure →':'Next challenge →'}</button>`;
  }
- $('game-stage').innerHTML=`<div class="game-banner" style="background:${g.color}"><img src="${g.image}" alt="" loading="lazy" decoding="async"><div><h3 tabindex="-1">${g.name}</h3><small>${g.sub}</small></div><button class="read-btn" onclick="readCurrent()" aria-label="Read question aloud">🔊</button></div><div class="game-body">${body}</div>`;
+ $('game-stage').innerHTML=`<div class="game-banner" style="background:${g.color}"><img src="${g.image}" alt="" loading="lazy" decoding="async"><div><h3 tabindex="-1">${g.name}</h3><small>${g.sub}</small></div><button class="read-btn" onclick="readCurrent()" aria-label="Read question aloud">🔊</button></div><div class="game-body">${body}${g.episode?'<p class="episode-return"><button class="quiet-btn" onclick="watchEpisode('+g.episode+')">Watch episode again ▶</button></p>':''}</div>`;
 }
 function success(msg){if(solved)return;solved=true;$('feedback').textContent=msg;$('next-btn').hidden=false;const progress=$('game-stage').querySelector('.progress-track');progress.setAttribute('aria-valuenow',round+1);progress.querySelector('.progress-fill').style.width=((round+1)/questions[game].length*100)+'%';$('game-stage').querySelectorAll('.answer,.memory-actions button').forEach(b=>b.disabled=true);celebrate();speak(msg);$('next-btn').focus({preventScroll:true})}
 function checkAnswer(btn,value){if(solved||finished)return;const q=questions[game][round];if(q.type==='fruit-memory'&&!fruitHidden)return;const target=q.type==='count'||q.type==='train'?q.n:q.type==='add'?q.a+q.b:q.correct??q.answer;$('game-stage').querySelectorAll('.answer').forEach(b=>b.classList.remove('wrong'));if(String(value)===String(target)){btn.classList.add('correct');success(q.type==='fruit-memory'?'Yes! The '+q.correct.toLowerCase()+' disappeared.':q.explanation||'Wonderful! You got it right!')}else{btn.classList.add('wrong');$('feedback').textContent='Not quite. Try another one!';speak('Try another one.')}}
@@ -954,7 +895,7 @@ function resetIslandProgress(){
  $('quest-player').hidden=true;$('quests').classList.remove('quest-active');stopSpeech();selectGame(0);renderTreasures();renderQuestCards();renderPassport();saveProgress();renderParentProgress();
 }
 function renderPassport(){
- $('episode-stickers').innerHTML=[[8,'Rainbow patterns',7],[14,'Alphabet',11],[23,'Fruit detective',12],[24,'Shape key',13]].map(([g,title,id])=>'<article class="sticker '+(allDone.has(g)?'is-earned':'')+'"><img src="'+episodePoster(id)+'" alt="" loading="lazy" decoding="async"><strong>'+title+'</strong><small>'+(allDone.has(g)?'Collected!':'Complete the matching game')+'</small><button class="quiet-btn" onclick="goGame('+g+')">Play challenge →</button></article>').join('');
+ $('episode-stickers').innerHTML=[[8,'Rainbow patterns',7],[14,'Alphabet',11],[23,'Fruit detective',12],[24,'Shape key',13],[27,'Ocean friends',14],[28,'Coconut detective',15],[29,'Wild cat expert',17],[30,'Ocean machines',18],[31,'Jungle musician',19],[32,'Weather wizard',20]].map(([g,title,id])=>'<article class="sticker '+(allDone.has(g)?'is-earned':'')+'"><img src="'+episodePoster(id)+'" alt="" loading="lazy" decoding="async"><strong>'+title+'</strong><small>'+(allDone.has(g)?'Collected!':'Complete the matching game')+'</small><button class="quiet-btn" onclick="goGame('+g+')">Play challenge →</button></article>').join('');
  const count=allDone.size,quests=completedQuests.size;
  $('passport-stats').innerHTML=[['Games',count+'/'+games.length],['Adventures',quests+'/'+questData.length],['Treasures',earned.size+'/4']].map(([label,v])=>'<div class="passport-stat"><strong>'+v+'</strong><small>'+label+'</small></div>').join('');
  $('passport-stickers').innerHTML=questData.map(q=>{const f=friends[q.friend],done=completedQuests.has(q.id);return '<article class="sticker '+(done?'is-earned':'')+'"><img src="'+f.image+'" alt="" loading="lazy" decoding="async"><strong>'+q.badge+'</strong><small>'+(done?'Collected!':'Complete the adventure')+'</small></article>'}).join('');
@@ -1005,6 +946,7 @@ function nextQuest(){
 let episodeFilter='All',episodeList=episodes.slice().sort((a,b)=>b.id-a.id);
 const episodeQuest={1:0,2:1,5:3,6:1,7:0,8:2,9:3};
 const episodeGame={1:0,2:17,5:18,7:8,8:24,11:14,12:23,13:24};
+for(const e of episodes)if(e.game&&gameSlugs.includes(e.game))episodeGame[e.id]=gameSlugs.indexOf(e.game);
 function episodeGameLink(id){if(id===10)return '<a class="quiet-btn episode-play" href="/race/" data-route="race">Play Grand Prix →</a>';return episodeGame[id]===undefined||episodeGame[id]<0?'':'<button class="quiet-btn episode-play" onclick="goGame('+episodeGame[id]+')">Play the challenge →</button>'}
 function renderEpisodeLibrary(){
  const available=new Set(episodeList.map(e=>e.tag));const types=['All',...['Adventure','Music & movement','Comedy','Learning'].filter(t=>available.delete(t)),...available];if(!types.includes(episodeFilter))episodeFilter='All';

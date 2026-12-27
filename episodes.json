@@ -75,5 +75,60 @@
     "tag": "Learning",
     "length": "10 sec",
     "desc": "Help Lulu choose the correct shape before the bouncing jelly ball catches up."
+  },
+  {
+    "id": 14,
+    "title": "Bubble’s Ocean Friends",
+    "tag": "Learning",
+    "length": "10 sec",
+    "desc": "Meet five ocean animals: octopus, sea turtle, jellyfish, seahorse, whale.",
+    "game": "ocean-friends"
+  },
+  {
+    "id": 15,
+    "title": "Momo’s Magic Coconut",
+    "tag": "Learning",
+    "length": "10 sec",
+    "desc": "Size, position and quantity: small, big, up, down, many.",
+    "game": "magic-coconut"
+  },
+  {
+    "id": 16,
+    "title": "Tico’s Merry Christmas",
+    "tag": "Music & movement",
+    "length": "10 sec",
+    "desc": "Celebrate Christmas with Tico’s festive dance and a glowing star."
+  },
+  {
+    "id": 17,
+    "title": "Lulu’s Wild Cat Friends",
+    "tag": "Learning",
+    "length": "10 sec",
+    "desc": "Meet five wild cats: tiger, leopard, cheetah, puma, lion.",
+    "game": "wild-cats"
+  },
+  {
+    "id": 18,
+    "title": "Bubble’s Ocean Machines",
+    "tag": "Learning",
+    "length": "10 sec",
+    "desc": "Explore five water vehicles: submarine, sailboat, speedboat, jet ski, cargo ship.",
+    "game": "ocean-machines"
+  },
+  {
+    "id": 19,
+    "title": "Momo’s Jungle Orchestra",
+    "tag": "Learning",
+    "length": "10 sec",
+    "desc": "Recognize five instruments: drums, maracas, trumpet, piano, xylophone.",
+    "game": "jungle-orchestra"
+  },
+  {
+    "id": 20,
+    "title": "Tico’s Magic Weather",
+    "tag": "Learning",
+    "length": "10 sec",
+    "desc": "Recognize five weather conditions: sunny, rainy, windy, snowy, stormy.",
+    "game": "magic-weather"
   }
 ]

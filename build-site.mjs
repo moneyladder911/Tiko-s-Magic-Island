@@ -1,7 +1,7 @@
 import {mkdir,readFile,readdir,writeFile,copyFile} from 'node:fs/promises';
 import path from 'node:path';
 import {buildPolish,polishPages} from './build-polish.mjs';
-import {episodePL} from './polish-data.mjs';
+import {episodePL,gamesPL} from './polish-data.mjs';
 const root=process.cwd(),output=path.join(root,'public');
 const pages=[
  ['home','', 'Tiko’s Magic Island | Little adventures. Big wonders.','Discover Tiko’s Magic Island: original animated adventures, interactive learning games and magical stories for families.'],
@@ -9,7 +9,7 @@ const pages=[
  ['island','island','Explore the Island','Explore six magical island environments and discover their treasures.'],
  ['watch','watch','Watch Adventures','Watch original short animated adventures with Tiko and friends.'],
  ['adventures','adventures','Interactive Adventures','Help the four island friends complete interactive learning adventures and collect passport stickers.'],
- ['play','play','Play & Learn','Play 27 early learning games covering numbers, English, shapes, colors and nature.'],
+ ['play','play','Play & Learn','Play 33 early learning games covering numbers, English, shapes, colors and nature.'],
  ['passport','passport','My Island Passport','See completed adventures, collected stickers and learning treasures.'],
  ['stories','stories','Storybooks','Read illustrated stories about friendship, courage, patience and curiosity.'],
  ['create','create','Creative Studio','Discover coloring, puzzles, dress-up and music with the Magic Island friends.'],
@@ -30,6 +30,8 @@ const episodeIds=new Set();
 for(const episode of catalogue){
  const id=episode.id;
  if(!Number.isInteger(id)||id<1||episodeIds.has(id)||!['title','tag','length','desc'].every(k=>typeof episode[k]==='string'&&episode[k].trim())||!episodePL[id]||!rootFiles.includes('episode-'+id+'.mp4')||!['webp','jpg'].some(ext=>rootFiles.includes('episode-'+id+'.'+ext)))throw new Error('Episode '+id+' needs a unique ID, metadata, Polish translation, video and poster.');
+ if(episode.game&&!gamesPL.some(g=>g.slug===episode.game&&g.episode===id))throw new Error('Episode '+id+' has no matching bilingual game');
+ if(episode.game&&id!==15&&!rootFiles.includes('challenge-'+id+'.webp'))throw new Error('Missing picture cards for episode '+id);
  episodeIds.add(id);
 }
 const shell=(await readFile(path.join(root,'index.html'),'utf8')).replace(/const episodes=\[[\s\S]*?\];\nconst games=/,()=> 'const episodes='+JSON.stringify(catalogue).replace(/</g,'\\u003c')+';\nconst games=').replace(/const optimizedEpisodeIds=\[[^\]]*\];/,'const optimizedEpisodeIds='+JSON.stringify(episodeWebpIds)+';');
