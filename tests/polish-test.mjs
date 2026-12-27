@@ -13,7 +13,7 @@ assert.equal(booksPL.length,4);
 for(const b of booksPL){assert(b.meaning&&b.question&&b.teaser);assert.equal(b.pages.length,6);for(const [file,title,body] of b.pages){assert(fs.existsSync('public/'+file));assert(title&&body.length>30)}}
 const urls=new Set(polishPages.map(([slug])=>'/pl/'+(slug?slug+'/':'')));
 for(const [slug,title,en] of polishPages){const file='public/pl/'+(slug?slug+'/':'')+'index.html',html=fs.readFileSync(file,'utf8');
- assert(html.includes('<html lang="pl">'),file);assert(html.includes('name="island-version" content="15"'));assert(html.includes('<title>'+title));assert(html.includes('href="'+en+'" lang="en"'));assert(!html.includes('undefined'));for(const match of html.matchAll(/(?:src|poster|href)="(\/[^"#?]+)"/g)){const u=match[1];assert(fs.existsSync('public'+u+(u.endsWith('/')?'index.html':'')),file+' broken '+u)}
+ assert(html.includes('<html lang="pl">'),file);assert(html.includes('name="island-version" content="16"'));assert(html.includes('<title>'+title));assert(html.includes('href="'+en+'" lang="en"'));assert(!html.includes('undefined'));for(const match of html.matchAll(/(?:src|poster|href)="(\/[^"#?]+)"/g)){const u=match[1];assert(fs.existsSync('public'+u+(u.endsWith('/')?'index.html':'')),file+' broken '+u)}
 }
 const html=fs.readFileSync('public/index.html','utf8');
 const cards=[...html.matchAll(/<(?:a) class="(?:home-destination|division-link(?: studio-link)?)"[^>]+>\s*<img src="([^"]+)"/g)].map(x=>x[1]);
@@ -39,7 +39,20 @@ for(const e of manifest.filter(x=>x.game)){
 assert(films.includes('id="pl-video-game"'));
 console.log('PASS: six bilingual episode challenge links and all new media assets.');
 
-assert(films.includes('src="/polish-v14.js"'));
-assert.equal(fs.readFileSync('public/polish-v14.js','utf8'),fs.readFileSync('polish.js','utf8'));
-assert.equal(fs.readFileSync('public/episodes-v14.json','utf8'),fs.readFileSync('episodes.json','utf8'));
+assert(films.includes('src="/polish-v16.js"'));
+assert.equal(fs.readFileSync('public/polish-v16.js','utf8'),fs.readFileSync('polish.js','utf8'));
+assert.equal(fs.readFileSync('public/episodes-v16.json','utf8'),fs.readFileSync('episodes.json','utf8'));
 console.log('PASS: versioned Polish runtime and episode catalogue are built from current source.');
+const plGamesHtml=fs.readFileSync('public/pl/gry/index.html','utf8');
+const cardIds=[...plGamesHtml.matchAll(/data-game-id="(\d+)"/g)].map(m=>Number(m[1]));
+assert.equal(cardIds.length,33);assert.equal(new Set(cardIds).size,33);assert.deepEqual(cardIds.slice(0,6),[32,31,30,29,28,27]);
+assert.equal([...plGamesHtml.matchAll(/class="pl-game-topic"/g)].length,33);
+assert(plGamesHtml.includes('id="pl-game-session" class="pl-section pl-game-session" hidden'));
+assert(plGamesHtml.includes('data-pl-friend="bubble"')&&plGamesHtml.includes('id="pl-character-badges"'));
+for(const e of manifest.filter(e=>e.tag==='Learning')){
+ const card=films.match(new RegExp('<article class="pl-card pl-video-card"[^>]*>[\\s\\S]*?data-video="'+e.id+'"[^>]*data-game-href="([^"]+)"'));
+ assert(card&&card[1].startsWith('/pl/gry/?game='),'Missing Polish learning game: '+e.id);
+ assert(gamesPL.some(g=>card[1]==='/pl/gry/?game='+g.slug));
+}
+const plHome=fs.readFileSync('public/pl/index.html','utf8');assert(plHome.includes('/pl/filmy/?episode=20')&&plHome.includes('/pl/gry/?game=magic-weather'));
+console.log('PASS: Polish illustrated library, all learning episode links, latest lesson and character badges.');

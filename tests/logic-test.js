@@ -128,7 +128,7 @@ console.log('PASS: learning paths, 3 printable mini lessons, studio portfolio pl
 
 assert.equal(test('gameSlugs.length'),33);assert.equal(test('new Set(gameSlugs).size'),33);assert.equal(test('gameLevels.length'),33);
 test('goGame(14)');assert.equal(test('game'),14);assert(get('game-stage').innerHTML.includes('Find the letter A.'));
-test('filterLevel(2)');assert.equal(test('gameLevels[game]'),2);test('filterLevel(-1)');
+test('browseGames();filterLevel(2)');assert(get('game-session').hidden);assert(!get('game-library').hidden);assert.equal(test('game'),14);const visibleIds=[...get('game-list').innerHTML.matchAll(/data-game-id="(\d+)"/g)].map(m=>Number(m[1]));assert(visibleIds.length>0);assert(visibleIds.every(i=>test('gameLevels['+i+']')===2));test('filterLevel(-1)');assert.equal([...get('game-list').innerHTML.matchAll(/data-game-id=/g)].length,33);assert(get('game-list').innerHTML.includes('data-game-id="32"'));
 test('watchEpisode(11)');assert(get('detail').innerHTML.includes('goGame(14)'));test('watchEpisode(10)');assert(get('detail').innerHTML.includes('/race/'));assert(get('episode-stickers').innerHTML.includes('Fruit detective'));
 console.log('PASS: 33 stable game slugs, skill filters, episode-to-Alphabet and Grand Prix links, learning challenge stickers.');
 
@@ -139,3 +139,13 @@ for(const [id,gameId] of [[14,27],[15,28],[17,29],[18,30],[19,31],[20,32]]){
 }
 test('watchEpisode(16)');assert(!get('detail').innerHTML.includes('Play the challenge'));test('modal.close()');
 console.log('PASS: all seven new videos, six direct picture-game links, Christmas entertainment only.');
+test('showRoute("play");browseGames()');assert(!get('game-library').hidden&&get('game-session').hidden);
+assert.deepEqual([...get('game-list').innerHTML.matchAll(/data-game-id="(\d+)"/g)].map(m=>Number(m[1])),JSON.parse(test('JSON.stringify(gameCardOrder)')));
+assert.equal([...get('game-list').innerHTML.matchAll(/class="game-topic"/g)].length,33);
+test('selectGame(32,true)');assert(get('game-library').hidden&&!get('game-session').hidden);assert(get('game-stage').innerHTML.includes('watchEpisode(20)'));
+test('browseGames(true)');assert(!get('game-library').hidden&&get('game-session').hidden);
+test('allDone.add(32);renderPassport()');assert(get('character-badges').innerHTML.includes('Badge earned!'));test('games.forEach((_,i)=>allDone.add(i));renderPassport()');assert(get('character-badges').innerHTML.includes('Master explorer!'));
+const learningEpisodeIds=JSON.parse(test('JSON.stringify(episodeList.filter(e=>e.tag==="Learning").map(e=>e.id))'));
+for(const id of learningEpisodeIds){test('watchEpisode('+id+')');assert(get('detail').innerHTML.includes('Play the challenge'))}
+assert(get('home-lesson').innerHTML.includes('Tico’s Magic Weather'));assert(get('home-lesson').innerHTML.includes('goGame(32)'));
+console.log('PASS: picture library, newest challenges first, focused game player, four character badges and every learning episode linked.');
