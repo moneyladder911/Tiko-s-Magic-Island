@@ -45,6 +45,7 @@ for(const [id,slug,title,description] of pages){
  const seo='<link rel="canonical" href="'+canonical+'"><meta property="og:type" content="website"><meta property="og:title" content="'+escapeHTML(pageTitle)+'"><meta property="og:description" content="'+escapeHTML(description)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+site+'/hero-friends.webp"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="en" href="'+canonical+'">';
  let html=shell.replace('</head>',seo+'</head>').replace('hreflang="pl" href="/pl/"','hreflang="pl" href="'+site+polishRoute+'"').replace('class="language-switch" href="/pl/"','class="language-switch" href="'+polishRoute+'"').replace(/<title>[^<]*<\/title>/, '<title>'+escapeHTML(pageTitle)+'</title>')
   .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+escapeHTML(description)+'">')
+  .replace(/<a class="nav-tab"([^>]+)data-route="([^"]+)"([^>]*)>/g,(tag,before,route,after)=>{const group=({friends:'island',adventures:'island',create:'island',academy:'play',race:'play',entertainment:'watch'})[id]||id;return tag.slice(0,-1)+(route===id?' aria-current="page"':route===group?' aria-current="location"':'')+'>'})
   .replace(/data-route-panel="([a-z]+)"(?: hidden)?/g,(_,view)=>'data-route-panel="'+view+'"'+(view===id?'':' hidden'));
  await writeFile(path.join(dir,'index.html'),html);
 }
